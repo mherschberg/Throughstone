@@ -9,9 +9,10 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`), plus
   cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `shell.md`
   (Bash scripts — CI glue, dev scripts, entrypoints), `terraform.md` (infrastructure as code
-  with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions), and
+  with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions),
   `api.md` (the house style for REST/HTTP APIs — timestamps,
-  pagination, errors, versioning). **These are starting points — review and
+  pagination, errors, versioning), and `graphql.md` (the house style for GraphQL APIs — naming,
+  nullability, connections, errors, schema evolution, query limits). **These are starting points — review and
   customize them** to match your stack, tooling, and team conventions. Nothing here is
   fixed law; treat the shipped contents as a draft to edit, not a rule to obey.
 - You only need the file(s) for the language(s) you actually use. The **Test Strategy session**
@@ -57,3 +58,4 @@ the rest, and customize the contents to match your team.
 | Terraform / OpenTofu (cross-cutting) | [`terraform.md`](terraform.md) | Default — customize; keep only if the project manages infrastructure with it |
 | GitHub Actions (cross-cutting) | [`github-actions.md`](github-actions.md) | Default — customize; prune only if the project's CI runs elsewhere |
 | API design (cross-cutting) | [`api.md`](api.md) | Default — customize; keep only if the project exposes/consumes an HTTP API |
+| GraphQL API design (cross-cutting) | [`graphql.md`](graphql.md) | Default — customize; keep only if the project exposes/consumes a GraphQL API, and keep `api.md` with it |

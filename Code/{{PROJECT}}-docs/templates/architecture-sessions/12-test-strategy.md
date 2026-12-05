@@ -78,7 +78,8 @@ built in rather than bolted on — especially where separately built pieces have
    `terraform test` instead; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
    rather than pretending there is universal line coverage; for APIs, track contract/e2e
    coverage with OpenAPI/GraphQL/protobuf validation and tools such as Schemathesis, Dredd, or
-   Newman-style checks.
+   Newman-style checks; for GraphQL, GraphQL Inspector's `coverage` command lists the schema fields
+   no test operation selects.
 8. **Performance / load testing.** Whether and when load tests run (ties to the performance
    targets in the Scaling & Performance architecture doc).
 9. **Coding standards per language.** Confirm the implementation language(s) from the
@@ -92,16 +93,19 @@ built in rather than bolted on — especially where separately built pieces have
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
    - **Prune** the default standards for languages this project won't use.
-   - **`sql.md`, `shell.md`, `terraform.md`, `github-actions.md`, and `api.md` are cross-cutting**, not 1.3 implementation languages:
+   - **`sql.md`, `shell.md`, `terraform.md`, `github-actions.md`, `api.md`, and `graphql.md` are cross-cutting**, not 1.3 implementation languages:
      keep `sql.md` if the project uses a relational database, `shell.md` if it ships shell scripts
      (CI glue, dev scripts, entrypoints), `terraform.md` if it provisions infrastructure with
      Terraform or OpenTofu (the Infrastructure & Deployment architecture doc's infrastructure-as-code
      decision), `github-actions.md` unless its CI runs somewhere other than GitHub Actions (the
      Infrastructure & Deployment architecture doc's build & deploy pipeline decision; the
-     workflows Throughstone ships are GitHub Actions), and `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
-     it exposes or consumes — regardless of the language list; prune any that don't apply.
-     `sql.md`'s rules are secondary to the language docs where they conflict; `api.md` is the house
-     style that complements the HTTP/REST interface contract artifacts and policy from the Interface Contracts architecture doc.
+     workflows Throughstone ships are GitHub Actions), `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
+     it exposes or consumes, and `graphql.md` if any such boundary is a GraphQL API it exposes or
+     consumes (keep `api.md` with it, since `graphql.md` takes its shared conventions from there)
+     — regardless of the language list; prune any that don't apply.
+     `sql.md`'s rules are secondary to the language docs where they conflict; `api.md` and
+     `graphql.md` are the house styles that complement the HTTP/REST and GraphQL interface
+     contract artifacts and policy from the Interface Contracts architecture doc.
 
 ## Output
 Write `architecture/12-test-strategy.md` — the Test Strategy architecture doc (use
