@@ -92,6 +92,12 @@ its `.github/workflows/ci.yml`: under `push:`, add a `branches:` list holding th
 branch, as `templates/ci/code-repo-ci.yml` now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
+To get the new Ruby on Rails or Terraform coding standard, copy `coding-standards/ruby.md` or
+`coding-standards/terraform.md` from the scaffold into yours if your project uses that stack, and
+add its row to the table in your `coding-standards/README.md`. If you haven't run the Test Strategy
+session yet, also take `templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so
+the session offers them.
+
 ### 2.0 migration
 
 This section says only what to do. What changed, and why, is in this release's section of
