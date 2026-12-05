@@ -6,10 +6,11 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
 
 ## How this works
 - Default standards for common languages ship with Throughstone (e.g. `python.md`,
-  `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`), plus cross-cutting
-  `sql.md` (SQL in migrations, queries, and embedded in app code), `shell.md` (Bash scripts —
-  CI glue, dev scripts, entrypoints), and `api.md` (the house style for REST/HTTP APIs —
-  timestamps, pagination, errors, versioning). **These are starting points — review and
+  `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`), plus
+  cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `shell.md`
+  (Bash scripts — CI glue, dev scripts, entrypoints), `terraform.md` (infrastructure as code
+  with Terraform or OpenTofu), and `api.md` (the house style for REST/HTTP APIs — timestamps,
+  pagination, errors, versioning). **These are starting points — review and
   customize them** to match your stack, tooling, and team conventions. Nothing here is
   fixed law; treat the shipped contents as a draft to edit, not a rule to obey.
 - You only need the file(s) for the language(s) you actually use. The **Test Strategy session**
@@ -49,6 +50,8 @@ the rest, and customize the contents to match your team.
 | Dart / Flutter | [`dart.md`](dart.md) | Default — customize |
 | Java | [`java.md`](java.md) | Default — customize |
 | C# | [`csharp.md`](csharp.md) | Default — customize |
+| Ruby / Ruby on Rails | [`ruby.md`](ruby.md) | Default — customize; drop the *(Rails)* sections if not using Rails |
 | SQL (cross-cutting) | [`sql.md`](sql.md) | Default — customize; secondary to the language docs |
 | Shell / Bash (cross-cutting) | [`shell.md`](shell.md) | Default — customize |
+| Terraform / OpenTofu (cross-cutting) | [`terraform.md`](terraform.md) | Default — customize; keep only if the project manages infrastructure with it |
 | API design (cross-cutting) | [`api.md`](api.md) | Default — customize; keep only if the project exposes/consumes an HTTP API |
