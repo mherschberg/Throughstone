@@ -14,6 +14,16 @@ any project built with it.
   code with Terraform or OpenTofu. The Test Strategy session offers `ruby.md` for review like the
   other language defaults, and keeps `terraform.md`, like `shell.md`, only where the project uses
   it.
+- **Default coding standard for GitHub Actions.** `coding-standards/github-actions.md` covers CI
+  workflows: locking or SHA-pinning every action, a read-only `GITHUB_TOKEN` by default,
+  secrets and OIDC, untrusted input in `run:` steps and `pull_request_target`, timeouts and
+  caching, and linting with actionlint and zizmor. The Test Strategy session keeps it unless the
+  project's CI runs somewhere other than GitHub Actions.
+- **The shipped workflows follow it.** `method-check.yml` and `templates/ci/code-repo-ci.yml` now
+  give the job a read-only token (`permissions: contents: read`), a timeout, and a checkout that
+  doesn't leave the token on the runner. Their actions move to current releases pinned by commit
+  SHA, which also ends the runner's Node 20 deprecation warning. The code-repo starter's Rust
+  example uses the runner's own `rustup` instead of a third-party action.
 - **`init.sh` takes your GitHub profile address as the owner.** The owner question gives an
   example, and `https://github.com/alice/`, `github.com/alice` or `@alice` all count as `alice`,
   asked or passed as `--owner`. An answer that still isn't an owner name, such as a repository

@@ -83,18 +83,22 @@ Leave your `.throughstone/local-user.md` alone: the first substep written from t
 asks for the **Commits** value and adds it. A PLAN already written keeps its own Definition of
 done; to have the gap check for that STEP, copy its line from the new PLAN template into it.
 
-To have the method check run once, not twice, for each push to a branch with a pull request, copy
+To have the method check run once, not twice, for each push to a branch with a pull request, and
+with a read-only token, a timeout and a pinned current checkout, copy
 `.github/workflows/method-check.yml` from the scaffold over yours and put your trunk branch's name
 in its `push:` `branches:` list, in place of the placeholder there. In a mono-repo-for-now project, copy the result over the
 workspace root's `.github/workflows/method-check.yml` too. A branch you push with no pull request
-then gets no check until you open one. For a code repo's tests, make the same change by hand in
+then gets no check until you open one. For a code repo's tests, make the same changes by hand in
 its `.github/workflows/ci.yml`: under `push:`, add a `branches:` list holding that repo's trunk
-branch, as `templates/ci/code-repo-ci.yml` now shows. Edit it rather than copying the template
+branch; add the top-level `permissions:` block; give the job `timeout-minutes`; and give its
+checkout the template's SHA pin and `persist-credentials: false`, as `templates/ci/code-repo-ci.yml`
+now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
-To get the new Ruby on Rails or Terraform coding standard, copy `coding-standards/ruby.md` or
-`coding-standards/terraform.md` from the scaffold into yours if your project uses that stack, and
-add its row to the table in your `coding-standards/README.md`. If you haven't run the Test Strategy
+To get the new Ruby on Rails, Terraform or GitHub Actions coding standard, copy
+`coding-standards/ruby.md`, `coding-standards/terraform.md` or `coding-standards/github-actions.md`
+from the scaffold into yours if your project uses that stack, and add its row to the table in your
+`coding-standards/README.md`. If you haven't run the Test Strategy
 session yet, also take `templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so
 the session offers them.
 

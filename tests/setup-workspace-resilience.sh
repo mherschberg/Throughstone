@@ -296,6 +296,7 @@ cat > "$RETAINED_PLACEHOLDERS" <<'EOF'
 Code/DOCS/BOOTSTRAP-PROMPT.md
 Code/DOCS/RETCON-PROMPT.md
 Code/DOCS/UPDATING-THROUGHSTONE.md
+Code/DOCS/coding-standards/github-actions.md
 Code/DOCS/templates/adr-template.md
 Code/DOCS/templates/architecture-doc-template.md
 Code/DOCS/templates/licenses/Apache-2.0.txt
