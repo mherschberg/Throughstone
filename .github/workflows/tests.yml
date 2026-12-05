@@ -26,10 +26,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The tests bootstrap real projects and some drive init.sh with --remotes=yes. Leaving
-          # the checkout token in .git/config would put a credential inside their reach.
+          # the checkout token on the runner would put a credential inside their reach.
           persist-credentials: false
           # upgrade-from-last-release.sh generates a project from the last release tag, so it
           # needs the history and its tags.
