@@ -95,10 +95,12 @@ checkout the template's SHA pin and `persist-credentials: false`, as `templates/
 now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
-To get the new Ruby on Rails, Terraform or GitHub Actions coding standard, copy
-`coding-standards/ruby.md`, `coding-standards/terraform.md` or `coding-standards/github-actions.md`
-from the scaffold into yours if your project uses that stack, and add its row to the table in your
-`coding-standards/README.md`. If you haven't run the Test Strategy
+To get the new Ruby on Rails, Terraform, GitHub Actions or GraphQL coding standard, copy
+`coding-standards/ruby.md`, `coding-standards/terraform.md`, `coding-standards/github-actions.md`
+or `coding-standards/graphql.md` from the scaffold into yours if your project uses that stack, and
+add its row to the table in your `coding-standards/README.md`. `graphql.md` takes its shared
+conventions from `api.md`, so keep `api.md` too, and take the scaffold's change to its
+**Scope** paragraph, which points GraphQL APIs at `graphql.md`. If you haven't run the Test Strategy
 session yet, also take `templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so
 the session offers them.
 

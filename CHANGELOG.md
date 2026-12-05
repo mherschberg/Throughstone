@@ -9,6 +9,13 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for GraphQL APIs.** `coding-standards/graphql.md` covers schemas a
+  project exposes or consumes: naming, nullability, global IDs, cursor connections, mutation
+  inputs and payloads, errors as data, evolving the schema with `@deprecated` instead of
+  versions, batched data loading, query limits and trusted documents, and linting with
+  graphql-eslint and GraphQL Inspector. It takes timestamps, money and error hygiene from
+  `api.md`. The Test Strategy session keeps it, with `api.md`, when any boundary is a GraphQL
+  API.
 - **Default coding standards for Ruby on Rails and Terraform.** `coding-standards/ruby.md` covers
   Ruby, with Rails sections a plain Ruby project drops, and `terraform.md` covers infrastructure as
   code with Terraform or OpenTofu. The Test Strategy session offers `ruby.md` for review like the
