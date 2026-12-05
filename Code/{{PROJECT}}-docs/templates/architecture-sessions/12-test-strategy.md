@@ -92,11 +92,13 @@ built in rather than bolted on — especially where separately built pieces have
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
    - **Prune** the default standards for languages this project won't use.
-   - **`sql.md`, `shell.md`, `terraform.md`, and `api.md` are cross-cutting**, not 1.3 implementation languages:
+   - **`sql.md`, `shell.md`, `terraform.md`, `github-actions.md`, and `api.md` are cross-cutting**, not 1.3 implementation languages:
      keep `sql.md` if the project uses a relational database, `shell.md` if it ships shell scripts
      (CI glue, dev scripts, entrypoints), `terraform.md` if it provisions infrastructure with
      Terraform or OpenTofu (the Infrastructure & Deployment architecture doc's infrastructure-as-code
-     decision), and `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
+     decision), `github-actions.md` unless its CI runs somewhere other than GitHub Actions (the
+     Infrastructure & Deployment architecture doc's build & deploy pipeline decision; the
+     workflows Throughstone ships are GitHub Actions), and `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
      it exposes or consumes — regardless of the language list; prune any that don't apply.
      `sql.md`'s rules are secondary to the language docs where they conflict; `api.md` is the house
      style that complements the HTTP/REST interface contract artifacts and policy from the Interface Contracts architecture doc.

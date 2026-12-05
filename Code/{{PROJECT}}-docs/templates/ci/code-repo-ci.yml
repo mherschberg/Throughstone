@@ -11,8 +11,8 @@
 #
 # A push runs the tests only on the trunk branch, which init.sh writes in below. A branch with an
 # open pull request is tested by the pull_request run alone, which tests the result of merging
-# it, so each push to it runs the tests once. A branch pushed with no pull request is not tested
-# until one is opened. If this repo's trunk branch has another name, or is renamed, change it
+# it, so each push to it runs the tests once (not at all while the pull request has a merge
+# conflict). A branch pushed with no pull request is not tested until one is opened. If this repo's trunk branch has another name, or is renamed, change it
 # below.
 
 name: ci
@@ -23,32 +23,41 @@ on:
       - '{{TRUNK_BRANCH}}'
   pull_request:
 
+# Read-only: the tests read the repository and write nothing back. Grant a write scope only on a
+# job that needs it. See coding-standards/github-actions.md in the docs hub.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The default is six hours; raise this if the suite needs longer.
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # --- Node (npm) ---
-      # - uses: actions/setup-node@v4
-      #   with: { node-version: '20', cache: 'npm' }
+      # - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      #   with: { node-version: '24', cache: 'npm' }
       # - run: npm ci
       # - run: npm test
 
       # --- Python ---
-      # - uses: actions/setup-python@v5
+      # - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       #   with: { python-version: '3.12' }
       # - run: pip install -r requirements.txt
       # - run: pytest
 
       # --- Go ---
-      # - uses: actions/setup-go@v5
-      #   with: { go-version: '1.22' }
+      # - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      #   with: { go-version-file: 'go.mod' }
       # - run: go test ./...
 
-      # --- Rust ---
-      # - uses: dtolnay/rust-toolchain@stable
-      # - run: cargo test
+      # --- Rust (rustup is preinstalled on GitHub's Ubuntu runners) ---
+      # - run: rustup toolchain install stable --profile minimal
+      # - run: cargo +stable test
 
       - name: Configure me
         run: |
