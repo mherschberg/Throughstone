@@ -8,7 +8,8 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
 - Default standards for common languages ship with Throughstone (e.g. `python.md`,
   `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`,
   `php.md`), plus
-  cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `shell.md`
+  cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `mongodb.md`
+  (MongoDB document models, queries, and indexes), `shell.md`
   (Bash scripts — CI glue, dev scripts, entrypoints), `terraform.md` (infrastructure as code
   with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions),
   `docker.md` (Dockerfiles, the container images they build, and Compose for local development),
@@ -60,6 +61,7 @@ the rest, and customize the contents to match your team.
 | Ruby / Ruby on Rails | [`ruby.md`](ruby.md) | Default — customize; drop the *(Rails)* sections if not using Rails |
 | PHP / Laravel | [`php.md`](php.md) | Default — customize; drop the *(Laravel)* sections if not using Laravel |
 | SQL (cross-cutting) | [`sql.md`](sql.md) | Default — customize; secondary to the language docs |
+| MongoDB (cross-cutting) | [`mongodb.md`](mongodb.md) | Default — customize; keep only if the project stores data in MongoDB or a MongoDB-compatible service; secondary to the language docs |
 | Shell / Bash (cross-cutting) | [`shell.md`](shell.md) | Default — customize |
 | Terraform / OpenTofu (cross-cutting) | [`terraform.md`](terraform.md) | Default — customize; keep only if the project manages infrastructure with it |
 | GitHub Actions (cross-cutting) | [`github-actions.md`](github-actions.md) | Default — customize; prune only if the project's CI runs elsewhere |

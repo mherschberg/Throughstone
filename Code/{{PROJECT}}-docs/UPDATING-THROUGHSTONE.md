@@ -95,10 +95,10 @@ checkout the template's SHA pin and `persist-credentials: false`, as `templates/
 now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
-To get the new Ruby on Rails, PHP, Terraform, GitHub Actions, GraphQL or Docker coding standard,
-copy `coding-standards/ruby.md`, `coding-standards/php.md`, `coding-standards/terraform.md`,
-`coding-standards/github-actions.md`, `coding-standards/graphql.md` or `coding-standards/docker.md`
-from the scaffold into yours
+To get the new Ruby on Rails, PHP, Terraform, GitHub Actions, GraphQL, Docker or MongoDB coding
+standard, copy `coding-standards/ruby.md`, `coding-standards/php.md`, `coding-standards/terraform.md`,
+`coding-standards/github-actions.md`, `coding-standards/graphql.md`, `coding-standards/docker.md`
+or `coding-standards/mongodb.md` from the scaffold into yours
 if your project uses that stack, and add its row to the table in your `coding-standards/README.md`.
 For `ruby.md` or `php.md`, also copy that README's new bullet on sections marked for a framework.
 `graphql.md` takes its shared conventions from `api.md`, so keep `api.md` too, and take the

@@ -9,6 +9,14 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for MongoDB.** `coding-standards/mongodb.md` covers modeling for
+  access patterns (embed or reference, no unbounded arrays, the 16 MiB document limit),
+  `$jsonSchema` validation, indexes by the ESR rule checked with `explain`, operator injection,
+  transactions, the default write concern and read preference, aggregation pipelines, migrations
+  and the schema versioning pattern, Mongoose conventions, and testing against a real instance. Like
+  `sql.md`, it is secondary to the language standards where they conflict. The Test Strategy
+  session keeps it when the Data Model architecture doc's storage choice is MongoDB or a
+  MongoDB-compatible service.
 - **Default coding standard for Docker.** `coding-standards/docker.md` covers Dockerfiles and
   the container images they build: base images pinned by tag and digest, multi-stage builds,
   layer order and `.dockerignore`, a non-root `USER`, build secrets instead of `ARG` or `ENV`,
