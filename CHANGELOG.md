@@ -21,6 +21,13 @@ any project built with it.
   code with Terraform or OpenTofu. The Test Strategy session offers `ruby.md` for review like the
   other language defaults, and keeps `terraform.md`, like `shell.md`, only where the project uses
   it.
+- **Default coding standard for PHP.** `coding-standards/php.md` covers PHP to PHP-FIG's PER
+  Coding Style, with Laravel sections a project without Laravel drops. The Test Strategy session
+  offers it for review like the other language defaults.
+- **Standards that assume a framework say what to do on another one.** Where a standard marks
+  sections for a framework, such as *(Rails)* in `ruby.md` or *(Laravel)* in `php.md`, the
+  coding-standards README and the Test Strategy session now say to replace them with your
+  framework's equivalents, written from its own docs.
 - **Default coding standard for GitHub Actions.** `coding-standards/github-actions.md` covers CI
   workflows: locking or SHA-pinning every action, a read-only `GITHUB_TOKEN` by default,
   secrets and OIDC, untrusted input in `run:` steps and `pull_request_target`, timeouts and
