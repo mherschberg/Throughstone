@@ -75,8 +75,9 @@ built in rather than bolted on — especially where separately built pieces have
    `dart test --coverage` / `flutter test --coverage` with LCOV output; C#/.NET Coverlet or
    `dotnet test --collect:"XPlat Code Coverage"`; Ruby SimpleCov; PHP PHPUnit or Pest coverage
    with PCOV or Xdebug; Swift Xcode code coverage (`xcodebuild test -enableCodeCoverage YES`,
-   read with `xcrun xccov`) or `swift test --enable-code-coverage`. For substantial shell scripts,
-   consider `kcov`; for Terraform there is no line coverage — count modules covered by
+   read with `xcrun xccov`) or `swift test --enable-code-coverage`; Kotlin Kover
+   (`koverHtmlReport`), or JaCoCo in a project that already uses it. For substantial shell
+   scripts, consider `kcov`; for Terraform there is no line coverage — count modules covered by
    `terraform test` instead; for container images there is none either — smoke-test each image
    you ship by starting it in CI; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
    rather than pretending there is universal line coverage; for MongoDB, likewise, test each
@@ -91,10 +92,10 @@ built in rather than bolted on — especially where separately built pieces have
    high-level stack (the Architecture Overview architecture doc's stack decision). Then reconcile `coding-standards/` to that list, **one
    language at a time**:
    - **If a `coding-standards/<lang>.md` already ships** (e.g. `python.md`, `typescript.md`,
-     `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`, `php.md`, `swift.md`): tell the user it exists as a *default starting point*,
+     `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`, `php.md`, `swift.md`, `kotlin.md`): tell the user it exists as a *default starting point*,
      and ask them to review it and flag anything they want changed for this project. Apply
      their edits. If it has sections marked for a framework (*(Rails)*, *(Laravel)*,
-     *(SwiftUI)*) and the
+     *(SwiftUI)*, *(Android)*) and the
      project uses a different one, replace those sections with that framework's equivalents,
      written from its own docs.
    - **If there's no file for that language:** create one by copying the structure of an
