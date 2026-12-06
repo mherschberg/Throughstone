@@ -6,7 +6,8 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
 
 ## How this works
 - Default standards for common languages ship with Throughstone (e.g. `python.md`,
-  `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`), plus
+  `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`,
+  `php.md`), plus
   cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `shell.md`
   (Bash scripts — CI glue, dev scripts, entrypoints), `terraform.md` (infrastructure as code
   with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions),
@@ -21,6 +22,9 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   the standard that ships, or *create* a new one from an existing file's pattern if there's no
   default — then prunes the rest. (See the "Coding standards per language" decision in that
   session.)
+- Some standards assume a framework in sections marked with its name (*(Rails)* in `ruby.md`,
+  *(Laravel)* in `php.md`). If your project uses a different framework, replace those sections
+  with that framework's equivalents, written from its own docs.
 - If a standard reflects a decision (e.g. "we use X error-handling pattern because…"),
   link the ADR that records why.
 
@@ -53,6 +57,7 @@ the rest, and customize the contents to match your team.
 | Java | [`java.md`](java.md) | Default — customize |
 | C# | [`csharp.md`](csharp.md) | Default — customize |
 | Ruby / Ruby on Rails | [`ruby.md`](ruby.md) | Default — customize; drop the *(Rails)* sections if not using Rails |
+| PHP / Laravel | [`php.md`](php.md) | Default — customize; drop the *(Laravel)* sections if not using Laravel |
 | SQL (cross-cutting) | [`sql.md`](sql.md) | Default — customize; secondary to the language docs |
 | Shell / Bash (cross-cutting) | [`shell.md`](shell.md) | Default — customize |
 | Terraform / OpenTofu (cross-cutting) | [`terraform.md`](terraform.md) | Default — customize; keep only if the project manages infrastructure with it |

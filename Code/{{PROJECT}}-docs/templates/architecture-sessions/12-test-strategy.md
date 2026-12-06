@@ -73,7 +73,8 @@ built in rather than bolted on — especially where separately built pieces have
    Vitest/Jest coverage with V8 or Istanbul/nyc; Go `go test -coverprofile=coverage.out ./...`;
    Rust `cargo llvm-cov` (or `grcov`/`tarpaulin` when it fits better); Dart/Flutter
    `dart test --coverage` / `flutter test --coverage` with LCOV output; C#/.NET Coverlet or
-   `dotnet test --collect:"XPlat Code Coverage"`; Ruby SimpleCov. For substantial shell scripts,
+   `dotnet test --collect:"XPlat Code Coverage"`; Ruby SimpleCov; PHP PHPUnit or Pest coverage
+   with PCOV or Xdebug. For substantial shell scripts,
    consider `kcov`; for Terraform there is no line coverage — count modules covered by
    `terraform test` instead; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
    rather than pretending there is universal line coverage; for APIs, track contract/e2e
@@ -86,9 +87,11 @@ built in rather than bolted on — especially where separately built pieces have
    high-level stack (the Architecture Overview architecture doc's stack decision). Then reconcile `coding-standards/` to that list, **one
    language at a time**:
    - **If a `coding-standards/<lang>.md` already ships** (e.g. `python.md`, `typescript.md`,
-     `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`): tell the user it exists as a *default starting point*,
+     `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`, `php.md`): tell the user it exists as a *default starting point*,
      and ask them to review it and flag anything they want changed for this project. Apply
-     their edits.
+     their edits. If it has sections marked for a framework (*(Rails)*, *(Laravel)*) and the
+     project uses a different one, replace those sections with that framework's equivalents,
+     written from its own docs.
    - **If there's no file for that language:** create one by copying the structure of an
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
