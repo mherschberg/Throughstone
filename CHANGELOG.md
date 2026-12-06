@@ -9,6 +9,13 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for Swift.** `coding-standards/swift.md` covers Swift to swift.org's
+  API Design Guidelines, with a SwiftUI section a project without SwiftUI drops: the Swift 6
+  language mode, swift-format, DocC comments, access control and value types, optionals without
+  force-unwrapping, errors with `throws`, structured concurrency with actors and `Sendable`,
+  `os.Logger` or swift-log, and tests in Swift Testing or XCTest, with XCTest for UI and
+  performance tests. The Test Strategy session offers it for review like the other language
+  defaults, and names Xcode's and `swift test`'s code coverage.
 - **Default coding standard for MongoDB.** `coding-standards/mongodb.md` covers modeling for
   access patterns (embed or reference, no unbounded arrays, the 16 MiB document limit),
   `$jsonSchema` validation, indexes by the ESR rule checked with `explain`, operator injection,
