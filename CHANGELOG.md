@@ -9,6 +9,14 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for Kotlin.** `coding-standards/kotlin.md` covers Kotlin to its
+  official coding conventions, on servers, Android, and Kotlin Multiplatform, with Android sections
+  and bullets a project without Android drops: ktlint and detekt, KDoc, null safety without `!!`,
+  sealed classes and exhaustive `when`, Java interop, nullable or sealed result types rather than
+  `Result` for failures callers handle, structured concurrency with injected dispatchers and
+  cooperative cancellation, Flow, SLF4J or Android logging, and tests in JUnit Jupiter (JUnit 4
+  on Android) with kotlin.test, MockK, and kotlinx-coroutines-test. The Test Strategy session
+  offers it for review like the other language defaults, and names Kover for coverage.
 - **Default coding standard for Swift.** `coding-standards/swift.md` covers Swift to swift.org's
   API Design Guidelines, with a SwiftUI section a project without SwiftUI drops: the Swift 6
   language mode, swift-format, DocC comments, access control and value types, optionals without
