@@ -11,6 +11,7 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `shell.md`
   (Bash scripts — CI glue, dev scripts, entrypoints), `terraform.md` (infrastructure as code
   with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions),
+  `docker.md` (Dockerfiles, the container images they build, and Compose for local development),
   `api.md` (the house style for REST/HTTP APIs — timestamps,
   pagination, errors, versioning), and `graphql.md` (the house style for GraphQL APIs — naming,
   nullability, connections, errors, schema evolution, query limits). **These are starting points — review and
@@ -62,5 +63,6 @@ the rest, and customize the contents to match your team.
 | Shell / Bash (cross-cutting) | [`shell.md`](shell.md) | Default — customize |
 | Terraform / OpenTofu (cross-cutting) | [`terraform.md`](terraform.md) | Default — customize; keep only if the project manages infrastructure with it |
 | GitHub Actions (cross-cutting) | [`github-actions.md`](github-actions.md) | Default — customize; prune only if the project's CI runs elsewhere |
+| Docker / container images (cross-cutting) | [`docker.md`](docker.md) | Default — customize; keep only if the project builds container images |
 | API design (cross-cutting) | [`api.md`](api.md) | Default — customize; keep only if the project exposes/consumes an HTTP API |
 | GraphQL API design (cross-cutting) | [`graphql.md`](graphql.md) | Default — customize; keep only if the project exposes/consumes a GraphQL API, and keep `api.md` with it |

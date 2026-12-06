@@ -9,6 +9,12 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for Docker.** `coding-standards/docker.md` covers Dockerfiles and
+  the container images they build: base images pinned by tag and digest, multi-stage builds,
+  layer order and `.dockerignore`, a non-root `USER`, build secrets instead of `ARG` or `ENV`,
+  exec-form `CMD` and signal handling, `HEALTHCHECK`, OCI labels, a short section on Compose for
+  local development, and linting with Docker's build checks and hadolint. The Test Strategy
+  session keeps it when the project builds container images.
 - **Default coding standard for GraphQL APIs.** `coding-standards/graphql.md` covers schemas a
   project exposes or consumes: naming, nullability, global IDs, cursor connections, mutation
   inputs and payloads, errors as data, evolving the schema with `@deprecated` instead of
