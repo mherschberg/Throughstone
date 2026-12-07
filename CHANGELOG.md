@@ -62,6 +62,16 @@ any project built with it.
   secrets and OIDC, untrusted input in `run:` steps and `pull_request_target`, timeouts and
   caching, and linting with actionlint and zizmor. The Test Strategy session keeps it unless the
   project's CI runs somewhere other than GitHub Actions.
+- **Default coding standard for GitLab CI/CD.** `coding-standards/gitlab-ci.md` is the GitLab
+  counterpart of `github-actions.md`, for a project whose own pipelines run on GitLab: `rules:`
+  and `workflow: rules:`, includes and CI/CD components pinned to a commit SHA, images pinned by
+  digest, protected and masked variables, ID tokens (OIDC) instead of long-lived cloud keys, the
+  `CI_JOB_TOKEN` allowlist, protected branches and environments for deploys, untrusted input and
+  fork merge requests, caching and interruptible jobs, and validating with CI Lint or
+  `glab ci lint`. It says which features need GitLab Premium. The
+  workflows Throughstone ships stay GitHub Actions only. The Test Strategy session now keeps
+  `github-actions.md` if the project's CI runs on GitHub Actions and `gitlab-ci.md` if it runs on
+  GitLab CI/CD.
 - **The shipped workflows follow it.** `method-check.yml` and `templates/ci/code-repo-ci.yml` now
   give the job a read-only token (`permissions: contents: read`), a timeout, and a checkout that
   doesn't leave the token on the runner. Their actions move to current releases pinned by commit
