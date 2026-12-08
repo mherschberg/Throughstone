@@ -42,6 +42,9 @@ Gradle) so the standard is enforced in CI, not just documented here.
   once the project outgrows a handful of classes — it keeps related code together and limits
   blast radius. Use the JPMS module system or package-private visibility to enforce
   boundaries; expose the minimum surface.
+- In a codebase that mixes Java and Kotlin, Kotlin files follow [`kotlin.md`](kotlin.md), and its
+  *Kotlin and Java together* section covers the Java side too: nullability annotations on code
+  Kotlin calls.
 
 ## Language & immutability
 - **Prefer immutability.** Make fields `final` by default; expose unmodifiable collections.

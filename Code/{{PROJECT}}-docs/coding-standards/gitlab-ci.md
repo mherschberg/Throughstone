@@ -16,7 +16,9 @@ the standard for the pipelines you write. Follow GitLab's
 GitLab's **CI Lint** (the pipeline editor's Validate tab) or **`glab ci lint`**. No linter covers
 this file's security rules, so review each pipeline change against it. Features marked
 *(Premium)* need GitLab Premium or Ultimate. The S0 security baseline's *CI hygiene* rows
-(`runbooks/security-review-s0-checklist.md`) check the same ground at review time.
+(`runbooks/security-review-s0-checklist.md`) check the same ground at review time. A job that
+builds or pushes a container image also follows [`docker.md`](docker.md) for the image: how it is
+tagged, its SBOM and provenance, and its smoke test.
 
 ## Naming
 - The pipeline starts at `.gitlab-ci.yml` in the repository root. Files it includes live in

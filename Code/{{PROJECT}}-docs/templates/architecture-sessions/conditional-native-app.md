@@ -70,7 +70,10 @@ its Version Log instead of creating a second native-app doc. Body covers each ar
 Fill the **Decision Summary** (the distribution/forced-upgrade and offline choices especially
 belong here), record **Open Questions**, and capture significant platform/distribution
 decisions as ADRs. Reconcile any affected architecture docs. If this is a later follow-up
-STEP, add or update this doc's row in `architecture/README.md`. Update
+STEP, add or update this doc's row in `architecture/README.md`, and if the platform decision adds
+a language with no file in `coding-standards/`, reconcile it as the Test Strategy session's
+decision 9 does: copy the shipped default from the scaffold (`swift.md`, `kotlin.md`, `dart.md`)
+for the user to review, or create one. Update
 the active PLAN to mark this substep done in follow-up mode; in STEP-1 mode, mark the lettered
 substep done in `prompts/STEP-index.md` instead. In follow-up mode, keep the parent STEP
 `In progress` there until its review and normal completion bookkeeping are finished.
