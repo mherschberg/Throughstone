@@ -109,6 +109,13 @@ scaffold's change to its **Scope** paragraph, which points GraphQL APIs at `grap
 haven't run the Test Strategy session yet, also take
 `templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so the session offers them.
 
+For the new **Documentation** and **Testing** sections in `shell.md`, the new **Testing** section
+in `sql.md`, and the new cross-links in `docker.md`, `github-actions.md`, `gitlab-ci.md` and
+`java.md`, merge the scaffold's change into each of those files you kept rather than copying it
+over, since your copy may hold your own edits. So that a native-app session run as a later STEP
+adds a standard for any language it brings in, take
+`templates/architecture-sessions/conditional-native-app.md`.
+
 ### 2.0 migration
 
 This section says only what to do. What changed, and why, is in this release's section of

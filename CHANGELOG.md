@@ -77,6 +77,14 @@ any project built with it.
   doesn't leave the token on the runner. Their actions move to current releases pinned by commit
   SHA, which also ends the runner's Node 20 deprecation warning. The code-repo starter's Rust
   example uses the runner's own `rustup` instead of a third-party action.
+- **The coding standards fill gaps and point to each other where they overlap.** `shell.md` gains
+  Documentation and Testing sections (a comment on every function; bats-core tests, with kcov for
+  coverage) and `sql.md` a Testing section (migrations and queries tested against a real database
+  of the pinned dialect). `docker.md`, `github-actions.md` and `gitlab-ci.md` say which rules a CI
+  job that builds images takes from each, `java.md` points a codebase that mixes Java and Kotlin to
+  `kotlin.md`, and the table in `coding-standards/README.md` says when to keep `sql.md` and
+  `shell.md`. The native-app session, run as a later STEP, adds the standard for any language it
+  brings in, and the substep template names `graphql.md` for GraphQL work.
 - **`init.sh` takes your GitHub profile address as the owner.** The owner question gives an
   example, and `https://github.com/alice/`, `github.com/alice` or `@alice` all count as `alice`,
   asked or passed as `--owner`. An answer that still isn't an owner name, such as a repository

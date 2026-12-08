@@ -66,3 +66,12 @@ formatter settle the rest.
 - **Never edit a migration once it has been applied** anywhere shared — add a new one. Prefer
   **backward-compatible** changes (expand/contract) so deploys don't need downtime, and make
   migrations reversible (or document the rollback) where practical.
+
+## Testing
+- Every change passes `sqlfluff` in CI, and every migration runs (up, and down where reversible)
+  against a database of the pinned dialect and version before it merges.
+- Test non-trivial queries, views, and stored procedures against a real database (a
+  Testcontainers container, or the dialect's own tool such as pgTAP or tSQLt), never a mock of
+  the driver.
+- There is no line coverage for SQL: cover each migration and non-trivial query with a test
+  rather than aiming for a percentage.

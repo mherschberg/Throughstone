@@ -64,9 +64,9 @@ the rest, and customize the contents to match your team.
 | PHP / Laravel | [`php.md`](php.md) | Default — customize; drop the *(Laravel)* sections if not using Laravel |
 | Swift / SwiftUI | [`swift.md`](swift.md) | Default — customize; drop the *(SwiftUI)* section if not using SwiftUI |
 | Kotlin / Android | [`kotlin.md`](kotlin.md) | Default — customize; drop the *(Android)* sections if not building for Android |
-| SQL (cross-cutting) | [`sql.md`](sql.md) | Default — customize; secondary to the language docs |
+| SQL (cross-cutting) | [`sql.md`](sql.md) | Default — customize; keep only if the project uses a relational database; secondary to the language docs |
 | MongoDB (cross-cutting) | [`mongodb.md`](mongodb.md) | Default — customize; keep only if the project stores data in MongoDB or a MongoDB-compatible service; secondary to the language docs |
-| Shell / Bash (cross-cutting) | [`shell.md`](shell.md) | Default — customize |
+| Shell / Bash (cross-cutting) | [`shell.md`](shell.md) | Default — customize; keep only if the project ships shell scripts |
 | Terraform / OpenTofu (cross-cutting) | [`terraform.md`](terraform.md) | Default — customize; keep only if the project manages infrastructure with it |
 | GitHub Actions (cross-cutting) | [`github-actions.md`](github-actions.md) | Default — customize; keep only if the project's CI runs on GitHub Actions |
 | GitLab CI/CD (cross-cutting) | [`gitlab-ci.md`](gitlab-ci.md) | Default — customize; keep only if the project's CI runs on GitLab CI/CD |

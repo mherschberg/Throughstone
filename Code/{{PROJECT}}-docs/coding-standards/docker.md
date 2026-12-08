@@ -17,9 +17,9 @@ or later; add `# check=error=true` below the syntax line so a violation fails th
 scripts). hadolint misreads some heredoc `RUN` steps; skip a false positive with an inline
 `# hadolint ignore=<rule>` comment that says why. Pin hadolint to a version and run both in CI so
 the standard is enforced, not just documented. Shell in `RUN` steps and entrypoint scripts
-follows [`shell.md`](shell.md); building and pushing images in CI follows
-[`github-actions.md`](github-actions.md) or [`gitlab-ci.md`](gitlab-ci.md), whichever the
-project's CI runs on.
+follows [`shell.md`](shell.md); a CI job that builds or pushes images follows this file for the
+image and [`github-actions.md`](github-actions.md) or [`gitlab-ci.md`](gitlab-ci.md) for the job
+itself, whichever the project's CI runs on.
 
 ## Naming
 - `Dockerfile` at the root of what it builds. A repo with several images names the others for

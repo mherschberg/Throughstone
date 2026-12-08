@@ -18,7 +18,9 @@ poisoning). Pin both to a version and run them in CI so the standard is enforced
 documented; run zizmor so findings fail the job (`zizmor-action`'s default code-scanning mode
 doesn't), and at v1.32.0 or later if the repository has a lockfile, since earlier versions don't
 read it. The S0 security baseline's *CI hygiene* rows
-(`runbooks/security-review-s0-checklist.md`) check the same ground at review time.
+(`runbooks/security-review-s0-checklist.md`) check the same ground at review time. A job that
+builds or pushes a container image also follows [`docker.md`](docker.md) for the image: how it is
+tagged, its SBOM and provenance, and its smoke test.
 
 ## Naming
 - Workflow files in kebab-case, named for what they do (`ci.yml`, `release.yml`,

@@ -40,8 +40,8 @@
      webhook, CLI contract, library public API, or import/export format), include
      the Interface Contracts architecture doc (`architecture/*-interface-contracts.md`) and any
      interface contract artifact it names; include
-     coding-standards/api.md for HTTP/REST endpoints so the house style — timestamps,
-     pagination, errors, versioning — stays consistent across endpoints. For security-sensitive
+     coding-standards/api.md for HTTP/REST endpoints (and graphql.md with it for GraphQL) so the
+     house style — timestamps, pagination, errors, versioning — stays consistent across endpoints. For security-sensitive
      work — auth/AuthZ, secrets, sensitive data, public attack surface, dependency/security
      controls, or accepted security risk — include the Security & Threat Model architecture doc
      (`architecture/*-security-threat-model.md`) and relevant `registries/risks.yml` rows.
@@ -57,7 +57,7 @@
 - overview.md
 - architecture/NN-…
 - ADR-XXXX-…
-- coding-standards/…  (include coding-standards/api.md for HTTP/REST API-touching substeps)
+- coding-standards/…  (include coding-standards/api.md for HTTP/REST API-touching substeps, and graphql.md with it for GraphQL)
 - <repo>/README.md  (for each repo or code folder this substep touches)
 
 ## Scope
