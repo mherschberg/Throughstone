@@ -9,6 +9,14 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for Kubernetes.** `coding-standards/kubernetes.md` covers Kubernetes
+  manifests and Helm charts: the recommended labels, namespaces, declarative config applied from
+  version control, images pinned by digest, resource requests and limits, readiness, liveness and
+  startup probes, the Restricted Pod Security Standard enforced at admission, a ServiceAccount per
+  workload with least-privilege RBAC, default-deny NetworkPolicies, secrets from an external store,
+  PodDisruptionBudgets and graceful shutdown, Helm chart layout, values and dependencies, a short
+  section on Kustomize, and validation with kubeconform, `helm lint`, and KubeLinter or Polaris.
+  The Test Strategy session keeps it when the project runs on Kubernetes.
 - **Default coding standard for Kotlin.** `coding-standards/kotlin.md` covers Kotlin to its
   official coding conventions, on servers, Android, and Kotlin Multiplatform, with Android sections
   and bullets a project without Android drops: ktlint and detekt, KDoc, null safety without `!!`,

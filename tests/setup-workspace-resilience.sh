@@ -297,6 +297,7 @@ Code/DOCS/BOOTSTRAP-PROMPT.md
 Code/DOCS/RETCON-PROMPT.md
 Code/DOCS/UPDATING-THROUGHSTONE.md
 Code/DOCS/coding-standards/github-actions.md
+Code/DOCS/coding-standards/kubernetes.md
 Code/DOCS/coding-standards/php.md
 Code/DOCS/templates/adr-template.md
 Code/DOCS/templates/architecture-doc-template.md

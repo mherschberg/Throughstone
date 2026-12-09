@@ -96,11 +96,11 @@ now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
 To get the new Ruby on Rails, PHP, Swift, Kotlin, Terraform, GitHub Actions, GitLab CI/CD,
-GraphQL, Docker or MongoDB coding standard, copy `coding-standards/ruby.md`,
+GraphQL, Docker, Kubernetes or MongoDB coding standard, copy `coding-standards/ruby.md`,
 `coding-standards/php.md`, `coding-standards/swift.md`, `coding-standards/kotlin.md`,
 `coding-standards/terraform.md`, `coding-standards/github-actions.md`,
-`coding-standards/gitlab-ci.md`, `coding-standards/graphql.md`, `coding-standards/docker.md`
-or `coding-standards/mongodb.md` from the scaffold into yours
+`coding-standards/gitlab-ci.md`, `coding-standards/graphql.md`, `coding-standards/docker.md`,
+`coding-standards/kubernetes.md` or `coding-standards/mongodb.md` from the scaffold into yours
 if your project uses that stack, and add its row to the table in your `coding-standards/README.md`.
 For `ruby.md`, `php.md`, `swift.md` or `kotlin.md`, also copy that README's new bullet on sections marked for a
 framework.

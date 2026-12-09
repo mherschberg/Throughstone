@@ -79,7 +79,8 @@ built in rather than bolted on — especially where separately built pieces have
    (`koverHtmlReport`), or JaCoCo in a project that already uses it. For substantial shell
    scripts, consider `kcov`; for Terraform there is no line coverage — count modules covered by
    `terraform test` instead; for container images there is none either — smoke-test each image
-   you ship by starting it in CI; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
+   you ship by starting it in CI; for Kubernetes manifests and Helm charts there is none
+   either — render and validate every chart and overlay in CI and smoke-test an install of each; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
    rather than pretending there is universal line coverage; for MongoDB, likewise, test each
    data-access function and pipeline against a real instance (mongodb-memory-server or
    Testcontainers); for APIs, track contract/e2e
@@ -102,7 +103,7 @@ built in rather than bolted on — especially where separately built pieces have
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
    - **Prune** the default standards for languages this project won't use.
-   - **`sql.md`, `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `api.md`, and `graphql.md` are cross-cutting**, not 1.3 implementation languages:
+   - **`sql.md`, `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, and `graphql.md` are cross-cutting**, not 1.3 implementation languages:
      keep `sql.md` if the project uses a relational database, `mongodb.md` if it stores data in
      MongoDB or a MongoDB-compatible service (the Data Model architecture doc's storage-choice
      decision), `shell.md` if it ships shell scripts
@@ -111,7 +112,8 @@ built in rather than bolted on — especially where separately built pieces have
      decision), `github-actions.md` if its CI runs on GitHub Actions and `gitlab-ci.md` if it
      runs on GitLab CI/CD (the Infrastructure & Deployment architecture doc's build & deploy
      pipeline decision; the workflows Throughstone ships are GitHub Actions), `docker.md` if it builds container images
-     (the Infrastructure & Deployment architecture doc's compute-model decision), `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
+     and `kubernetes.md` if it runs on Kubernetes (both the Infrastructure & Deployment architecture
+     doc's compute-model decision), `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
      it exposes or consumes, and `graphql.md` if any such boundary is a GraphQL API it exposes or
      consumes (keep `api.md` with it, since `graphql.md` takes its shared conventions from there)
      — regardless of the language list; prune any that don't apply.
