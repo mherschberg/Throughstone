@@ -14,6 +14,7 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions),
   `gitlab-ci.md` (CI/CD pipelines on GitLab),
   `docker.md` (Dockerfiles, the container images they build, and Compose for local development),
+  `kubernetes.md` (Kubernetes manifests and Helm charts),
   `api.md` (the house style for REST/HTTP APIs — timestamps,
   pagination, errors, versioning), and `graphql.md` (the house style for GraphQL APIs — naming,
   nullability, connections, errors, schema evolution, query limits). **These are starting points — review and
@@ -71,5 +72,6 @@ the rest, and customize the contents to match your team.
 | GitHub Actions (cross-cutting) | [`github-actions.md`](github-actions.md) | Default — customize; keep only if the project's CI runs on GitHub Actions |
 | GitLab CI/CD (cross-cutting) | [`gitlab-ci.md`](gitlab-ci.md) | Default — customize; keep only if the project's CI runs on GitLab CI/CD |
 | Docker / container images (cross-cutting) | [`docker.md`](docker.md) | Default — customize; keep only if the project builds container images |
+| Kubernetes / Helm (cross-cutting) | [`kubernetes.md`](kubernetes.md) | Default — customize; keep only if the project runs on Kubernetes |
 | API design (cross-cutting) | [`api.md`](api.md) | Default — customize; keep only if the project exposes/consumes an HTTP API |
 | GraphQL API design (cross-cutting) | [`graphql.md`](graphql.md) | Default — customize; keep only if the project exposes/consumes a GraphQL API, and keep `api.md` with it |
