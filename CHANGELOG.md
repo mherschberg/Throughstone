@@ -9,6 +9,20 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for Protocol Buffers and gRPC.** `coding-standards/protobuf.md` covers
+  protobuf schemas, whether a gRPC API exchanges them or they carry events and other messages,
+  with gRPC sections a project without gRPC drops: proto3 by default or an Edition, packages
+  ending in a major version, naming, a comment on every element, never reusing field numbers,
+  wire-safe changes, field presence, well-known types, standard methods, resource names,
+  pagination and field masks from Google's AIPs, status codes with `google.rpc.Status` details,
+  deadlines, retries, streaming only where it pays, TLS and authentication, health checking and
+  reflection, and testing against a real server. Buf lints, formats and checks every change for
+  breaking changes. It takes error hygiene, page-size caps, idempotency and versioning policy
+  from `api.md`. The Interface Contracts session now picks the protocol of every owned boundary,
+  not only those with a formal contract, and the payload encoding of events. The Test Strategy
+  session keeps `protobuf.md`, with `api.md`, when that decision or the doc's boundary inventory
+  shows a gRPC API or protobuf messages or events, and now keys `api.md` and `graphql.md` to the
+  same decision.
 - **Default coding standard for Kubernetes.** `coding-standards/kubernetes.md` covers Kubernetes
   manifests and Helm charts: the recommended labels, namespaces, declarative config applied from
   version control, images pinned by digest, resource requests and limits, readiness, liveness and

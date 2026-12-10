@@ -15,10 +15,8 @@
 > pagination style, versioning scheme, casing) in an ADR and link it from this file.
 
 **Scope:** this standard targets **REST / HTTP+JSON** APIs — the common case. A **GraphQL** API
-follows [`graphql.md`](graphql.md), which takes its shared conventions from this file. A
-**gRPC/protobuf** API has its own idioms (schema design, field deprecation, error models); keep the
-cross-cutting parts here (timestamps, money, versioning intent) and follow the relevant ecosystem
-guide for the rest.
+follows [`graphql.md`](graphql.md), and a **gRPC** API or a **protobuf** message or event schema
+follows [`protobuf.md`](protobuf.md); both take their shared conventions from this file.
 
 **Baseline:** adopt a published guide as the reference rather than re-deriving one — the
 [Google API Design Guide](https://cloud.google.com/apis/design) / [AIPs](https://google.aip.dev/),

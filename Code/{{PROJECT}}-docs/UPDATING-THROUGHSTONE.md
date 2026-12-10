@@ -96,18 +96,23 @@ now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
 To get the new Ruby on Rails, PHP, Swift, Kotlin, Terraform, GitHub Actions, GitLab CI/CD,
-GraphQL, Docker, Kubernetes or MongoDB coding standard, copy `coding-standards/ruby.md`,
-`coding-standards/php.md`, `coding-standards/swift.md`, `coding-standards/kotlin.md`,
-`coding-standards/terraform.md`, `coding-standards/github-actions.md`,
-`coding-standards/gitlab-ci.md`, `coding-standards/graphql.md`, `coding-standards/docker.md`,
+GraphQL, gRPC and Protocol Buffers, Docker, Kubernetes or MongoDB coding standard, copy
+`coding-standards/ruby.md`, `coding-standards/php.md`, `coding-standards/swift.md`,
+`coding-standards/kotlin.md`, `coding-standards/terraform.md`,
+`coding-standards/github-actions.md`, `coding-standards/gitlab-ci.md`,
+`coding-standards/graphql.md`, `coding-standards/protobuf.md`, `coding-standards/docker.md`,
 `coding-standards/kubernetes.md` or `coding-standards/mongodb.md` from the scaffold into yours
 if your project uses that stack, and add its row to the table in your `coding-standards/README.md`.
 For `ruby.md`, `php.md`, `swift.md` or `kotlin.md`, also copy that README's new bullet on sections marked for a
 framework.
-`graphql.md` takes its shared conventions from `api.md`, so keep `api.md` too, and take the
-scaffold's change to its **Scope** paragraph, which points GraphQL APIs at `graphql.md`. If you
+`graphql.md` and `protobuf.md` take their shared conventions from `api.md`, so keep `api.md` too,
+and take the scaffold's change to its **Scope** paragraph, which points GraphQL APIs at
+`graphql.md` and gRPC APIs and protobuf schemas at `protobuf.md`. If you
 haven't run the Test Strategy session yet, also take
 `templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so the session offers them.
+If you haven't run the Interface Contracts session yet, take
+`templates/architecture-sessions/11-interface-contracts.md` too, so it asks for every boundary's
+protocol and every event's payload encoding.
 
 For the new **Documentation** and **Testing** sections in `shell.md`, the new **Testing** section
 in `sql.md`, and the new cross-links in `docker.md`, `github-actions.md`, `gitlab-ci.md` and

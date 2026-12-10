@@ -47,9 +47,10 @@ implementation STEPs, repo READMEs, check-ins, and CI gates to enforce.
 2. **Contract level per boundary.** For each owned boundary, decide whether it needs a formal
    interface contract artifact, a lightweight Markdown/interface note, or an explicit "informal for now"
    decision. Tiny single-component projects can record that no formal contract is needed yet.
-3. **Contract style per boundary.** Choose the style that fits each formal boundary: REST +
-   OpenAPI, GraphQL schema, gRPC/protobuf, AsyncAPI/event schema, JSON Schema, typed package
-   interfaces, or another established format.
+3. **Contract style per boundary.** For every owned boundary, formal or not, choose its protocol
+   or style, and for a formal one its contract format: REST + OpenAPI, GraphQL schema,
+   gRPC/protobuf, AsyncAPI/event schema with its payload encoding (JSON, protobuf, or another),
+   JSON Schema, typed package interfaces, or another established format.
 4. **Authoring source vs. consumer contract of record.** Decide how each contract is produced:
    design-first/manual artifact, code-first/generated from annotations or types, hybrid with
    generated output checked in, or explicitly deferred. Name both the **authoring source of
