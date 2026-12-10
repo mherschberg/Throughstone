@@ -16,8 +16,10 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   `docker.md` (Dockerfiles, the container images they build, and Compose for local development),
   `kubernetes.md` (Kubernetes manifests and Helm charts),
   `api.md` (the house style for REST/HTTP APIs — timestamps,
-  pagination, errors, versioning), and `graphql.md` (the house style for GraphQL APIs — naming,
-  nullability, connections, errors, schema evolution, query limits). **These are starting points — review and
+  pagination, errors, versioning), `graphql.md` (the house style for GraphQL APIs — naming,
+  nullability, connections, errors, schema evolution, query limits), and `protobuf.md` (the house
+  style for Protocol Buffers schemas and gRPC services — naming, field numbers, compatible changes,
+  standard methods, status codes, deadlines). **These are starting points — review and
   customize them** to match your stack, tooling, and team conventions. Nothing here is
   fixed law; treat the shipped contents as a draft to edit, not a rule to obey.
 - You only need the file(s) for the language(s) you actually use. The **Test Strategy session**
@@ -75,3 +77,4 @@ the rest, and customize the contents to match your team.
 | Kubernetes / Helm (cross-cutting) | [`kubernetes.md`](kubernetes.md) | Default — customize; keep only if the project runs on Kubernetes |
 | API design (cross-cutting) | [`api.md`](api.md) | Default — customize; keep only if the project exposes/consumes an HTTP API |
 | GraphQL API design (cross-cutting) | [`graphql.md`](graphql.md) | Default — customize; keep only if the project exposes/consumes a GraphQL API, and keep `api.md` with it |
+| gRPC / Protocol Buffers (cross-cutting) | [`protobuf.md`](protobuf.md) | Default — customize; keep only if the project exposes/consumes a gRPC API or uses protobuf for messages or events, and keep `api.md` with it |
