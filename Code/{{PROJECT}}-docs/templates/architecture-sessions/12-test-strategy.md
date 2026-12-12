@@ -87,7 +87,10 @@ built in rather than bolted on — especially where separately built pieces have
    coverage with OpenAPI/GraphQL/protobuf validation and tools such as Schemathesis, Dredd, or
    Newman-style checks; for GraphQL, GraphQL Inspector's `coverage` command lists the schema fields
    no test operation selects; for protobuf there is no line coverage of a schema either — the
-   server language's tool measures the handlers, and every RPC gets at least one test call.
+   server language's tool measures the handlers, and every RPC gets at least one test call; for
+   a web UI there is none of markup or CSS — run axe-core in component and end-to-end tests on
+   every page and state, and test each new flow by hand with a keyboard and a screen reader,
+   since automated tools find only part of the problems.
 8. **Performance / load testing.** Whether and when load tests run (ties to the performance
    targets in the Scaling & Performance architecture doc).
 9. **Coding standards per language.** Confirm the implementation language(s) from the
@@ -104,7 +107,7 @@ built in rather than bolted on — especially where separately built pieces have
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
    - **Prune** the default standards for languages this project won't use.
-   - **`sql.md`, `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, and `protobuf.md` are cross-cutting**, not 1.3 implementation languages:
+   - **`sql.md`, `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, and `web-ui.md` are cross-cutting**, not 1.3 implementation languages:
      keep `sql.md` if the project uses a relational database, `mongodb.md` if it stores data in
      MongoDB or a MongoDB-compatible service (the Data Model architecture doc's storage-choice
      decision), `shell.md` if it ships shell scripts
@@ -114,16 +117,20 @@ built in rather than bolted on — especially where separately built pieces have
      runs on GitLab CI/CD (the Infrastructure & Deployment architecture doc's build & deploy
      pipeline decision; the workflows Throughstone ships are GitHub Actions), `docker.md` if it builds container images
      and `kubernetes.md` if it runs on Kubernetes (both the Infrastructure & Deployment architecture
-     doc's compute-model decision); and, from the Interface Contracts architecture doc's boundary
+     doc's compute-model decision); from the Interface Contracts architecture doc's boundary
      inventory and contract-style decision, `api.md` if any boundary is an HTTP/REST API the
      project exposes or consumes, `graphql.md` if any is a GraphQL API, and `protobuf.md` if any is a gRPC API or
      carries protobuf messages or events (keep `api.md` with `graphql.md` or `protobuf.md`, since
-     both take their shared conventions from there)
+     both take their shared conventions from there); and `web-ui.md` if the Architecture Overview
+     architecture doc's client-surfaces decision includes a web app or any other UI a browser
+     engine renders (a desktop app on Electron or Tauri, or a webview in a native app; the UI /
+     Design System architecture doc records the CSS approach and accessibility target it follows)
      — regardless of the language list; prune any that don't apply.
      `sql.md`'s and `mongodb.md`'s rules are secondary to the language docs where they conflict; `api.md`,
      `graphql.md`, and `protobuf.md` are the house styles that complement the HTTP/REST, GraphQL,
      and gRPC/protobuf interface contract artifacts and policy from the Interface Contracts
-     architecture doc.
+     architecture doc; `web-ui.md` covers the markup and styles a UI renders, and its component
+     code follows the language docs.
 
 ## Output
 Write `architecture/12-test-strategy.md` — the Test Strategy architecture doc (use

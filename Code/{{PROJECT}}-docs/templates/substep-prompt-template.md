@@ -42,7 +42,10 @@
      interface contract artifact it names; include
      coding-standards/api.md for HTTP/REST endpoints (and graphql.md with it for GraphQL, or
      protobuf.md with it for gRPC or protobuf) so the
-     house style — timestamps, pagination, errors, versioning — stays consistent across endpoints. For security-sensitive
+     house style — timestamps, pagination, errors, versioning — stays consistent across endpoints.
+     For any substep that builds or changes a UI a browser engine renders, include the UI / Design
+     System architecture doc (`architecture/*-ui-design-system.md`) and
+     coding-standards/web-ui.md. For security-sensitive
      work — auth/AuthZ, secrets, sensitive data, public attack surface, dependency/security
      controls, or accepted security risk — include the Security & Threat Model architecture doc
      (`architecture/*-security-threat-model.md`) and relevant `registries/risks.yml` rows.
@@ -58,7 +61,7 @@
 - overview.md
 - architecture/NN-…
 - ADR-XXXX-…
-- coding-standards/…  (include coding-standards/api.md for HTTP/REST API-touching substeps, and graphql.md with it for GraphQL, or protobuf.md with it for gRPC or protobuf)
+- coding-standards/…  (include coding-standards/api.md for HTTP/REST API-touching substeps, and graphql.md with it for GraphQL, or protobuf.md with it for gRPC or protobuf; web-ui.md for UI work)
 - <repo>/README.md  (for each repo or code folder this substep touches)
 
 ## Scope

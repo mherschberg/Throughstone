@@ -9,6 +9,18 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Default coding standard for web UI markup, styling and accessibility.**
+  `coding-standards/web-ui.md` covers any UI a browser engine renders, whatever framework builds
+  it: WCAG 2.2 AA as the target, semantic HTML and landmarks, native elements before ARIA,
+  keyboard access and visible focus, labelled forms and their errors, alt text, contrast, reduced
+  motion, responsive layout, design tokens as CSS custom properties, class naming and scoping for
+  plain CSS, CSS Modules or Tailwind, `!important` only where it must win, the Core Web Vitals,
+  linting with Stylelint and eslint-plugin-jsx-a11y, and axe-core checks backed by testing by hand
+  with a keyboard and a screen reader. Component code follows its language's standard. The Test
+  Strategy session keeps it when the client surfaces include a web app or another UI a browser
+  engine renders, and its coverage defaults now include accessibility checks. The UI / Design
+  System session now defaults to WCAG 2.2 AA instead of 2.1 AA, and it and the substep prompt
+  template point to the new standard.
 - **Default coding standard for Protocol Buffers and gRPC.** `coding-standards/protobuf.md` covers
   protobuf schemas, whether a gRPC API exchanges them or they carry events and other messages,
   with gRPC sections a project without gRPC drops: proto3 by default or an Edition, packages

@@ -96,13 +96,13 @@ now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
 
 To get the new Ruby on Rails, PHP, Swift, Kotlin, Terraform, GitHub Actions, GitLab CI/CD,
-GraphQL, gRPC and Protocol Buffers, Docker, Kubernetes or MongoDB coding standard, copy
+GraphQL, gRPC and Protocol Buffers, Docker, Kubernetes, MongoDB or web UI coding standard, copy
 `coding-standards/ruby.md`, `coding-standards/php.md`, `coding-standards/swift.md`,
 `coding-standards/kotlin.md`, `coding-standards/terraform.md`,
 `coding-standards/github-actions.md`, `coding-standards/gitlab-ci.md`,
 `coding-standards/graphql.md`, `coding-standards/protobuf.md`, `coding-standards/docker.md`,
-`coding-standards/kubernetes.md` or `coding-standards/mongodb.md` from the scaffold into yours
-if your project uses that stack, and add its row to the table in your `coding-standards/README.md`.
+`coding-standards/kubernetes.md`, `coding-standards/mongodb.md` or `coding-standards/web-ui.md`
+from the scaffold into yours if your project uses that stack, and add its row to the table in your `coding-standards/README.md`.
 For `ruby.md`, `php.md`, `swift.md` or `kotlin.md`, also copy that README's new bullet on sections marked for a
 framework.
 `graphql.md` and `protobuf.md` take their shared conventions from `api.md`, so keep `api.md` too,
@@ -113,6 +113,11 @@ haven't run the Test Strategy session yet, also take
 If you haven't run the Interface Contracts session yet, take
 `templates/architecture-sessions/11-interface-contracts.md` too, so it asks for every boundary's
 protocol and every event's payload encoding.
+If you haven't run the UI / Design System session yet, take
+`templates/architecture-sessions/07-ui-design-system.md` too, so it defaults to WCAG 2.2 AA and
+points to `web-ui.md`; if you have, `web-ui.md` follows the accessibility target your UI / Design
+System doc records. Substeps name `web-ui.md` for UI work once you take
+`templates/substep-prompt-template.md` (in the group above).
 
 For the new **Documentation** and **Testing** sections in `shell.md`, the new **Testing** section
 in `sql.md`, and the new cross-links in `docker.md`, `github-actions.md`, `gitlab-ci.md` and
