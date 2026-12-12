@@ -133,6 +133,11 @@ yet, take `templates/architecture-sessions/12-test-strategy.md`, so it asks abou
 version; if you are adopting an existing codebase and haven't landed the baseline, take
 `RETCON-PROMPT.md` too.
 
+So that each S1 Security Sweep checks whether the project's runtimes and toolchains are still
+supported, merge the new row in the scaffold's `runbooks/security-review-s1-checklist.md` into
+yours, and take `templates/reports/security/s1-security-sweep-report-template.md`. An S1 report
+already written stays as it is.
+
 ### 2.0 migration
 
 This section says only what to do. What changed, and why, is in this release's section of

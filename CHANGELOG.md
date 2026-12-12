@@ -9,6 +9,13 @@ any project built with it.
 
 ## [Unreleased]
 
+- **The S1 Security Sweep checks that runtimes and toolchains are still supported.** A new row
+  in `runbooks/security-review-s1-checklist.md` lists each language runtime, framework, base
+  image and build toolchain the project pins, with the date its maintainers end support. One
+  already unsupported, or leaving support before the next S1 is due, is a finding; where a newer
+  supported release exists, the sweep asks whether to upgrade or stay. It rides S1's existing
+  cadence, quarterly by default, so the check-in's Security-review gate brings it round without
+  a new check-in type. The S1 report template's dependency evidence names it.
 - **The Java standard's baseline moves to Java 25.** `coding-standards/java.md` now targets
   Java 25 or later, the current LTS release, instead of Java 21. Java 27, out since
   September 2026, is not an LTS release, so the baseline stays on 25.
