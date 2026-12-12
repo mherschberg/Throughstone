@@ -8,7 +8,7 @@
 > **Ruby first, Rails where it applies.** The sections marked *(Rails)* assume a Rails app; drop
 > them for a plain Ruby gem or script.
 
-**Baseline:** a supported Ruby 3.x release pinned in `.ruby-version`, and a supported Rails
+**Baseline:** a supported Ruby release pinned in `.ruby-version`, and a supported Rails
 release. Follow the community [Ruby Style Guide](https://rubystyle.guide/) and
 [Rails Style Guide](https://rails.rubystyle.guide/). Lint and format with **RuboCop** plus the
 `rubocop-rails`, `rubocop-performance`, and `rubocop-rspec` or `rubocop-minitest` plugins (new
