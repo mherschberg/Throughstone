@@ -86,8 +86,10 @@ treated as errors in CI so the standard is enforced, not just documented.
   is the simplest path to thread safety.
 
 ## Testing
-- **xUnit** (or NUnit/MSTest) with **FluentAssertions** for readable assertions and a mocking
-  library (**Moq** or **NSubstitute**). Tests live in a parallel `tests/` project.
+- **xUnit** (or NUnit/MSTest) with **AwesomeAssertions** for readable assertions (the
+  Apache-2.0 fork of FluentAssertions, which needs a paid licence for commercial use from
+  version 8) and a mocking library (**Moq** or **NSubstitute**). Tests live in a parallel
+  `tests/` project.
 - Name tests for the behavior under test, follow Arrange-Act-Assert, and keep them fast and
   deterministic — no sleeps, no shared mutable state. Gate slow/integration tests behind a
   trait/category so the unit suite stays quick.
