@@ -87,7 +87,7 @@ mono-repo-for-now it is a folder inside the root repo (§7).
   supersedes it, or append a dated amendment. There's an index at `adr/README.md`.
 
 Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
-`mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`; defaults ship for common languages, and the Test Strategy session
+`mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
 reconciles them to the stack you pick and records the result in the Test Strategy architecture
 doc — review what's there, add what's missing, prune the rest), `runbooks/`
 (repeatable procedures — `runbooks/README.md` lists the ones that ship; add your own

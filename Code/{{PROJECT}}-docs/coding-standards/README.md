@@ -19,7 +19,9 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   pagination, errors, versioning), `graphql.md` (the house style for GraphQL APIs — naming,
   nullability, connections, errors, schema evolution, query limits), and `protobuf.md` (the house
   style for Protocol Buffers schemas and gRPC services — naming, field numbers, compatible changes,
-  standard methods, status codes, deadlines). **These are starting points — review and
+  standard methods, status codes, deadlines), and `web-ui.md` (markup, styling, and accessibility
+  for any UI a browser engine renders — semantic HTML, keyboard and focus, contrast, CSS tokens and
+  scoping, Core Web Vitals). **These are starting points — review and
   customize them** to match your stack, tooling, and team conventions. Nothing here is
   fixed law; treat the shipped contents as a draft to edit, not a rule to obey.
 - You only need the file(s) for the language(s) you actually use. The **Test Strategy session**
@@ -78,3 +80,4 @@ the rest, and customize the contents to match your team.
 | API design (cross-cutting) | [`api.md`](api.md) | Default — customize; keep only if the project exposes/consumes an HTTP API |
 | GraphQL API design (cross-cutting) | [`graphql.md`](graphql.md) | Default — customize; keep only if the project exposes/consumes a GraphQL API, and keep `api.md` with it |
 | gRPC / Protocol Buffers (cross-cutting) | [`protobuf.md`](protobuf.md) | Default — customize; keep only if the project exposes/consumes a gRPC API or uses protobuf for messages or events, and keep `api.md` with it |
+| Web UI: HTML, CSS, accessibility (cross-cutting) | [`web-ui.md`](web-ui.md) | Default — customize; keep only if the project has a UI a browser engine renders (a web app or site, Electron or Tauri, a webview) |
