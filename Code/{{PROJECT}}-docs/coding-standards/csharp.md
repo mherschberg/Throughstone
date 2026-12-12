@@ -5,7 +5,7 @@
 > decision (a chosen framework, a logging library), record the *why* in an ADR and link it
 > from this file.
 
-**Baseline:** target a supported LTS release (.NET 8 or later). Follow Microsoft's
+**Baseline:** target a supported LTS release (.NET 10 or later). Follow Microsoft's
 [C# Coding Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 and the [Framework Design Guidelines](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/)
 for naming; the points below are where we're opinionated. Enforce style with an
