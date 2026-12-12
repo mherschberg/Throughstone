@@ -1,0 +1,31 @@
+# Method integrity check: runs the Throughstone "doctor" (scripts/check.sh in the docs hub) in
+# every pipeline, so structural drift fails it instead of slipping through review. It is the
+# GitLab counterpart of .github/workflows/method-check.yml, whose header says what the doctor
+# checks and why the repo registry is left to the check-in. The root .gitlab-ci.yml that
+# includes this file decides when it runs.
+#
+# Copy this to .gitlab/ci/method-check.yml in the docs hub, or at the workspace root in a
+# mono-repo-for-now project, beside that root's .gitlab-ci.yml. The script finds the doctor in
+# either layout. See templates/ci/README.md in the docs hub.
+
+method-check:
+  # bash, grep, sed, awk and coreutils: everything check.sh runs. Pinned by digest; Renovate's
+  # pinDigests bumps it (coding-standards/gitlab-ci.md).
+  image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 # trixie-slim
+  timeout: 10 minutes
+  script:
+    - |
+      # A mono checkout is the workspace root, where a scripts/check.sh may be the project's own,
+      # so the docs hub under Code/ comes first. A hub that is its own repo has no Code/.
+      doctor=""
+      for candidate in Code/*-docs/scripts/check.sh; do
+        if [ -f "$candidate" ]; then doctor="$candidate"; break; fi
+      done
+      if [ -z "$doctor" ] && [ -f scripts/check.sh ]; then
+        doctor=scripts/check.sh
+      fi
+      if [ -z "$doctor" ]; then
+        echo "No Throughstone check.sh found." >&2
+        exit 1
+      fi
+      bash "$doctor"

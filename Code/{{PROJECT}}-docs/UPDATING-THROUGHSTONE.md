@@ -29,7 +29,7 @@ multiple repos, turn it into a tracked STEP before applying it, once the kickoff
 |--------|----------|---------------|
 | **Tools / scripts** | `scripts/status.sh`, `scripts/check.sh`, `scripts/setup-workspace.sh` | Review required. May be replaced when local still matches the installed baseline, but still report behavioral implications. |
 | **Process docs** | `METHOD.md`, `AGENTS.md`, `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `runbooks/*.md`, `coding-standards/*.md` | Review required. Changes may alter how contributors or agents work. Apply as a coherent group when files reference each other. |
-| **Templates for future use** | `templates/*.md`, `templates/architecture-sessions/*.md`, `templates/ci/*.yml` | Future-only by default. Updating them affects newly generated docs/sessions/repos; it does not rewrite existing generated outputs. |
+| **Templates for future use** | `templates/*.md`, `templates/architecture-sessions/*.md`, `templates/ci/*.yml`, `templates/ci/gitlab/*.yml` | Future-only by default. Updating them affects newly generated docs/sessions/repos; it does not rewrite existing generated outputs. |
 | **Stamped/generated files** | a repo `README.md` Throughstone stamped, the `## Role in <project>` section it adds to a README the repo already had, `LICENSE-THROUGHSTONE`, copied CI workflows, `.env.example`, STEP plans | Project-owned after creation. Never auto-update; provide advisory diffs only if explicitly requested. |
 | **Project state** | `overview.md`, `architecture/`, `adr/`, `prompts/STEP-index.md`, `prompts/<phase>/`, application code repos | Never auto-update from upstream Throughstone. Changes happen through the normal method: sessions, ADRs, STEPs, and check-ins. |
 
@@ -94,6 +94,17 @@ branch; add the top-level `permissions:` block; give the job `timeout-minutes`; 
 checkout the template's SHA pin and `persist-credentials: false`, as `templates/ci/code-repo-ci.yml`
 now shows. Edit it rather than copying the template
 over it, since your copy holds the repo's own test command.
+
+To get the CI starter for GitLab CI/CD, copy the scaffold's `templates/ci/README.md` and
+`templates/ci/gitlab/` into yours, and take `runbooks/register-repo.md`,
+`runbooks/splitting-repos.md` and `runbooks/check-in.md`, so they point at the starter for the
+project's CI platform. If your project's CI runs on GitLab, place the method check as that
+README's §1 says, and stamp the test starter into each code repo as its §2 says, with the repo's
+test command filled in; a repo that already has a `.gitlab-ci.yml` keeps it, and you add the
+`test` job to it by hand. If you haven't run the Infrastructure & Deployment session yet, also
+take `templates/architecture-sessions/08-infrastructure-deployment.md`, so it names the CI
+platform; if you haven't run the Test Strategy session, take
+`templates/architecture-sessions/12-test-strategy.md` too.
 
 To get the new Ruby on Rails, PHP, Swift, Kotlin, Terraform, GitHub Actions, GitLab CI/CD,
 GraphQL, gRPC and Protocol Buffers, Docker, Kubernetes, MongoDB or web UI coding standard, copy
