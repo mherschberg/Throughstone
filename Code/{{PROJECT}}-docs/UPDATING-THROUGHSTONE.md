@@ -76,10 +76,10 @@ This section says only what to do. What changed, and why, is in this release's s
 Throughstone's `CHANGELOG.md`. It starts from 2.0.
 
 Nothing in your project needs migrating. To get the new checklists, the choice of when a
-substep's work is committed, the gap check in a STEP's review, and acceptance criteria in a STEP's
-PLAN, pull these as one review-required group: `BOOTSTRAP-PROMPT.md`, `METHOD.md`,
-`prompts/README.md`, `templates/substep-prompt-template.md`, `templates/step-plan-template.md`
-and `templates/planning-session.md`.
+substep's work is committed, the check of a new STEP's PLAN before it is built, the gap check in a
+STEP's review, and acceptance criteria in a STEP's PLAN, pull these as one review-required group:
+`BOOTSTRAP-PROMPT.md`, `METHOD.md`, `prompts/README.md`, `templates/substep-prompt-template.md`,
+`templates/step-plan-template.md` and `templates/planning-session.md`.
 Leave your `.throughstone/local-user.md` alone: the first substep written from the new template
 asks for the **Commits** value and adds it. A PLAN already written keeps its own Definition of
 done; to have the gap check for that STEP, copy its line from the new PLAN template into it.

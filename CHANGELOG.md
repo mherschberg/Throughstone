@@ -20,6 +20,14 @@ any project built with it.
   cited by the Test plan row that tests it, a Definition-of-done line checks they are met, and
   the STEP review's gap check compares the work against them. Thin STEPs, such as check-ins, never
   have them. A project without the line has them off.
+- **A new STEP's PLAN is checked before anything is built from it.** Before the agent shows you
+  a PLAN it wrote, it rereads the PLAN and its substep prompts against the ADRs, architecture
+  docs, Test Strategy and `registries/risks.yml` rows that bear on the STEP's area, including any
+  the PLAN didn't cite, and checks that each prompt matches the PLAN's substep table and Test
+  plan. It fixes its own slips in the draft and lists them for you. Where the PLAN would go
+  against a decision already made, you choose: change the PLAN, replace the decision with a new
+  ADR, or accept it as a risk. Thin STEPs, such as check-ins, skip it. It is the before-building
+  partner of the gap check in a STEP's review, and needs no new command.
 - **CI starter for GitLab CI/CD.** `templates/ci/gitlab/` holds the GitLab counterpart of both
   gates: a root `.gitlab-ci.yml` that runs a pipeline for every merge request and every push to
   the default branch, and includes one job file each for the method check and a code repo's
