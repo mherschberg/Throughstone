@@ -163,10 +163,20 @@ teammate will need later.
      output-doc number. Don't copy a session into a new prompt. Give that STEP's index row the
      title `Conditional session: <topic>` so the resolver runs it before ordinary planned
      implementation work.
-6. **Update `prompts/STEP-index.md`**: set the STEP's status. Then present the PLAN and
-   substep list to the user and **stop for approval** before running any substep. Do not
-   continue from planning into execution unless the user explicitly asks for a specific
-   substep, e.g. `run substep N.1`.
+6. **Check the PLAN before anyone builds from it**, unless the STEP is thin (step 5). This
+   **consistency check** reads two ways. Outward: compare the PLAN and its substep prompts with
+   every ADR, architecture doc (the Test Strategy included) and
+   `Code/{{PROJECT}}-docs/registries/risks.yml` row that bears on the STEP's area, not only
+   those the PLAN cites. Inward: each prompt produces what the substep table says, in the order
+   its dependencies allow, and every code-changing substep and acceptance criterion has its Test
+   plan row or a stated reason for none. Fix your own slips in the draft and list them for the
+   user. A **conflict**, where the PLAN works only by going against a decision already made, is
+   the user's call: change the PLAN, supersede the decision with a new ADR, or accept it as a
+   risk in that register. Finding nothing is a result too, so say so.
+   Then **update `prompts/STEP-index.md`**: set the STEP's status. Present the PLAN, the substep
+   list and what the check found to the user and **stop for approval** before running any
+   substep. Do not continue from planning into execution unless the user explicitly asks for a
+   specific substep, e.g. `run substep N.1`.
 7. **On completion:** commit any of the STEP's work not yet committed, then run the STEP's
    review — your team's standard **PR / code review** (the method doesn't redefine it), plus
    the doc-drift check and, for a STEP that changes code and isn't thin, the **gap check**.
