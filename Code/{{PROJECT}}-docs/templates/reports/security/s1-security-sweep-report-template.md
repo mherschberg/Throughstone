@@ -213,7 +213,8 @@ change markers recorded: TBD
 **Outcome:** TBD
 
 **Evidence:** Dependency alerts, vulnerability audits, exploited advisories, vendor advisories,
-SAST/security lint, artifact/IaC alerts, and CI supply-chain surfaces reviewed: TBD
+SAST/security lint, artifact/IaC alerts, CI supply-chain surfaces, and the support status of
+each pinned runtime, framework, base image, and toolchain reviewed: TBD
 
 **Notes:** TBD
 
