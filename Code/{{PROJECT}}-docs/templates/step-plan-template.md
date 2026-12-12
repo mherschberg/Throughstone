@@ -12,6 +12,14 @@
 ## Motivation
 <!-- Why this STEP exists. What it unblocks. Where it sits in the arc of the project. -->
 
+## Acceptance criteria
+<!-- Only when step 2 of the recipe in prompts/README.md calls for them; otherwise delete this
+     section. Each criterion is one thing a user can observe, numbered so the Test plan and the
+     STEP review can cite it; use Given/When/Then where a precondition matters. Anything
+     undecided goes under Open questions. -->
+- AC1: {{e.g. A signed-in user can export any report they own as CSV.}}
+- AC2: {{e.g. Given an expired share link, when someone opens it, they see "Link expired".}}
+
 ## Decisions already locked
 <!-- Decisions from prior STEPs/ADRs that this STEP must respect. Reference by ADR number
      or architecture doc. Carrying these forward keeps a shared mental model. -->
@@ -61,7 +69,9 @@
      to choose the applicable tiers; prune rows that do not apply and add project-specific ones
      where needed. Every code-changing substep should either appear here or state why tests are
      not applicable. Choose the run timing deliberately: either per substep, a dedicated final
-     verification substep, or another stated gate. -->
+     verification substep, or another stated gate. When this PLAN has acceptance criteria, cite
+     each one in the "Tests to create or update" cell of the row that covers it, e.g.
+     "export flow e2e (AC1, AC2)"; a criterion no row cites says why it isn't tested. -->
 
 | Test tier / surface | Substep(s) | Tests to create or update | Run timing | Command / gate | Notes |
 |---------------------|------------|---------------------------|------------|----------------|-------|
@@ -126,6 +136,8 @@
 - [ ] All tests named in the STEP test plan pass at the end of this STEP — ideally the full
       suite (unit + integration/API/e2e/security as applicable). <!-- the default bar; narrow
       or widen with a stated reason -->
+- [ ] Each acceptance criterion is met, and covered by a passing test or the PLAN says why not.
+      <!-- drop when this PLAN has no Acceptance criteria -->
 - [ ] Each substep's status matches what's on disk: no test is reported as passed that wasn't
       run, and the commits, branches and files this PLAN cites exist.
 - [ ] The STEP review's gap check compared what was built with this PLAN (missing, partial,

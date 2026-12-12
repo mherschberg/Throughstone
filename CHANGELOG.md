@@ -9,6 +9,17 @@ any project built with it.
 
 ## [Unreleased]
 
+- **A STEP's PLAN can state the behaviour it delivers before its design.** A new setting in
+  `overview.md`, `<!-- ACCEPTANCE-CRITERIA: on -->` or `off`, says whether STEP PLANs carry
+  acceptance criteria; the implementation planning session asks, suggesting `on` when the product
+  has users. With it on, the agent planning each STEP judges whether the STEP changes what a user
+  sees or does, tells you which way it went, and lets you overrule it. When the STEP does, you
+  agree numbered criteria (`AC1`, `AC2`, …), each one thing a user can observe, written in
+  Given/When/Then where a precondition matters. The PLAN gets an **Acceptance criteria** section
+  after Motivation, each criterion is cited by the Test plan row that tests it, a
+  Definition-of-done line checks they are met, and the STEP review's gap check compares the work
+  against them. Thin STEPs, such as check-ins, never have them. A project without the line has
+  them off.
 - **The S1 Security Sweep checks that runtimes and toolchains are still supported.** A new row
   in `runbooks/security-review-s1-checklist.md` lists each language runtime, framework, base
   image and build toolchain the project pins, with the date its maintainers end support. One

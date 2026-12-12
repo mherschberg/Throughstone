@@ -469,4 +469,37 @@ for p in "step 7 of the recipe in" "the gap check included"; do
   contains "$METHOD" "$p" || fail "METHOD.md section 10 no longer sends the STEP review to step 7 of the recipe in prompts/README.md (missing: $p)"
 done
 
+# --- 15. The acceptance-criteria setting ------------------------------------------
+# overview.md's ACCEPTANCE-CRITERIA line says whether STEP PLANs state acceptance criteria. No
+# script reads it: the agent planning a STEP does, following step 2 of the recipe in
+# prompts/README.md. So the literal has three writers and one reader that must agree: the overview
+# template seeds it, the planning session writes it, and the recipe reads it. The PLAN template's
+# section and its Definition-of-done line point at that recipe step, and the gap check in step 7
+# compares against the criteria.
+ac_line="$(grep -F '<!-- ACCEPTANCE-CRITERIA:' "$OVERVIEW_TPL" | head -1 || true)"
+case "$ac_line" in
+  '<!-- ACCEPTANCE-CRITERIA: on -->'|'<!-- ACCEPTANCE-CRITERIA: off -->') : ;;
+  *) fail "templates/overview-template.md no longer seeds an ACCEPTANCE-CRITERIA line reading on or off (found: \"$ac_line\")" ;;
+esac
+recipe2="$(awk '/^2\. \*\*Confirm scope\*\*/ { f = 1 } /^3\. / { f = 0 } f' "$ROOT/prompts/README.md" | tr -s ' \t\n' ' ' || true)"
+[ -n "$recipe2" ] || fail "could not read step 2 (Confirm scope) out of the recipe in prompts/README.md"
+for k in "<!-- ACCEPTANCE-CRITERIA:" "**acceptance criteria**" "AC1"; do
+  case "$recipe2" in
+    *"$k"*) : ;;
+    *) fail "step 2 of the recipe in prompts/README.md no longer says when a STEP has acceptance criteria (missing: $k)" ;;
+  esac
+done
+contains "$DOCS/templates/planning-session.md" "<!-- ACCEPTANCE-CRITERIA:" \
+  || fail "templates/planning-session.md no longer names the ACCEPTANCE-CRITERIA line it writes into overview.md"
+contains "$PLAN_TPL" "## Acceptance criteria <!-- Only when step 2 of the recipe in prompts/README.md" \
+  || fail "the STEP PLAN template's Acceptance criteria section no longer points at step 2 of the recipe in prompts/README.md"
+case "$plan_dod" in
+  *"Each acceptance criterion is met"*) : ;;
+  *) fail "the STEP PLAN template's Definition of done no longer has the acceptance-criteria line" ;;
+esac
+case "$recipe7" in
+  *"any acceptance criteria"*) : ;;
+  *) fail "step 7 of the recipe in prompts/README.md no longer has the gap check compare against a PLAN's acceptance criteria" ;;
+esac
+
 echo "document contract ($(printf '%s\n' "$cites" | grep -c .) section citations, ${#conditionals[@]} conditional templates, marker $lic_token): PASS"
