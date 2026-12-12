@@ -377,8 +377,8 @@ trunks would not share step 1's tip.
    - **Its build and test entry point, and its CI gate.** The forward delete removed the origin's
      `Makefile`, CI config and test harness, so right now this repo has no way to build itself.
      Decide what it runs, then stamp the gate the same way a repo the method creates gets one:
-     `templates/ci/code-repo-ci.yml` into this repo's `.github/workflows/ci.yml`, with its test
-     command filled in — `templates/ci/README.md` says how, and `runbooks/register-repo.md` step 2
+     the test starter for the project's CI platform, with its test command filled in —
+     `templates/ci/README.md` §2 says which files and how, and `runbooks/register-repo.md` step 2
      asks for it in every code repo the method created. If the extracted
      code also calls into code that stayed behind, decide that here too —
      the options are duplicate it, put it in a third shared repo, have one side own it and expose
@@ -507,7 +507,9 @@ before step 5 clones anything — and split two folders that sit beside each oth
    and is dropped; and the root `.github/workflows/`, which `init.sh` placed for a mono project, is
    dropped too — the docs hub carries its own copy, which becomes that repo's own CI when the hub
    becomes a repo here; if the hub has no `.github/workflows/method-check.yml`, copy the root's
-   into the new hub when you stamp it at step 6. **Do not carry it to the new workspace root:**
+   into the new hub when you stamp it at step 6. On GitLab the root's `.gitlab-ci.yml` and
+   `.gitlab/` go the same way: if the hub has none, copy them into it at step 6, keeping only the
+   method-check `include:`. **Do not carry them to the new workspace root:**
    that root stops being a repository, nothing would run it there, and `scripts/check.sh` check 7
    warns on a root entry it does not expect, which step 10 reads as a failure. The last two need
    no decision of their own: the root `.gitignore` is the one path the mechanic exempts from every
@@ -585,15 +587,16 @@ before step 5 clones anything — and split two folders that sit beside each oth
    requires, while your own copy on disk shows them.
 
    **The test gate a code folder already carries starts running at step 7.** A code repo is
-   stamped with `templates/ci/code-repo-ci.yml` when it is scaffolded, and in a mono project that
-   workflow has never run once — GitHub reads workflows only at a repository root
-   (`templates/ci/README.md` §2). The un-nest at step 5 carries `.github/` up with everything
-   else, so from step 7's push it sits at a repository root with a remote behind it and gates
-   every push to the trunk branch and every pull request. **If its `Configure me` step was never replaced it `exit 1`s, and
-   the repo's first push is red** — the gate doing exactly what it was stamped to do, on a repo
-   you created a moment ago. Open each code repo's `.github/workflows/ci.yml` before you push and
-   fill in its toolchain and test command — **and commit that edit with the rest of this step**,
-   since `ci.yml` is a tracked file the clone brought across and step 7 pushes only what is
+   stamped with its platform's test starter when it is scaffolded, and in a mono project that
+   gate has never run once — GitHub and GitLab read CI config only at a repository root
+   (`templates/ci/README.md` §2). The un-nest at step 5 carries `.github/` or `.gitlab-ci.yml` and
+   `.gitlab/` up with everything else, so from step 7's push it sits at a repository root with a
+   remote behind it and gates every push to the trunk branch and every pull or merge request.
+   **If its placeholder was never replaced it `exit 1`s, and the repo's first push is red** — the
+   gate doing exactly what it was stamped to do, on a repo you created a moment ago. Open each
+   code repo's test starter (`.github/workflows/ci.yml`, or `.gitlab/ci/test.yml`) before you push
+   and fill in its toolchain and test command — **and commit that edit with the rest of this
+   step**, since it is a tracked file the clone brought across and step 7 pushes only what is
    committed — or go in knowing the gate stays red until somebody does. A folder that was never
    stamped has nothing to go live, and this case does not stamp one: each repo brings across the
    gate it already had. Step 1's CI decision is a different one — the root workflows the new

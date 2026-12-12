@@ -53,12 +53,13 @@ built in rather than bolted on — especially where separately built pieces have
 5. **System / end-to-end tests.** How the whole system is tested together, and where tests
    that span more than one codebase live (often a dedicated tests repo or folder).
 6. **CI gates.** What must pass before code merges and before it deploys (tests, linters,
-   type checks, build). Keep the gate fast enough that people don't route around it. Two
-   workflows ship: the method-integrity check (`.github/workflows/method-check.yml`, which runs
-   `scripts/check.sh`), already live, and a test workflow to fill in for each codebase
-   (`templates/ci/code-repo-ci.yml`). See `templates/ci/README.md`.
+   type checks, build). Keep the gate fast enough that people don't route around it. Two gates
+   ship, for GitHub Actions and GitLab CI/CD: the method-integrity check, which runs
+   `scripts/check.sh`, and a test starter to fill in for each codebase. See
+   `templates/ci/README.md`, which also says how the platform the Infrastructure & Deployment
+   architecture doc picked gets its files.
    Under `layout: mono` each code folder still gets its own copy when it is registered, even where
-   a root workflow runs its tests: the root copy is an addition, not a replacement, and the
+   a root pipeline runs its tests: the root copy is an addition, not a replacement, and the
    folder's own copy gates it once a split makes it a repository.
    Include the contract-validation gates chosen in the Interface Contracts architecture doc where they apply.
 7. **Coverage tooling and reporting.** For each real implementation language, choose the
@@ -117,7 +118,7 @@ built in rather than bolted on — especially where separately built pieces have
      Terraform or OpenTofu (the Infrastructure & Deployment architecture doc's infrastructure-as-code
      decision), `github-actions.md` if its CI runs on GitHub Actions and `gitlab-ci.md` if it
      runs on GitLab CI/CD (the Infrastructure & Deployment architecture doc's build & deploy
-     pipeline decision; the workflows Throughstone ships are GitHub Actions), `docker.md` if it builds container images
+     pipeline decision), `docker.md` if it builds container images
      and `kubernetes.md` if it runs on Kubernetes (both the Infrastructure & Deployment architecture
      doc's compute-model decision); from the Interface Contracts architecture doc's boundary
      inventory and contract-style decision, `api.md` if any boundary is an HTTP/REST API the
