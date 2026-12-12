@@ -36,6 +36,8 @@ standard so the codebase stays consistent regardless of who (or which agent) wri
   with that framework's equivalents, written from its own docs.
 - If a standard reflects a decision (e.g. "we use X error-handling pattern because…"),
   link the ADR that records why.
+- If the project runs a release older than a standard's **Baseline**, edit that Baseline to
+  name the version it runs, and link the ADR when it stays there on purpose.
 
 ## Documentation & comments  (all languages)
 A project-wide rule; each language file shows the idiomatic *form* and the lint that

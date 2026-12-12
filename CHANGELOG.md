@@ -49,6 +49,13 @@ any project built with it.
   session keeps `protobuf.md`, with `api.md`, when that decision or the doc's boundary inventory
   shows a gRPC API or protobuf messages or events, and now keys `api.md` and `graphql.md` to the
   same decision.
+- **A project can stay on a release older than a coding standard's Baseline.** The coding
+  standards README says to edit the Baseline to name the version the project runs, and to link
+  an ADR when it stays there on purpose. The Test Strategy session points out the version each
+  shipped standard names, which can be behind today's releases, and asks whether the project will
+  use it. Adopting an existing codebase compares each kept standard's Baseline with the version
+  the code pins and, where the code is older, asks whether to stay on it or note an upgrade,
+  rather than reporting it as a miss.
 - **Default coding standard for Kubernetes.** `coding-standards/kubernetes.md` covers Kubernetes
   manifests and Helm charts: the recommended labels, namespaces, declarative config applied from
   version control, images pinned by digest, resource requests and limits, readiness, liveness and

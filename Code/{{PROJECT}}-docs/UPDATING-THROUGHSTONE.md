@@ -127,6 +127,12 @@ of those files you kept rather than copying it over, since your copy may hold yo
 So that a native-app session run as a later STEP adds a standard for any language it brings in,
 take `templates/architecture-sessions/conditional-native-app.md`.
 
+To keep a release older than a standard's Baseline on record, merge the new bullet from the
+scaffold's `coding-standards/README.md` into yours. If you haven't run the Test Strategy session
+yet, take `templates/architecture-sessions/12-test-strategy.md`, so it asks about each standard's
+version; if you are adopting an existing codebase and haven't landed the baseline, take
+`RETCON-PROMPT.md` too.
+
 ### 2.0 migration
 
 This section says only what to do. What changed, and why, is in this release's section of
