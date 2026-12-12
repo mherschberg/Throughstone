@@ -121,8 +121,9 @@ System doc records. Substeps name `web-ui.md` for UI work once you take
 
 For the new **Documentation** and **Testing** sections in `shell.md`, the new **Testing** section
 in `sql.md`, the new cross-links in `docker.md`, `github-actions.md`, `gitlab-ci.md` and
-`java.md`, and the .NET 10 baseline in `csharp.md`, merge the scaffold's change into each of those files you kept rather than copying it
-over, since your copy may hold your own edits. So that a native-app session run as a later STEP
+`java.md`, the .NET 10 baseline in `csharp.md`, and the Node 24 baseline in `typescript.md`,
+merge the scaffold's change into each of those files you kept rather than copying it over, since
+your copy may hold your own edits. So that a native-app session run as a later STEP
 adds a standard for any language it brings in, take
 `templates/architecture-sessions/conditional-native-app.md`.
 
