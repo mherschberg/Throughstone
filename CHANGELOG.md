@@ -9,218 +9,265 @@ any project built with it.
 
 ## [Unreleased]
 
-- **The upgrade guide lists what to watch for if you stay on the previous release.** Each
-  release's section of `UPDATING-THROUGHSTONE.md` now opens with the problems that release fixes,
-  written so a project that doesn't upgrade can hand the list to its agent.
-- **A STEP's PLAN can state the behaviour it delivers before its design.** A new setting in
+A smaller release than 2.0, mostly about how a STEP is planned and checked, and about coding
+standards. A STEP's PLAN is now checked against what the project has decided before anything is
+built from it, and the STEP's review checks what was built against the PLAN. Thirteen new default
+coding standards cover more languages, data stores, infrastructure and CI, and the standards that
+named releases past their end of support move to current ones. There is a CI starter for GitLab
+CI/CD, and `init.sh` shows your answers before the step that can't be undone. Have a 2.0 project?
+Staying is fine: the 2.1 section of `UPDATING-THROUGHSTONE.md` opens with the problems in 2.0 to
+watch for, and nothing in your project needs migrating if you upgrade. `METHOD.md` gives the method
+version as 1.2, up from 1.1.
+
+- **A STEP's PLAN is checked before and after it is built.** Before you see a new PLAN, the agent
+  checks it against the decisions, risks and Test Strategy that bear on the STEP, and you choose
+  what to do where it would go against one. At the STEP's review, the agent compares what was built
+  with the PLAN, and you choose which gaps to close before the STEP is done.
+- **A PLAN can say what users will be able to do before it says how.** Turn acceptance criteria on
+  in `overview.md`, and a STEP that changes what a user sees or does gets numbered criteria that its
+  tests and its review are held to.
+- **You choose when a substep's work is committed**: after each substep, or once at the end of the
+  STEP.
+- **New default coding standards** for Ruby on Rails, PHP, Swift, Kotlin, Terraform, Docker,
+  Kubernetes, MongoDB, GraphQL, Protocol Buffers and gRPC, web UI, GitHub Actions and GitLab CI/CD.
+  The Java, C# and TypeScript standards move to Java 25, .NET 10 and Node 24, and a project can stay
+  on an older release on purpose.
+- **A CI starter for GitLab CI/CD** sits beside the GitHub Actions one, and the shipped GitHub
+  workflows run once per push, with a read-only token and a timeout.
+- **`init.sh` shows every answer before the step that can't be undone**, asks you to confirm at a
+  terminal, and has a new `--dry-run`.
+
+### Sessions and STEPs
+
+- **New:** a new STEP's PLAN is checked before anything is built from it. Before the agent shows
+  you a PLAN it wrote, it rereads the PLAN and its substep prompts against the ADRs, architecture
+  docs, Test Strategy and `registries/risks.yml` rows that bear on the STEP's area, including any
+  the PLAN didn't cite, and checks that each prompt matches the PLAN's substep table and Test plan.
+  It fixes its own slips in the draft and lists them for you. Where the PLAN would go against a
+  decision already made, you choose: change the PLAN, replace the decision with a new ADR, or accept
+  it as a risk. Thin STEPs, such as check-ins, skip it. It needs no new command.
+- **New:** a STEP's review checks what was built against its PLAN. For a STEP that changes code, the
+  review compares the work with the PLAN and sorts each difference: planned but missing, only partly
+  done, built differently from the PLAN, or built without being asked for. You see each one with the
+  substep the agent would add for it, choose which to add, and the STEP isn't done until those are.
+  Work you didn't ask for but want to keep is recorded in the PLAN. New PLANs carry this as a
+  Definition-of-done line; a PLAN written before it can add the line by hand. *(Upgrade step 1.)*
+- **New:** a STEP's PLAN can state the behaviour it delivers before its design. A new setting in
   `overview.md`, `<!-- ACCEPTANCE-CRITERIA: on -->` or `off`, says whether STEP PLANs carry
   acceptance criteria; the implementation planning session asks, suggesting `on` for any project
   that has or will have other users, and `off` only for a personal one. With it on, the agent
   planning each STEP judges whether the STEP changes what a user sees or does, tells you which way
-  it went, and lets you overrule it. When the STEP does, you agree numbered criteria (`AC1`,
-  `AC2`, …), each one thing a user can observe, written in Given/When/Then where a precondition
-  matters. The PLAN gets an **Acceptance criteria** section after Motivation, each criterion is
-  cited by the Test plan row that tests it, a Definition-of-done line checks they are met, and
-  the STEP review's gap check compares the work against them. Thin STEPs, such as check-ins, never
-  have them. A project without the line has them off.
-- **A new STEP's PLAN is checked before anything is built from it.** Before the agent shows you
-  a PLAN it wrote, it rereads the PLAN and its substep prompts against the ADRs, architecture
-  docs, Test Strategy and `registries/risks.yml` rows that bear on the STEP's area, including any
-  the PLAN didn't cite, and checks that each prompt matches the PLAN's substep table and Test
-  plan. It fixes its own slips in the draft and lists them for you. Where the PLAN would go
-  against a decision already made, you choose: change the PLAN, replace the decision with a new
-  ADR, or accept it as a risk. Thin STEPs, such as check-ins, skip it. It is the before-building
-  partner of the gap check in a STEP's review, and needs no new command.
-- **CI starter for GitLab CI/CD.** `templates/ci/gitlab/` holds the GitLab counterpart of both
-  gates: a root `.gitlab-ci.yml` that runs a pipeline for every merge request and every push to
-  the default branch, and includes one job file each for the method check and a code repo's
-  tests. They follow `coding-standards/gitlab-ci.md`: `workflow: rules:` so each push runs one
-  pipeline, images pinned by digest, interruptible jobs and timeouts. The test job fails until
-  its image and test command are filled in, as the GitHub one does. The Infrastructure &
-  Deployment session now names the project's CI platform, and places the GitLab method check
-  when that is GitLab; registering a code repo stamps the matching test starter. The CI starter
-  README covers both platforms, and the registration, split and check-in runbooks and the Test
-  Strategy session point to it instead of naming GitHub's files.
+  it went, and lets you overrule it. When the STEP does, you agree numbered criteria (`AC1`, `AC2`,
+  …), each one thing a user can observe, written in Given/When/Then where a precondition matters.
+  The PLAN gets an **Acceptance criteria** section after Motivation, each criterion is cited by the
+  Test plan row that tests it, a Definition-of-done line checks they are met, and the STEP review
+  compares the work against them. Thin STEPs, such as check-ins, never have them. A project without
+  the line has them off. *(Upgrade step 1.)*
+- **New:** you choose when a substep's work is committed. The first substep to finish asks whether
+  to commit after each substep or once at the end of the STEP, and records the answer as
+  **Commits** in your `.throughstone/local-user.md`. The STEP's close commits whatever isn't
+  committed yet.
+- **Changed:** a test that wasn't run is reported as not run, never as passed. The substep and STEP
+  checklists now ask that what's reported matches what happened: a test or check that wasn't run,
+  or couldn't run, says so and why, and the commits, branches and files a substep or PLAN cites
+  exist.
 
-- **The S1 Security Sweep checks that runtimes and toolchains are still supported.** A new row
-  in `runbooks/security-review-s1-checklist.md` lists each language runtime, framework, base
-  image and build toolchain the project pins, with the date its maintainers end support. One
-  already unsupported, or leaving support before the next S1 is due, is a finding; where a newer
-  supported release exists, the sweep asks whether to upgrade or stay. It rides S1's existing
-  cadence, quarterly by default, so the check-in's Security-review gate brings it round without
-  a new check-in type. The S1 report template's dependency evidence names it.
-- **The Java standard's baseline moves to Java 25.** `coding-standards/java.md` now targets
-  Java 25 or later, the current LTS release, instead of Java 21. Java 27, out since
-  September 2026, is not an LTS release, so the baseline stays on 25.
-- **The C# standard recommends AwesomeAssertions instead of FluentAssertions.** From version 8,
-  FluentAssertions is free only for open-source and non-commercial use.
-  `coding-standards/csharp.md` now names AwesomeAssertions, its community fork under Apache 2.0,
-  which keeps the same style of assertions.
-- **The TypeScript standard's baseline moves to Node 24.** `coding-standards/typescript.md` now
-  asks for Node 24 or later instead of Node 20, which reached end of life on 30 April 2026. It
-  also says that `strict` mode, which it requires, has been TypeScript's default since 6.0, and
-  not to turn it off.
-- **The C# standard's baseline moves to .NET 10.** `coding-standards/csharp.md` now targets
-  .NET 10 or later, the current LTS release, instead of .NET 8, which left support on
-  10 November 2026.
-- **Default coding standard for web UI markup, styling and accessibility.**
-  `coding-standards/web-ui.md` covers any UI a browser engine renders, whatever framework builds
-  it: WCAG 2.2 AA as the target, semantic HTML and landmarks, native elements before ARIA,
-  keyboard access and visible focus, labelled forms and their errors, alt text, contrast, reduced
-  motion, responsive layout, design tokens as CSS custom properties, class naming and scoping for
-  plain CSS, CSS Modules or Tailwind, `!important` only where it must win, the Core Web Vitals,
-  linting with Stylelint and eslint-plugin-jsx-a11y, and axe-core checks backed by testing by hand
-  with a keyboard and a screen reader. Component code follows its language's standard. The Test
-  Strategy session keeps it when the client surfaces include a web app or another UI a browser
-  engine renders, and its coverage defaults now include accessibility checks. The UI / Design
-  System session now defaults to WCAG 2.2 AA instead of 2.1 AA, and it and the substep prompt
-  template point to the new standard.
-- **Default coding standard for Protocol Buffers and gRPC.** `coding-standards/protobuf.md` covers
-  protobuf schemas, whether a gRPC API exchanges them or they carry events and other messages,
-  with gRPC sections a project without gRPC drops: proto3 by default or an Edition, packages
-  ending in a major version, naming, a comment on every element, never reusing field numbers,
-  wire-safe changes, field presence, well-known types, standard methods, resource names,
-  pagination and field masks from Google's AIPs, status codes with `google.rpc.Status` details,
-  deadlines, retries, streaming only where it pays, TLS and authentication, health checking and
-  reflection, and testing against a real server. Buf lints, formats and checks every change for
-  breaking changes. It takes error hygiene, page-size caps, idempotency and versioning policy
-  from `api.md`. The Interface Contracts session now picks the protocol of every owned boundary,
-  not only those with a formal contract, and the payload encoding of events. The Test Strategy
-  session keeps `protobuf.md`, with `api.md`, when that decision or the doc's boundary inventory
-  shows a gRPC API or protobuf messages or events, and now keys `api.md` and `graphql.md` to the
-  same decision.
-- **A project can stay on a release older than a coding standard's Baseline.** The coding
-  standards README says to edit the Baseline to name the version the project runs, and to link
-  an ADR when it stays there on purpose. The Test Strategy session points out the version each
-  shipped standard names, which can be behind today's releases, and asks whether the project will
-  use it. Adopting an existing codebase compares each kept standard's Baseline with the version
-  the code pins and, where the code is older, asks whether to stay on it or note an upgrade,
-  rather than reporting it as a miss.
-- **Default coding standard for Kubernetes.** `coding-standards/kubernetes.md` covers Kubernetes
-  manifests and Helm charts: the recommended labels, namespaces, declarative config applied from
-  version control, images pinned by digest, resource requests and limits, readiness, liveness and
-  startup probes, the Restricted Pod Security Standard enforced at admission, a ServiceAccount per
-  workload with least-privilege RBAC, default-deny NetworkPolicies, secrets from an external store,
-  PodDisruptionBudgets and graceful shutdown, Helm chart layout, values and dependencies, a short
-  section on Kustomize, and validation with kubeconform, `helm lint`, and KubeLinter or Polaris.
-  The Test Strategy session keeps it when the project runs on Kubernetes.
-- **Default coding standard for Kotlin.** `coding-standards/kotlin.md` covers Kotlin to its
+Thanks to [lvinist](https://github.com/lvinist), whose
+[pull request #206](https://github.com/mherschberg/Throughstone/pull/206) proposed the last two.
+
+### Coding standards
+
+- **New:** default coding standard for Ruby, with Rails sections a plain Ruby project drops
+  (`coding-standards/ruby.md`), and for infrastructure as code with Terraform or OpenTofu
+  (`terraform.md`). The Test Strategy session offers `ruby.md` for review like the other language
+  defaults, and keeps `terraform.md`, like `shell.md`, only where the project uses it.
+  *(Upgrade step 4.)*
+- **New:** default coding standard for PHP. `coding-standards/php.md` covers PHP to PHP-FIG's PER
+  Coding Style, with Laravel sections a project without Laravel drops. The Test Strategy session
+  offers it for review like the other language defaults. *(Upgrade step 4.)*
+- **New:** default coding standard for Swift. `coding-standards/swift.md` covers Swift to
+  swift.org's API Design Guidelines, with a SwiftUI section a project without SwiftUI drops: the
+  Swift 6 language mode, swift-format, DocC comments, access control and value types, optionals
+  without force-unwrapping, errors with `throws`, structured concurrency with actors and `Sendable`,
+  `os.Logger` or swift-log, and tests in Swift Testing or XCTest, with XCTest for UI and performance
+  tests. The Test Strategy session offers it for review like the other language defaults, and names
+  Xcode's and `swift test`'s code coverage. *(Upgrade step 4.)*
+- **New:** default coding standard for Kotlin. `coding-standards/kotlin.md` covers Kotlin to its
   official coding conventions, on servers, Android, and Kotlin Multiplatform, with Android sections
   and bullets a project without Android drops: ktlint and detekt, KDoc, null safety without `!!`,
   sealed classes and exhaustive `when`, Java interop, nullable or sealed result types rather than
   `Result` for failures callers handle, structured concurrency with injected dispatchers and
-  cooperative cancellation, Flow, SLF4J or Android logging, and tests in JUnit Jupiter (JUnit 4
-  on Android) with kotlin.test, MockK, and kotlinx-coroutines-test. The Test Strategy session
-  offers it for review like the other language defaults, and names Kover for coverage.
-- **Default coding standard for Swift.** `coding-standards/swift.md` covers Swift to swift.org's
-  API Design Guidelines, with a SwiftUI section a project without SwiftUI drops: the Swift 6
-  language mode, swift-format, DocC comments, access control and value types, optionals without
-  force-unwrapping, errors with `throws`, structured concurrency with actors and `Sendable`,
-  `os.Logger` or swift-log, and tests in Swift Testing or XCTest, with XCTest for UI and
-  performance tests. The Test Strategy session offers it for review like the other language
-  defaults, and names Xcode's and `swift test`'s code coverage.
-- **Default coding standard for MongoDB.** `coding-standards/mongodb.md` covers modeling for
+  cooperative cancellation, Flow, SLF4J or Android logging, and tests in JUnit Jupiter (JUnit 4 on
+  Android) with kotlin.test, MockK, and kotlinx-coroutines-test. The Test Strategy session offers it
+  for review like the other language defaults, and names Kover for coverage. *(Upgrade step 4.)*
+- **New:** default coding standard for MongoDB. `coding-standards/mongodb.md` covers modeling for
   access patterns (embed or reference, no unbounded arrays, the 16 MiB document limit),
   `$jsonSchema` validation, indexes by the ESR rule checked with `explain`, operator injection,
   transactions, the default write concern and read preference, aggregation pipelines, migrations
-  and the schema versioning pattern, Mongoose conventions, and testing against a real instance. Like
-  `sql.md`, it is secondary to the language standards where they conflict. The Test Strategy
+  and the schema versioning pattern, Mongoose conventions, and testing against a real instance.
+  Like `sql.md`, it is secondary to the language standards where they conflict. The Test Strategy
   session keeps it when the Data Model architecture doc's storage choice is MongoDB or a
-  MongoDB-compatible service.
-- **Default coding standard for Docker.** `coding-standards/docker.md` covers Dockerfiles and
-  the container images they build: base images pinned by tag and digest, multi-stage builds,
-  layer order and `.dockerignore`, a non-root `USER`, build secrets instead of `ARG` or `ENV`,
-  exec-form `CMD` and signal handling, `HEALTHCHECK`, OCI labels, a short section on Compose for
-  local development, and linting with Docker's build checks and hadolint. The Test Strategy
-  session keeps it when the project builds container images.
-- **Default coding standard for GraphQL APIs.** `coding-standards/graphql.md` covers schemas a
-  project exposes or consumes: naming, nullability, global IDs, cursor connections, mutation
-  inputs and payloads, errors as data, evolving the schema with `@deprecated` instead of
-  versions, batched data loading, query limits and trusted documents, and linting with
-  graphql-eslint and GraphQL Inspector. It takes timestamps, money and error hygiene from
-  `api.md`. The Test Strategy session keeps it, with `api.md`, when any boundary is a GraphQL
-  API.
-- **Default coding standards for Ruby on Rails and Terraform.** `coding-standards/ruby.md` covers
-  Ruby, with Rails sections a plain Ruby project drops, and `terraform.md` covers infrastructure as
-  code with Terraform or OpenTofu. The Test Strategy session offers `ruby.md` for review like the
-  other language defaults, and keeps `terraform.md`, like `shell.md`, only where the project uses
-  it.
-- **Default coding standard for PHP.** `coding-standards/php.md` covers PHP to PHP-FIG's PER
-  Coding Style, with Laravel sections a project without Laravel drops. The Test Strategy session
-  offers it for review like the other language defaults.
-- **Standards that assume a framework say what to do on another one.** Where a standard marks
-  sections for a framework, such as *(Rails)* in `ruby.md` or *(Laravel)* in `php.md`, the
-  coding-standards README and the Test Strategy session now say to replace them with your
-  framework's equivalents, written from its own docs.
-- **Default coding standard for GitHub Actions.** `coding-standards/github-actions.md` covers CI
-  workflows: locking or SHA-pinning every action, a read-only `GITHUB_TOKEN` by default,
-  secrets and OIDC, untrusted input in `run:` steps and `pull_request_target`, timeouts and
-  caching, and linting with actionlint and zizmor. The Test Strategy session keeps it unless the
-  project's CI runs somewhere other than GitHub Actions.
-- **Default coding standard for GitLab CI/CD.** `coding-standards/gitlab-ci.md` is the GitLab
-  counterpart of `github-actions.md`, for a project whose own pipelines run on GitLab: `rules:`
-  and `workflow: rules:`, includes and CI/CD components pinned to a commit SHA, images pinned by
-  digest, protected and masked variables, ID tokens (OIDC) instead of long-lived cloud keys, the
+  MongoDB-compatible service. *(Upgrade step 4.)*
+- **New:** default coding standard for Docker. `coding-standards/docker.md` covers Dockerfiles and
+  the container images they build: base images pinned by tag and digest, multi-stage builds, layer
+  order and `.dockerignore`, a non-root `USER`, build secrets instead of `ARG` or `ENV`, exec-form
+  `CMD` and signal handling, `HEALTHCHECK`, OCI labels, a short section on Compose for local
+  development, and linting with Docker's build checks and hadolint. The Test Strategy session keeps
+  it when the project builds container images. *(Upgrade step 4.)*
+- **New:** default coding standard for Kubernetes. `coding-standards/kubernetes.md` covers
+  Kubernetes manifests and Helm charts: the recommended labels, namespaces, declarative config
+  applied from version control, images pinned by digest, resource requests and limits, readiness,
+  liveness and startup probes, the Restricted Pod Security Standard enforced at admission, a
+  ServiceAccount per workload with least-privilege RBAC, default-deny NetworkPolicies, secrets from
+  an external store, PodDisruptionBudgets and graceful shutdown, Helm chart layout, values and
+  dependencies, a short section on Kustomize, and validation with kubeconform, `helm lint`, and
+  KubeLinter or Polaris. The Test Strategy session keeps it when the project runs on Kubernetes.
+  *(Upgrade step 4.)*
+- **New:** default coding standard for GraphQL APIs. `coding-standards/graphql.md` covers schemas a
+  project exposes or consumes: naming, nullability, global IDs, cursor connections, mutation inputs
+  and payloads, errors as data, evolving the schema with `@deprecated` instead of versions, batched
+  data loading, query limits and trusted documents, and linting with graphql-eslint and GraphQL
+  Inspector. It takes timestamps, money and error hygiene from `api.md`. The Test Strategy session
+  keeps it, with `api.md`, when any boundary is a GraphQL API. *(Upgrade step 4.)*
+- **New:** default coding standard for Protocol Buffers and gRPC. `coding-standards/protobuf.md`
+  covers protobuf schemas, whether a gRPC API exchanges them or they carry events and other
+  messages, with gRPC sections a project without gRPC drops: proto3 by default or an Edition,
+  packages ending in a major version, naming, a comment on every element, never reusing field
+  numbers, wire-safe changes, field presence, well-known types, standard methods, resource names,
+  pagination and field masks from Google's AIPs, status codes with `google.rpc.Status` details,
+  deadlines, retries, streaming only where it pays, TLS and authentication, health checking and
+  reflection, and testing against a real server. Buf lints, formats and checks every change for
+  breaking changes. It takes error hygiene, page-size caps, idempotency and versioning policy from
+  `api.md`. The Interface Contracts session now picks the protocol of every owned boundary, not
+  only those with a formal contract, and the payload encoding of events. The Test Strategy session
+  keeps `protobuf.md`, with `api.md`, when that decision or the doc's boundary inventory shows a
+  gRPC API or protobuf messages or events, and now keys `api.md` and `graphql.md` to the same
+  decision. *(Upgrade step 4.)*
+- **New:** default coding standard for web UI markup, styling and accessibility.
+  `coding-standards/web-ui.md` covers any UI a browser engine renders, whatever framework builds
+  it: WCAG 2.2 AA as the target, semantic HTML and landmarks, native elements before ARIA, keyboard
+  access and visible focus, labelled forms and their errors, alt text, contrast, reduced motion,
+  responsive layout, design tokens as CSS custom properties, class naming and scoping for plain
+  CSS, CSS Modules or Tailwind, `!important` only where it must win, the Core Web Vitals, linting
+  with Stylelint and eslint-plugin-jsx-a11y, and axe-core checks backed by testing by hand with a
+  keyboard and a screen reader. Component code follows its language's standard. The Test Strategy
+  session keeps it when the client surfaces include a web app or another UI a browser engine
+  renders, and its coverage defaults now include accessibility checks. The UI / Design System
+  session now defaults to WCAG 2.2 AA instead of 2.1 AA, and it and the substep prompt template
+  point to the new standard. *(Upgrade step 4.)*
+- **New:** default coding standard for GitHub Actions. `coding-standards/github-actions.md` covers
+  CI workflows: locking or SHA-pinning every action, a read-only `GITHUB_TOKEN` by default, secrets
+  and OIDC, untrusted input in `run:` steps and `pull_request_target`, timeouts and caching, and
+  linting with actionlint and zizmor. *(Upgrade step 4.)*
+- **New:** default coding standard for GitLab CI/CD. `coding-standards/gitlab-ci.md` is the GitLab
+  counterpart of `github-actions.md`, for a project whose own pipelines run on GitLab: `rules:` and
+  `workflow: rules:`, includes and CI/CD components pinned to a commit SHA, images pinned by digest,
+  protected and masked variables, ID tokens (OIDC) instead of long-lived cloud keys, the
   `CI_JOB_TOKEN` allowlist, protected branches and environments for deploys, untrusted input and
   fork merge requests, caching and interruptible jobs, and validating with CI Lint or
-  `glab ci lint`. It says which features need GitLab Premium. The Test Strategy session now keeps
+  `glab ci lint`. It says which features need GitLab Premium. The Test Strategy session keeps
   `github-actions.md` if the project's CI runs on GitHub Actions and `gitlab-ci.md` if it runs on
-  GitLab CI/CD.
-- **The shipped workflows follow it.** `method-check.yml` and `templates/ci/code-repo-ci.yml` now
-  give the job a read-only token (`permissions: contents: read`), a timeout, and a checkout that
-  doesn't leave the token on the runner. Their actions move to current releases pinned by commit
-  SHA, which also ends the runner's Node 20 deprecation warning. The code-repo starter's Rust
-  example uses the runner's own `rustup` instead of a third-party action.
-- **The coding standards fill gaps and point to each other where they overlap.** `shell.md` gains
-  Documentation and Testing sections (a comment on every function; bats-core tests, with kcov for
-  coverage) and `sql.md` a Testing section (migrations and queries tested against a real database
-  of the pinned dialect). `docker.md`, `github-actions.md` and `gitlab-ci.md` say which rules a CI
-  job that builds images takes from each, `java.md` points a codebase that mixes Java and Kotlin to
-  `kotlin.md`, and the table in `coding-standards/README.md` says when to keep `sql.md` and
-  `shell.md`. The native-app session, run as a later STEP, adds the standard for any language it
-  brings in, and the substep template names `graphql.md` for GraphQL work.
-- **`init.sh` takes your GitHub profile address as the owner.** The owner question gives an
-  example, and `https://github.com/alice/`, `github.com/alice` or `@alice` all count as `alice`,
-  asked or passed as `--owner`. An answer that still isn't an owner name, such as a repository
-  path, is asked again, or stops the run before it changes anything.
-- **`init.sh` ends with a summary of what it did.** Each part of setup is listed as done, FAILED
-  or skipped, so when a backup fails you can see it is the only thing that did, and the note under
-  the list says what to ask your agent to finish it. The handoff, under a bold **NEXT STEP**
-  heading that replaces `Next step:`, is now the last thing printed. The exit status is unchanged.
-- **A test that wasn't run is reported as not run, never as passed.** The substep and STEP
-  checklists now ask that what's reported matches what happened: a test or check that wasn't run,
-  or couldn't run, says so and why, and the commits, branches and files a substep or PLAN cites
-  exist.
-- **You choose when a substep's work is committed.** The first substep to finish asks whether to
-  commit after each substep or once at the end of the STEP, and records the answer as **Commits**
-  in your `.throughstone/local-user.md`. The STEP's close commits whatever isn't committed yet.
-- **`init.sh` refuses to run again where it stopped partway.** If setup stops after it has removed
-  the template's own files, running it again there used to report success, and under another
-  project name it left the root `AGENTS.md` and `doctor.sh` pointing at a docs folder that does
-  not exist. It now refuses and says to start again from a fresh copy, and `./doctor.sh status`
-  gives the same advice there instead of telling you to run `./init.sh`.
-- **The method check and the code-repo test starter run once per push, not twice.** A push to a
-  branch with an open pull request ran `method-check.yml` once for the push and again for the pull
-  request, and `templates/ci/code-repo-ci.yml` does the same in each code repo it is stamped into.
-  Pushes now run them only on the trunk branch, whose name `init.sh` writes into both, and the pull
-  request run checks every other branch, including how it merges. A branch pushed with no pull
-  request is no longer checked until one is opened.
-- **`init.sh` shows your answers before the step that can't be undone.** Just before it removes
-  the template's history, setup lists every answer it will act on: the project name and the folder
-  it names, layout, license, solo or team, trunk branch, and the remotes it will create or push to.
-  Run at a terminal, it then asks you to confirm, and no stops with nothing changed. A run fed from
-  a script or an agent shows the list and carries on, as before. New `--dry-run` (or
+  GitLab CI/CD. *(Upgrade step 4.)*
+- **New:** a project can stay on a release older than a coding standard's Baseline. The coding
+  standards README says to edit the Baseline to name the version the project runs, and to link an
+  ADR when it stays there on purpose. The Test Strategy session points out the version each shipped
+  standard names, which can be behind today's releases, and asks whether the project will use it.
+  Adopting an existing codebase compares each kept standard's Baseline with the version the code
+  pins and, where the code is older, asks whether to stay on it or note an upgrade, rather than
+  reporting it as a miss. *(Upgrade step 6.)*
+- **Changed:** standards that assume a framework say what to do on another one. Where a standard
+  marks sections for a framework, such as *(Rails)* in `ruby.md` or *(Laravel)* in `php.md`, the
+  coding-standards README and the Test Strategy session now say to replace them with your
+  framework's equivalents, written from its own docs. *(Upgrade step 4.)*
+- **Changed:** the coding standards fill gaps and point to each other where they overlap.
+  `shell.md` gains Documentation and Testing sections (a comment on every function; bats-core
+  tests, with kcov for coverage) and `sql.md` a Testing section (migrations and queries tested
+  against a real database of the pinned dialect). `docker.md`, `github-actions.md` and
+  `gitlab-ci.md` say which rules a CI job that builds images takes from each, `java.md` points a
+  codebase that mixes Java and Kotlin to `kotlin.md`, and the table in `coding-standards/README.md`
+  says when to keep `sql.md` and `shell.md`. The native-app session, run as a later STEP, adds the
+  standard for any language it brings in, and the substep template names `graphql.md` for GraphQL
+  work. *(Upgrade step 5.)*
+- **Changed:** the Java standard's baseline moves to Java 25. `coding-standards/java.md` now
+  targets Java 25 or later, the current LTS release, instead of Java 21. Java 27, out since
+  September 2026, is not an LTS release, so the baseline stays on 25. *(Upgrade step 5.)*
+- **Changed:** the C# standard's baseline moves to .NET 10. `coding-standards/csharp.md` now
+  targets .NET 10 or later, the current LTS release, instead of .NET 8, which left support on
+  10 November 2026. *(Upgrade step 5.)*
+- **Changed:** the C# standard recommends AwesomeAssertions instead of FluentAssertions. From
+  version 8, FluentAssertions is free only for open-source and non-commercial use.
+  `coding-standards/csharp.md` now names AwesomeAssertions, its community fork under Apache 2.0,
+  which keeps the same style of assertions. *(Upgrade step 5.)*
+- **Changed:** the TypeScript standard's baseline moves to Node 24. `coding-standards/typescript.md`
+  now asks for Node 24 or later instead of Node 20, which reached end of life on 30 April 2026. It
+  also says that `strict` mode, which it requires, has been TypeScript's default since 6.0, and not
+  to turn it off. *(Upgrade step 5.)*
+
+### CI
+
+- **New:** a CI starter for GitLab CI/CD. `templates/ci/gitlab/` holds the GitLab counterpart of
+  both gates: a root `.gitlab-ci.yml` that runs a pipeline for every merge request and every push
+  to the default branch, and includes one job file each for the method check and a code repo's
+  tests. They follow `coding-standards/gitlab-ci.md`: `workflow: rules:` so each push runs one
+  pipeline, images pinned by digest, interruptible jobs and timeouts. The test job fails until its
+  image and test command are filled in, as the GitHub one does. The Infrastructure & Deployment
+  session now names the project's CI platform, and places the GitLab method check when that is
+  GitLab; registering a code repo stamps the matching test starter. The CI starter README covers
+  both platforms, and the registration, split and check-in runbooks and the Test Strategy session
+  point to it instead of naming GitHub's files. *(Upgrade step 3.)*
+- **Changed:** the shipped GitHub workflows follow `coding-standards/github-actions.md`.
+  `method-check.yml` and `templates/ci/code-repo-ci.yml` now give the job a read-only token
+  (`permissions: contents: read`), a timeout, and a checkout that doesn't leave the token on the
+  runner. Their actions move to current releases pinned by commit SHA, which also ends the runner's
+  Node 20 deprecation warning. The code-repo starter's Rust example uses the runner's own `rustup`
+  instead of a third-party action. *(Upgrade step 2.)*
+- **Fixed:** the method check and the code-repo test starter run once per push, not twice. A push
+  to a branch with an open pull request ran `method-check.yml` once for the push and again for the
+  pull request, and `templates/ci/code-repo-ci.yml` does the same in each code repo it is stamped
+  into. Pushes now run them only on the trunk branch, whose name `init.sh` writes into both, and the
+  pull request run checks every other branch, including how it merges. A branch pushed with no pull
+  request is no longer checked until one is opened. *(Upgrade step 2.)*
+
+### Setup
+
+- **New:** `init.sh` shows your answers before the step that can't be undone. Just before it
+  removes the template's history, setup lists every answer it will act on: the project name and the
+  folder it names, layout, license, solo or team, trunk branch, and the remotes it will create or
+  push to. Run at a terminal, it then asks you to confirm, and no stops with nothing changed. A run
+  fed from a script or an agent shows the list and carries on, as before. New `--dry-run` (or
   `INIT_DRY_RUN=1`) asks every question and runs every check, shows the list, and stops without
   changing anything.
-- **A STEP's review checks what was built against its PLAN.** For a STEP that changes code, the
-  review now compares the work with the PLAN and sorts each difference: planned but missing, only
-  partly done, built differently from the PLAN, or built without being asked for. You see each one
-  with the substep the agent would add for it, choose which to add, and the STEP isn't done until
-  those are. Work you didn't ask for but want to keep is recorded in the PLAN. New PLANs carry
-  this as a Definition-of-done line; a PLAN written before it can add the line by hand.
+- **New:** `init.sh` ends with a summary of what it did. Each part of setup is listed as done,
+  FAILED or skipped, so when a backup fails you can see it is the only thing that did, and the note
+  under the list says what to ask your agent to finish it. The handoff, under a bold **NEXT STEP**
+  heading that replaces `Next step:`, is now the last thing printed. The exit status is unchanged.
+- **Changed:** `init.sh` takes your GitHub profile address as the owner. The owner question gives
+  an example, and `https://github.com/alice/`, `github.com/alice` or `@alice` all count as `alice`,
+  asked or passed as `--owner`. An answer that still isn't an owner name, such as a repository
+  path, is asked again, or stops the run before it changes anything.
+- **Fixed:** `init.sh` refuses to run again where it stopped partway. If setup stops after it has
+  removed the template's own files, running it again there used to report success, and under
+  another project name it left the root `AGENTS.md` and `doctor.sh` pointing at a docs folder that
+  does not exist. It now refuses and says to start again from a fresh copy, and `./doctor.sh status`
+  gives the same advice there instead of telling you to run `./init.sh`.
 
-Thanks to [lvinist](https://github.com/lvinist), whose
-[pull request #206](https://github.com/mherschberg/Throughstone/pull/206) proposed both ideas.
+### Security review
+
+- **New:** the S1 Security Sweep checks that runtimes and toolchains are still supported. A new row
+  in `runbooks/security-review-s1-checklist.md` lists each language runtime, framework, base image
+  and build toolchain the project pins, with the date its maintainers end support. One already
+  unsupported, or leaving support before the next S1 is due, is a finding; where a newer supported
+  release exists, the sweep asks whether to upgrade or stay. It rides S1's existing cadence,
+  quarterly by default, so the check-in's Security-review gate brings it round without a new
+  check-in type. The S1 report template's dependency evidence names it. *(Upgrade step 7.)*
+
+### Upgrading
+
+- **New:** the upgrade guide lists what to watch for if you stay on the previous release. Each
+  release's section of `UPDATING-THROUGHSTONE.md` now opens with the problems that release fixes,
+  written so a project that doesn't upgrade can hand the list to its agent.
+- **Changed:** `METHOD.md` gives the method version as 1.2, up from 1.1, for the PLAN checks,
+  acceptance criteria and commit choice above. *(Upgrade step 1.)*
 
 ## [2.0.0] - 2026-11-11
 

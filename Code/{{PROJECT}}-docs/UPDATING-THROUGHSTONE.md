@@ -109,84 +109,87 @@ your agent and ask it to keep an eye out for them:
   agent to ask you instead whether to stay on that release or note an upgrade, and to edit the
   Baseline to name the version the project runs.
 
-If you upgrade, nothing in your project needs migrating.
-To get the new checklists, the choice of when a
-substep's work is committed, the check of a new STEP's PLAN before it is built, the gap check in a
-STEP's review, and acceptance criteria in a STEP's PLAN, pull these as one review-required group:
-`BOOTSTRAP-PROMPT.md`, `METHOD.md`, `prompts/README.md`, `templates/substep-prompt-template.md`,
-`templates/step-plan-template.md` and `templates/planning-session.md`.
-Leave your `.throughstone/local-user.md` alone: the first substep written from the new template
-asks for the **Commits** value and adds it. A PLAN already written keeps its own Definition of
-done; to have the gap check for that STEP, copy its line from the new PLAN template into it.
-Acceptance criteria stay off until you add `<!-- ACCEPTANCE-CRITERIA: on -->` to your
-`overview.md`, below its `NEXT-CHECK-IN` line; the PLANs of STEPs you plan after that can have
-them.
+If you upgrade, nothing in your project needs migrating. Each step below brings over one part of
+this release; skip a step whose part you don't want.
 
-To have the method check run once, not twice, for each push to a branch with a pull request, and
-with a read-only token, a timeout and a pinned current checkout, copy
-`.github/workflows/method-check.yml` from the scaffold over yours and put your trunk branch's name
-in its `push:` `branches:` list, in place of the placeholder there. In a mono-repo-for-now project, copy the result over the
-workspace root's `.github/workflows/method-check.yml` too. A branch you push with no pull request
-then gets no check until you open one. For a code repo's tests, make the same changes by hand in
-its `.github/workflows/ci.yml`: under `push:`, add a `branches:` list holding that repo's trunk
-branch; add the top-level `permissions:` block; give the job `timeout-minutes`; and give its
-checkout the template's SHA pin and `persist-credentials: false`, as `templates/ci/code-repo-ci.yml`
-now shows. Edit it rather than copying the template
-over it, since your copy holds the repo's own test command.
+1. **The method and STEP guidance.** To get the new checklists, the choice of when a substep's
+   work is committed, the check of a new STEP's PLAN before it is built, the gap check in a STEP's
+   review, and acceptance criteria in a STEP's PLAN, pull these as one review-required group:
+   `BOOTSTRAP-PROMPT.md`, `METHOD.md`, `prompts/README.md`, `templates/substep-prompt-template.md`,
+   `templates/step-plan-template.md` and `templates/planning-session.md`. `METHOD.md` then gives
+   the method version as 1.2. Leave your `.throughstone/local-user.md` alone: the first substep
+   written from the new template asks for the **Commits** value and adds it. A PLAN already written
+   keeps its own Definition of done; to have the gap check for that STEP, copy its line from the
+   new PLAN template into it. Acceptance criteria stay off until you add
+   `<!-- ACCEPTANCE-CRITERIA: on -->` to your `overview.md`, below its `NEXT-CHECK-IN` line; the
+   PLANs of STEPs you plan after that can have them.
 
-To get the CI starter for GitLab CI/CD, copy the scaffold's `templates/ci/README.md` and
-`templates/ci/gitlab/` into yours, and take `runbooks/register-repo.md`,
-`runbooks/splitting-repos.md` and `runbooks/check-in.md`, so they point at the starter for the
-project's CI platform. If your project's CI runs on GitLab, place the method check as that
-README's §1 says, and stamp the test starter into each code repo as its §2 says, with the repo's
-test command filled in; a repo that already has a `.gitlab-ci.yml` keeps it, and you add the
-`test` job to it by hand. If you haven't run the Infrastructure & Deployment session yet, also
-take `templates/architecture-sessions/08-infrastructure-deployment.md`, so it names the CI
-platform; if you haven't run the Test Strategy session, take
-`templates/architecture-sessions/12-test-strategy.md` too.
+2. **The GitHub workflows.** To have the method check run once, not twice, for each push to a
+   branch with a pull request, and with a read-only token, a timeout and a pinned current checkout,
+   copy `.github/workflows/method-check.yml` from the scaffold over yours and put your trunk
+   branch's name in its `push:` `branches:` list, in place of the placeholder there. In a
+   mono-repo-for-now project, copy the result over the workspace root's
+   `.github/workflows/method-check.yml` too. A branch you push with no pull request then gets no
+   check until you open one. For a code repo's tests, make the same changes by hand in its
+   `.github/workflows/ci.yml`: under `push:`, add a `branches:` list holding that repo's trunk
+   branch; add the top-level `permissions:` block; give the job `timeout-minutes`; and give its
+   checkout the template's SHA pin and `persist-credentials: false`, as
+   `templates/ci/code-repo-ci.yml` now shows. Edit it rather than copying the template over it,
+   since your copy holds the repo's own test command.
 
-To get the new Ruby on Rails, PHP, Swift, Kotlin, Terraform, GitHub Actions, GitLab CI/CD,
-GraphQL, gRPC and Protocol Buffers, Docker, Kubernetes, MongoDB or web UI coding standard, copy
-`coding-standards/ruby.md`, `coding-standards/php.md`, `coding-standards/swift.md`,
-`coding-standards/kotlin.md`, `coding-standards/terraform.md`,
-`coding-standards/github-actions.md`, `coding-standards/gitlab-ci.md`,
-`coding-standards/graphql.md`, `coding-standards/protobuf.md`, `coding-standards/docker.md`,
-`coding-standards/kubernetes.md`, `coding-standards/mongodb.md` or `coding-standards/web-ui.md`
-from the scaffold into yours if your project uses that stack, and add its row to the table in your `coding-standards/README.md`.
-For `ruby.md`, `php.md`, `swift.md` or `kotlin.md`, also copy that README's new bullet on sections marked for a
-framework.
-`graphql.md` and `protobuf.md` take their shared conventions from `api.md`, so keep `api.md` too,
-and take the scaffold's change to its **Scope** paragraph, which points GraphQL APIs at
-`graphql.md` and gRPC APIs and protobuf schemas at `protobuf.md`. If you
-haven't run the Test Strategy session yet, also take
-`templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so the session offers them.
-If you haven't run the Interface Contracts session yet, take
-`templates/architecture-sessions/11-interface-contracts.md` too, so it asks for every boundary's
-protocol and every event's payload encoding.
-If you haven't run the UI / Design System session yet, take
-`templates/architecture-sessions/07-ui-design-system.md` too, so it defaults to WCAG 2.2 AA and
-points to `web-ui.md`; if you have, `web-ui.md` follows the accessibility target your UI / Design
-System doc records. Substeps name `web-ui.md` for UI work once you take
-`templates/substep-prompt-template.md` (in the group above).
+3. **The GitLab CI/CD starter.** Copy the scaffold's `templates/ci/README.md` and
+   `templates/ci/gitlab/` into yours, and take `runbooks/register-repo.md`,
+   `runbooks/splitting-repos.md` and `runbooks/check-in.md`, so they point at the starter for the
+   project's CI platform. If your project's CI runs on GitLab, place the method check as that
+   README's §1 says, and stamp the test starter into each code repo as its §2 says, with the repo's
+   test command filled in; a repo that already has a `.gitlab-ci.yml` keeps it, and you add the
+   `test` job to it by hand. If you haven't run the Infrastructure & Deployment session yet, also
+   take `templates/architecture-sessions/08-infrastructure-deployment.md`, so it names the CI
+   platform; if you haven't run the Test Strategy session, take
+   `templates/architecture-sessions/12-test-strategy.md` too.
 
-For the new **Documentation** and **Testing** sections in `shell.md`, the new **Testing** section
-in `sql.md`, the new cross-links in `docker.md`, `github-actions.md`, `gitlab-ci.md` and
-`java.md`, the Java 25 baseline in `java.md`, the .NET 10 baseline and AwesomeAssertions in
-`csharp.md`, and the Node 24 baseline in `typescript.md`, merge the scaffold's change into each
-of those files you kept rather than copying it over, since your copy may hold your own edits.
-So that a native-app session run as a later STEP adds a standard for any language it brings in,
-take `templates/architecture-sessions/conditional-native-app.md`.
+4. **The new coding standards.** To get the new Ruby on Rails, PHP, Swift, Kotlin, Terraform,
+   GitHub Actions, GitLab CI/CD, GraphQL, gRPC and Protocol Buffers, Docker, Kubernetes, MongoDB
+   or web UI coding standard, copy `coding-standards/ruby.md`, `coding-standards/php.md`,
+   `coding-standards/swift.md`, `coding-standards/kotlin.md`, `coding-standards/terraform.md`,
+   `coding-standards/github-actions.md`, `coding-standards/gitlab-ci.md`,
+   `coding-standards/graphql.md`, `coding-standards/protobuf.md`, `coding-standards/docker.md`,
+   `coding-standards/kubernetes.md`, `coding-standards/mongodb.md` or `coding-standards/web-ui.md`
+   from the scaffold into yours if your project uses that stack, and add its row to the table in
+   your `coding-standards/README.md`. For `ruby.md`, `php.md`, `swift.md` or `kotlin.md`, also copy
+   that README's new bullet on sections marked for a framework. `graphql.md` and `protobuf.md` take
+   their shared conventions from `api.md`, so keep `api.md` too, and take the scaffold's change to
+   its **Scope** paragraph, which points GraphQL APIs at `graphql.md` and gRPC APIs and protobuf
+   schemas at `protobuf.md`. If you haven't run the Test Strategy session yet, also take
+   `templates/architecture-sessions/12-test-strategy.md` and `METHOD.md`, so the session offers
+   them. If you haven't run the Interface Contracts session yet, take
+   `templates/architecture-sessions/11-interface-contracts.md` too, so it asks for every boundary's
+   protocol and every event's payload encoding. If you haven't run the UI / Design System session
+   yet, take `templates/architecture-sessions/07-ui-design-system.md` too, so it defaults to
+   WCAG 2.2 AA and points to `web-ui.md`; if you have, `web-ui.md` follows the accessibility target
+   your UI / Design System doc records. Substeps name `web-ui.md` for UI work once you take
+   `templates/substep-prompt-template.md` (in step 1).
 
-To keep a release older than a standard's Baseline on record, merge the new bullet from the
-scaffold's `coding-standards/README.md` into yours. If you haven't run the Test Strategy session
-yet, take `templates/architecture-sessions/12-test-strategy.md`, so it asks about each standard's
-version; if you are adopting an existing codebase and haven't landed the baseline, take
-`RETCON-PROMPT.md` too.
+5. **Changes to the coding standards you kept.** For the new **Documentation** and **Testing**
+   sections in `shell.md`, the new **Testing** section in `sql.md`, the new cross-links in
+   `docker.md`, `github-actions.md`, `gitlab-ci.md` and `java.md`, the Java 25 baseline in
+   `java.md`, the .NET 10 baseline and AwesomeAssertions in `csharp.md`, and the Node 24 baseline
+   in `typescript.md`, merge the scaffold's change into each of those files you kept rather than
+   copying it over, since your copy may hold your own edits. So that a native-app session run as a
+   later STEP adds a standard for any language it brings in, take
+   `templates/architecture-sessions/conditional-native-app.md`.
 
-So that each S1 Security Sweep checks whether the project's runtimes and toolchains are still
-supported, merge the new row in the scaffold's `runbooks/security-review-s1-checklist.md` into
-yours, and take `templates/reports/security/s1-security-sweep-report-template.md`. An S1 report
-already written stays as it is.
+6. **Staying on an older release than a standard's Baseline.** To keep that on record, merge the
+   new bullet from the scaffold's `coding-standards/README.md` into yours. If you haven't run the
+   Test Strategy session yet, take `templates/architecture-sessions/12-test-strategy.md`, so it
+   asks about each standard's version; if you are adopting an existing codebase and haven't landed
+   the baseline, take `RETCON-PROMPT.md` too.
+
+7. **The S1 Security Sweep's runtime check.** So that each S1 Security Sweep checks whether the
+   project's runtimes and toolchains are still supported, merge the new row in the scaffold's
+   `runbooks/security-review-s1-checklist.md` into yours, and take
+   `templates/reports/security/s1-security-sweep-report-template.md`. An S1 report already written
+   stays as it is.
 
 ### 2.0 migration
 
