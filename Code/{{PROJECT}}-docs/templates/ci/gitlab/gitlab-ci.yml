@@ -1,0 +1,27 @@
+# GitLab CI/CD pipeline. Copy this to the repository root as .gitlab-ci.yml, the one file GitLab
+# reads, and keep only the include lines for the job files this repository has. Each job lives in
+# its own file under .gitlab/ci/ (coding-standards/gitlab-ci.md in the docs hub). See
+# templates/ci/README.md in the docs hub.
+#
+# A pipeline runs for every merge request and every push to the default branch. A branch with an
+# open merge request gets the merge request pipeline alone, so each push to it runs once. A branch
+# pushed with no merge request runs nothing until one is opened. A merge request pipeline tests
+# the branch as pushed; GitLab's merged results pipelines (Premium), which test the result of
+# merging it, use these same rules. The default branch is the trunk branch, so renaming the trunk
+# on GitLab needs no change here.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  # A newer push to the same branch cancels the pipeline it replaces, with the project's
+  # "Auto-cancel redundant pipelines" setting on (the default). A deploy job sets this to false.
+  interruptible: true
+
+include:
+  # The docs hub, or a mono-repo-for-now project's workspace root.
+  - local: .gitlab/ci/method-check.yml
+  # A code repo, or a mono-repo-for-now workspace root that runs its code folders' tests.
+  - local: .gitlab/ci/test.yml

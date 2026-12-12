@@ -126,10 +126,11 @@ gate and `.gitignore` lines only a code repo we created gets (step 2), and licen
    A repo that already has an `ARCHITECTURE.md` keeps it, exactly as its README is kept.
 
    **A code repo we created also gets its own test gate and `.gitignore` lines, whichever case its
-   README took.** If it has no `.github/workflows/ci.yml`, stamp
-   `Code/{{PROJECT}}-docs/templates/ci/code-repo-ci.yml` there, with its stack's test command filled
-   in (`Code/{{PROJECT}}-docs/templates/ci/README.md`), in a code folder under `layout: mono` too,
-   even where a root workflow already runs its tests. Under `layout: multi`, add to its `.gitignore`
+   README took.** If it has no CI config, stamp the test starter for the project's CI platform
+   there, with its stack's test command filled in: `Code/{{PROJECT}}-docs/templates/ci/README.md` §2
+   names the files for GitHub Actions and GitLab CI/CD, and says where the platform is decided. Do
+   this in a code folder under `layout: mono` too, even where a root pipeline already runs its
+   tests. Under `layout: multi`, add to its `.gitignore`
    whichever of the `.env`, `.secrets` and `.claude` lines it lacks, as item 1 of
    `Code/{{PROJECT}}-docs/templates/planning-session.md` lists them; under `layout: mono`, the root
    `.gitignore` already has them. A repo we did not create gets no CI, and its `.gitignore` is its

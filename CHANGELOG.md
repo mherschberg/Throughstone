@@ -20,6 +20,17 @@ any project built with it.
   Definition-of-done line checks they are met, and the STEP review's gap check compares the work
   against them. Thin STEPs, such as check-ins, never have them. A project without the line has
   them off.
+- **CI starter for GitLab CI/CD.** `templates/ci/gitlab/` holds the GitLab counterpart of both
+  gates: a root `.gitlab-ci.yml` that runs a pipeline for every merge request and every push to
+  the default branch, and includes one job file each for the method check and a code repo's
+  tests. They follow `coding-standards/gitlab-ci.md`: `workflow: rules:` so each push runs one
+  pipeline, images pinned by digest, interruptible jobs and timeouts. The test job fails until
+  its image and test command are filled in, as the GitHub one does. The Infrastructure &
+  Deployment session now names the project's CI platform, and places the GitLab method check
+  when that is GitLab; registering a code repo stamps the matching test starter. The CI starter
+  README covers both platforms, and the registration, split and check-in runbooks and the Test
+  Strategy session point to it instead of naming GitHub's files.
+
 - **The S1 Security Sweep checks that runtimes and toolchains are still supported.** A new row
   in `runbooks/security-review-s1-checklist.md` lists each language runtime, framework, base
   image and build toolchain the project pins, with the date its maintainers end support. One
@@ -141,8 +152,7 @@ any project built with it.
   digest, protected and masked variables, ID tokens (OIDC) instead of long-lived cloud keys, the
   `CI_JOB_TOKEN` allowlist, protected branches and environments for deploys, untrusted input and
   fork merge requests, caching and interruptible jobs, and validating with CI Lint or
-  `glab ci lint`. It says which features need GitLab Premium. The
-  workflows Throughstone ships stay GitHub Actions only. The Test Strategy session now keeps
+  `glab ci lint`. It says which features need GitLab Premium. The Test Strategy session now keeps
   `github-actions.md` if the project's CI runs on GitHub Actions and `gitlab-ci.md` if it runs on
   GitLab CI/CD.
 - **The shipped workflows follow it.** `method-check.yml` and `templates/ci/code-repo-ci.yml` now

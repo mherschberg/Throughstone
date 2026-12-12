@@ -579,6 +579,7 @@ tests/coding-standards-lists.sh
 tests/doc-contract.sh
 tests/doctor-dispatcher.sh
 tests/fixtures/gh-stub.sh
+tests/gitlab-ci-starter.sh
 tests/init-adr-authority.sh
 tests/init-closing-report.sh
 tests/init-fresh-template-guard.sh

@@ -8,9 +8,8 @@
 > deploy, which cloud trusts the pipeline, any include you exempt from pinning) in an ADR and
 > link it from this file.
 
-**Baseline:** the project's `.gitlab-ci.yml` and the files it includes. The workflows
-Throughstone ships (`templates/ci/`) are GitHub Actions only; this file doesn't port them. It is
-the standard for the pipelines you write. Follow GitLab's
+**Baseline:** the project's `.gitlab-ci.yml` and the files it includes, starting with the
+starter Throughstone ships (`templates/ci/README.md`). Follow GitLab's
 [CI/CD YAML syntax reference](https://docs.gitlab.com/ci/yaml/) and
 [pipeline security](https://docs.gitlab.com/ci/pipeline_security/) page. Validate config with
 GitLab's **CI Lint** (the pipeline editor's Validate tab) or **`glab ci lint`**. No linter covers
