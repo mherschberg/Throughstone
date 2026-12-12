@@ -9,6 +9,9 @@ any project built with it.
 
 ## [Unreleased]
 
+- **The C# standard's baseline moves to .NET 10.** `coding-standards/csharp.md` now targets
+  .NET 10 or later, the current LTS release, instead of .NET 8, which left support on
+  10 November 2026.
 - **Default coding standard for web UI markup, styling and accessibility.**
   `coding-standards/web-ui.md` covers any UI a browser engine renders, whatever framework builds
   it: WCAG 2.2 AA as the target, semantic HTML and landmarks, native elements before ARIA,
