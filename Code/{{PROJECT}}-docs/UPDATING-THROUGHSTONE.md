@@ -110,7 +110,11 @@ your agent and ask it to keep an eye out for them:
   Baseline to name the version the project runs.
 
 If you upgrade, nothing in your project needs migrating. Each step below brings over one part of
-this release; skip a step whose part you don't want.
+this release; skip a step whose part you don't want. In each file you copy or merge, fill in the
+placeholders setup filled in when your project was made, as the 2.0 section's step 1 says:
+`PROJECT`, `PROJECT_DESCRIPTION` and `TRUNK_BRANCH`, each written in double braces, become your
+project's slug, its one-line description and its trunk branch. `./doctor.sh check` doesn't catch
+one left in.
 
 1. **The method and STEP guidance.** To get the new checklists, the choice of when a substep's
    work is committed, the check of a new STEP's PLAN before it is built, the gap check in a STEP's
@@ -135,7 +139,8 @@ this release; skip a step whose part you don't want.
    branch; add the top-level `permissions:` block; give the job `timeout-minutes`; and give its
    checkout the template's SHA pin and `persist-credentials: false`, as
    `templates/ci/code-repo-ci.yml` now shows. Edit it rather than copying the template over it,
-   since your copy holds the repo's own test command.
+   since your copy holds the repo's own test command. Do copy `templates/ci/code-repo-ci.yml` itself
+   over yours in the docs hub, so a code repo you register later starts from the new starter.
 
 3. **The GitLab CI/CD starter.** Copy the scaffold's `templates/ci/README.md` and
    `templates/ci/gitlab/` into yours, and take `runbooks/register-repo.md`,
