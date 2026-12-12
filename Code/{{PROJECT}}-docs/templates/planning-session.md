@@ -186,8 +186,10 @@ STEP's PLAN with its owner rather than silently replacing its index row.
 6. **Ask about acceptance criteria.** A STEP that changes what a user sees or does can state that
    behaviour in its PLAN before the design, as numbered acceptance criteria that its tests and
    its review check against (`prompts/README.md`, step 2 of the recipe). Ask the user whether
-   this project wants them; suggest yes when the product has users. With `on`, the agent judges
-   each STEP when it plans it and says which way it went; with `off`, PLANs never have them.
+   this project wants them. Suggest yes for any project that has or will have users other than
+   its author, even if it has none yet; suggest no only for a personal project. With `on`, the
+   agent judges each STEP when it plans it and says which way it went; with `off`, PLANs never
+   have them.
    Write the answer into `overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line, adding the line
    below `NEXT-CHECK-IN` if it isn't there.
 
