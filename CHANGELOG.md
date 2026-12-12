@@ -9,6 +9,10 @@ any project built with it.
 
 ## [Unreleased]
 
+- **The C# standard recommends AwesomeAssertions instead of FluentAssertions.** From version 8,
+  FluentAssertions is free only for open-source and non-commercial use.
+  `coding-standards/csharp.md` now names AwesomeAssertions, its community fork under Apache 2.0,
+  which keeps the same style of assertions.
 - **The TypeScript standard's baseline moves to Node 24.** `coding-standards/typescript.md` now
   asks for Node 24 or later instead of Node 20, which reached end of life on 30 April 2026. It
   also says that `strict` mode, which it requires, has been TypeScript's default since 6.0, and
