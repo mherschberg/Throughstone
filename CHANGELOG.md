@@ -9,6 +9,8 @@ any project built with it.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-13
+
 A smaller release than 2.0, mostly about how a STEP is planned and checked, and about coding
 standards. A STEP's PLAN is now checked against what the project has decided before anything is
 built from it, and the STEP's review checks what was built against the PLAN. Thirteen new default
@@ -1336,7 +1338,8 @@ software **architecture-first** with an AI coding agent.
   mono-repo-for-now layouts; license selection and stamping.
 - **Brand assets** and the throughstone.org documentation site.
 
-[Unreleased]: https://github.com/mherschberg/Throughstone/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/mherschberg/Throughstone/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/mherschberg/Throughstone/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mherschberg/Throughstone/compare/v1.7.1...v2.0.0
 [1.7.1]: https://github.com/mherschberg/Throughstone/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/mherschberg/Throughstone/compare/v1.6.0...v1.7.0
