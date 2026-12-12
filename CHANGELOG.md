@@ -9,6 +9,10 @@ any project built with it.
 
 ## [Unreleased]
 
+- **The TypeScript standard's baseline moves to Node 24.** `coding-standards/typescript.md` now
+  asks for Node 24 or later instead of Node 20, which reached end of life on 30 April 2026. It
+  also says that `strict` mode, which it requires, has been TypeScript's default since 6.0, and
+  not to turn it off.
 - **The C# standard's baseline moves to .NET 10.** `coding-standards/csharp.md` now targets
   .NET 10 or later, the current LTS release, instead of .NET 8, which left support on
   10 November 2026.
