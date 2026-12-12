@@ -9,6 +9,17 @@ any project built with it.
 
 ## [Unreleased]
 
+- **A STEP's PLAN can state the behaviour it delivers before its design.** A new setting in
+  `overview.md`, `<!-- ACCEPTANCE-CRITERIA: on -->` or `off`, says whether STEP PLANs carry
+  acceptance criteria; the implementation planning session asks, suggesting `on` for any project
+  that has or will have other users, and `off` only for a personal one. With it on, the agent
+  planning each STEP judges whether the STEP changes what a user sees or does, tells you which way
+  it went, and lets you overrule it. When the STEP does, you agree numbered criteria (`AC1`,
+  `AC2`, …), each one thing a user can observe, written in Given/When/Then where a precondition
+  matters. The PLAN gets an **Acceptance criteria** section after Motivation, each criterion is
+  cited by the Test plan row that tests it, a Definition-of-done line checks they are met, and
+  the STEP review's gap check compares the work against them. Thin STEPs, such as check-ins, never
+  have them. A project without the line has them off.
 - **CI starter for GitLab CI/CD.** `templates/ci/gitlab/` holds the GitLab counterpart of both
   gates: a root `.gitlab-ci.yml` that runs a pipeline for every merge request and every push to
   the default branch, and includes one job file each for the method check and a code repo's

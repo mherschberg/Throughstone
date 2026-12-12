@@ -17,6 +17,13 @@
      closes. `status.sh` reports it as due once it is reached, and keeps saying so until you move
      it. Move it whenever you like — it is a plan, not a rule. See METHOD.md §5. -->
 
+<!-- ACCEPTANCE-CRITERIA: off -->
+<!-- ^ Whether STEP PLANs state acceptance criteria: the behaviour a STEP delivers, written before
+     its design. `on`: when planning each STEP, the agent judges whether it changes what a user
+     sees or does, and says which way it went; you can overrule it. `off`, or no line: never. The
+     implementation planning session asks; change it whenever you like. See step 2 of the recipe
+     in prompts/README.md. -->
+
 > This is your project brief (1–2 pages), the seed your agent uses to kick off the project.
 > The kickoff drafts it with you in chat, or you can write it yourself first. You don't need
 > every answer — the architecture sessions draw the rest out of you. Write what you know;
