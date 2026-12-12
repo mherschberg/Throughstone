@@ -9,6 +9,9 @@ any project built with it.
 
 ## [Unreleased]
 
+- **The upgrade guide lists what to watch for if you stay on the previous release.** Each
+  release's section of `UPDATING-THROUGHSTONE.md` now opens with the problems that release fixes,
+  written so a project that doesn't upgrade can hand the list to its agent.
 - **A STEP's PLAN can state the behaviour it delivers before its design.** A new setting in
   `overview.md`, `<!-- ACCEPTANCE-CRITERIA: on -->` or `off`, says whether STEP PLANs carry
   acceptance criteria; the implementation planning session asks, suggesting `on` for any project

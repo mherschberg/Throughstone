@@ -75,7 +75,42 @@ not fail the check.
 This section says only what to do. What changed, and why, is in this release's section of
 Throughstone's `CHANGELOG.md`. It starts from 2.0.
 
-Nothing in your project needs migrating. To get the new checklists, the choice of when a
+**Staying on 2.0 is fine.** This release fixes the problems below. If you stay, hand the list to
+your agent and ask it to keep an eye out for them:
+
+- **An agent may report a test or check as passed that never ran.** A substep's report says the
+  tests pass but shows no output from the run, or cites a commit, branch or file that doesn't
+  exist. Ask the agent to run the test again and show you its output, and check what it cites
+  before you accept the substep.
+- **Each push to a branch with an open pull request runs the method check twice**, and so does
+  a code repo's `ci.yml` made from Throughstone's starter. The Actions tab shows two runs for one
+  push. The second costs runner minutes and checks nothing more. The paragraph below on the
+  method check says what to change.
+- **Those workflows ask for more access than they need, and have no time limit.** With no
+  `permissions:` block, the job gets the repository's default token, which some repository
+  settings let write; the checkout leaves that token on the runner; and a stuck job runs for
+  GitHub's six-hour default. Their actions also print a Node 20 deprecation warning. Check each
+  workflow for a top-level `permissions:` block and a `timeout-minutes:`; the same paragraph
+  says what to add.
+- **A code repo's `ci.yml` filled in from the starter's Node or Go example sets up Node 20 or
+  Go 1.22, both past end of life.** Look for `node-version: '20'` or `go-version: '1.22'`, and
+  move to Node 24, or to the Go version in `go.mod` with `go-version-file: 'go.mod'`.
+- **The TypeScript standard asks for Node 20, which reached end of life on 30 April 2026.**
+  Watch for an agent choosing Node 20 for a service, an image or a CI job. Use Node 24 or the
+  current LTS, and change the Baseline in your `coding-standards/typescript.md`.
+- **The C# standard targets .NET 8, which left support on 10 November 2026.** Watch for an agent
+  targeting `net8.0`. Use .NET 10, and change the Baseline in your `coding-standards/csharp.md`.
+- **The C# standard recommends FluentAssertions, whose version 8 and later need a paid licence
+  for commercial use.** Watch for a `FluentAssertions` package reference at version 8 or later
+  in a commercial project. Switch to AwesomeAssertions, its fork under Apache 2.0 with the same
+  style of assertions, or stay below version 8.
+- **Adopting an existing codebase records an older runtime as a gap.** Where the code pins a
+  release older than a coding standard's Baseline, the adoption reports it as a miss. Ask the
+  agent to ask you instead whether to stay on that release or note an upgrade, and to edit the
+  Baseline to name the version the project runs.
+
+If you upgrade, nothing in your project needs migrating.
+To get the new checklists, the choice of when a
 substep's work is committed, the gap check in a STEP's review, and acceptance criteria in a STEP's
 PLAN, pull these as one review-required group: `BOOTSTRAP-PROMPT.md`, `METHOD.md`,
 `prompts/README.md`, `templates/substep-prompt-template.md`, `templates/step-plan-template.md`
