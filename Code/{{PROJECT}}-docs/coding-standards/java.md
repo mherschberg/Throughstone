@@ -5,7 +5,7 @@
 > decision (a chosen framework, a logging backend), record the *why* in an ADR and link it
 > from this file.
 
-**Baseline:** target a supported LTS release (Java 21 or later). Follow the
+**Baseline:** target a supported LTS release (Java 25 or later). Follow the
 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) for layout and
 naming; the points below are where we're opinionated. Format with **`google-java-format`**
 (via the **Spotless** plugin) so formatting is never hand-maintained or argued in review.

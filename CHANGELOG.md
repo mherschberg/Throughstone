@@ -9,6 +9,9 @@ any project built with it.
 
 ## [Unreleased]
 
+- **The Java standard's baseline moves to Java 25.** `coding-standards/java.md` now targets
+  Java 25 or later, the current LTS release, instead of Java 21. Java 27, out since
+  September 2026, is not an LTS release, so the baseline stays on 25.
 - **The C# standard recommends AwesomeAssertions instead of FluentAssertions.** From version 8,
   FluentAssertions is free only for open-source and non-commercial use.
   `coding-standards/csharp.md` now names AwesomeAssertions, its community fork under Apache 2.0,
