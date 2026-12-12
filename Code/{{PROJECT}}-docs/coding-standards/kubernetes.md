@@ -9,7 +9,7 @@
 > pulled by a GitOps tool) in an ADR and link it from this file.
 
 **Baseline:** manifests in YAML, kept in version control and applied declaratively, and charts
-for Helm 3 or later (`apiVersion: v2` in `Chart.yaml`). Follow Kubernetes'
+for Helm 4 (`apiVersion: v2` in `Chart.yaml`). Follow Kubernetes'
 [configuration good practices](https://kubernetes.io/blog/2025/11/25/configuration-good-practices/)
 and Helm's [Chart Best Practices Guide](https://helm.sh/docs/chart_best_practices/). Validate
 every rendered manifest with **[kubeconform](https://github.com/yannh/kubeconform)**, lint
