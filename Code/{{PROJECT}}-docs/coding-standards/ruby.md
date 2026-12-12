@@ -63,13 +63,12 @@ Rails apps ship `rubocop-rails-omakase`; **Standard** is a zero-config alternati
   foreign keys) — the database is the backstop when two requests race. Raw SQL follows
   [`sql.md`](sql.md); never interpolate input into a SQL string — use hash conditions or bound
   placeholders.
-- **Strong parameters** at every controller boundary (`params.expect`, or `require`/`permit` on
-  older Rails). An HTTP API follows [`api.md`](api.md).
+- **Strong parameters** at every controller boundary (`params.expect`). An HTTP API follows
+  [`api.md`](api.md).
 - **Callbacks sparingly**: keep them to the record's own state. Side effects (email, outside
   APIs) belong in a job or service, enqueued from `after_commit`, never `after_save` — the
   transaction may still roll back. As the Active Job guide recommends, also have jobs wait for
-  the transaction to commit: `self.enqueue_after_transaction_commit = true` in `ApplicationJob`
-  on Rails 8.0 and later, `= :always` on Rails 7.2.
+  the transaction to commit: `self.enqueue_after_transaction_commit = true` in `ApplicationJob`.
 - Migrations are reversible (`change`, or `up`/`down`), don't use your model classes (define a
   minimal one inside the migration if you need it), and come with `db/schema.rb` or
   `structure.sql` committed.
