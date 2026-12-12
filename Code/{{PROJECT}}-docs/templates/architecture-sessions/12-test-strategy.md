@@ -99,7 +99,9 @@ built in rather than bolted on — especially where separately built pieces have
    - **If a `coding-standards/<lang>.md` already ships** (e.g. `python.md`, `typescript.md`,
      `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`, `php.md`, `swift.md`, `kotlin.md`): tell the user it exists as a *default starting point*,
      and ask them to review it and flag anything they want changed for this project. Apply
-     their edits. If it has sections marked for a framework (*(Rails)*, *(Laravel)*,
+     their edits. Point out the version its **Baseline** names: it was current when this
+     Throughstone release shipped and may be behind today's releases, so ask whether it is the
+     version the project will use, and edit the Baseline to match. If it has sections marked for a framework (*(Rails)*, *(Laravel)*,
      *(SwiftUI)*, *(Android)*) and the
      project uses a different one, replace those sections with that framework's equivalents,
      written from its own docs.
