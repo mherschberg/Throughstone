@@ -1,0 +1,54 @@
+# Tests CI for a code repo: runs the test suite in every pipeline. This is the merge gate from the
+# Test Strategy architecture doc (architecture/*-test-strategy.md, "CI gates"): keep it fast
+# enough that people don't route around it. It is the GitLab counterpart of
+# templates/ci/code-repo-ci.yml. The root .gitlab-ci.yml that includes this file decides when it
+# runs.
+#
+# Copy this to the code repo's .gitlab/ci/test.yml when the repo is scaffolded (alongside its
+# README from templates/repo-readme-template.md), then fill in the image and test command for that
+# repo's stack. The job below FAILS on purpose until you do — an unconfigured gate that silently
+# passes is worse than none. Replace it with one of the examples (or your own). Pin every image by
+# digest; Renovate's pinDigests bumps them (coding-standards/gitlab-ci.md in the docs hub).
+
+test:
+  image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 # trixie-slim
+  # The project's job timeout applies otherwise (60 minutes by default); raise this if the suite
+  # needs longer.
+  timeout: 30 minutes
+  script:
+    - echo "TODO: replace this job's image and script with this repo's setup + test command (see examples below)."
+    - exit 1
+
+# --- Node (npm) ---
+# test:
+#   image: node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 # 24-slim
+#   timeout: 30 minutes
+#   cache:
+#     key:
+#       files: [package-lock.json]
+#     paths: [.npm/]
+#   script:
+#     - npm ci --cache .npm --prefer-offline
+#     - npm test
+
+# --- Python ---
+# test:
+#   image: python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 # 3.12-slim
+#   timeout: 30 minutes
+#   script:
+#     - pip install -r requirements.txt
+#     - pytest
+
+# --- Go (match the image's version to go.mod) ---
+# test:
+#   image: golang:1.27@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb # 1.27
+#   timeout: 30 minutes
+#   script:
+#     - go test ./...
+
+# --- Rust ---
+# test:
+#   image: rust:1-slim@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 # 1-slim
+#   timeout: 30 minutes
+#   script:
+#     - cargo test

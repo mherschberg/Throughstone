@@ -211,7 +211,7 @@ nci_val="$(printf '%s\n' "$nci_line" | sed -n 's/.*NEXT-CHECK-IN:[[:space:]]*\(.
 nci_re_step="$(awk -F"'" '/^nci_step=/ { print $4 }' "$STATUS_SH")"
 nci_re_date="$(awk -F"'" '/^nci_date=/ { print $4 }' "$STATUS_SH")"
 [ -n "$nci_re_step" ] && [ -n "$nci_re_date" ] || fail "could not read status.sh's NEXT-CHECK-IN patterns"
-printf '%s\n' "$nci_val" | grep -qE "$nci_re_step|$nci_re_date" \
+grep -qE "$nci_re_step|$nci_re_date" <<<"$nci_val" \
   || fail "templates/overview-template.md seeds a NEXT-CHECK-IN value status.sh does not recognise (\"$nci_val\"); a project created from it would read as having no check-in scheduled"
 
 # Second, the line is written by agents following prose, so every document that tells someone to
@@ -232,7 +232,7 @@ cond_re="$(awk -F"'" '/grep -qiE/ && /conditional session:/ { print $4 }' "$STAT
 [ -n "$cond_re" ] || fail "could not read status.sh's Title-matching pattern"
 
 COND_TITLE='Conditional session: '    # the prefix check-in.md tells the author to use
-printf '%s\n' "${COND_TITLE}identity-auth" | grep -qiE "$cond_re" || fail "the conditional follow-up title the documents prescribe (\"$COND_TITLE…\") does not match status.sh's pattern, so such a STEP would never be prioritized"
+grep -qiE "$cond_re" <<<"${COND_TITLE}identity-auth" || fail "the conditional follow-up title the documents prescribe (\"$COND_TITLE…\") does not match status.sh's pattern, so such a STEP would never be prioritized"
 
 for f in "$METHOD" "$CHECKIN" "$AGENTS"; do
   contains "$f" "$COND_TITLE" || fail "${f#$ROOT/} no longer names the '$COND_TITLE<topic>' row title the next-action resolver prioritizes on"
@@ -252,7 +252,7 @@ checkin_re="$(awk -F"'" '/grep -qiE/ && /check-in/ { print $4 }' "$STATUS_SH" | 
 
 # Both documented forms: the bare title, and the title carrying a scope (METHOD.md §5).
 for t in 'Check-in' 'Check-in: phase 1' 'Check-in: baseline'; do
-  printf '%s\n' "$t" | grep -qiE "$checkin_re" \
+  grep -qiE "$checkin_re" <<<"$t" \
     || fail "the Check-in row title the documents prescribe (\"$t\") does not match status.sh's pattern, so such a STEP would be told to wait for a substep command that is never authored for it"
 done
 
@@ -260,7 +260,7 @@ done
 # routed into the check-in runbook is a wrong answer replacing a right one, which is worse than
 # the generic answer such a title falls through to.
 for t in 'Check-in flow' 'Guest check-in' 'Check-in API v2'; do
-  if printf '%s\n' "$t" | grep -qiE "$checkin_re"; then
+  if grep -qiE "$checkin_re" <<<"$t"; then
     fail "status.sh's Check-in pattern also matches the product STEP title \"$t\", which would send ordinary feature work into runbooks/check-in.md"
   fi
 done
@@ -366,13 +366,17 @@ contains "$CHECKIN" "Deprecated" || fail "runbooks/check-in.md no longer names t
 # --- 11. The section the root pointers send every agent to --------------------
 # The root AGENTS.md/CLAUDE.md — and setup-workspace.sh, which regenerates them on a new machine
 # in a multi-repo project — promise that the canonical AGENTS.md "opens with" a section of this
-# exact name, and status.sh and METHOD.md §10 both cite it. Rename or move it and the first
-# instruction every agent receives points at nothing.
+# exact name. The canonical AGENTS.md's own banner sends a new session to it by name, status.sh
+# names it when the kickoff marker is missing, and METHOD.md §10 cites it. Rename or move it and
+# the first instruction every agent receives points at nothing.
 first_h2="$(grep -m1 -E '^## ' "$AGENTS" | sed 's/^## //' || true)"
 [ "$first_h2" = "First action — kickoff or resume?" ] || fail "the docs hub AGENTS.md no longer opens with the 'First action — kickoff or resume?' section (first section is now: $first_h2)"
-for p in "$ROOT/AGENTS.md" "$ROOT/CLAUDE.md" "$SETUP_SH"; do
+# The quotes keep the canonical AGENTS.md's heading, which has none, from matching its own banner.
+for p in "$ROOT/AGENTS.md" "$ROOT/CLAUDE.md" "$SETUP_SH" "$AGENTS"; do
   contains "$p" "\"$first_h2\"" || fail "${p#$ROOT/} quotes a different section name than the one ${AGENTS#$ROOT/} actually opens with"
 done
+# status.sh prints the name from inside an echo, where its quotes are escaped, so match it bare.
+contains "$STATUS_SH" "$first_h2" || fail "${STATUS_SH#$ROOT/} names a different section than the one ${AGENTS#$ROOT/} actually opens with"
 contains "$METHOD" '"First action"' || fail "METHOD.md §10 no longer points a resuming agent at AGENTS.md's \"First action\""
 
 # --- 12. The seeded overview does not trip the doctor it ships with -----------
@@ -437,8 +441,65 @@ case "$sweep" in
   *"runbooks/register-repo.md"*) : ;;
   *) fail "the Repo READMEs sweep no longer names runbooks/register-repo.md, the one place the cases it branches on are defined" ;;
 esac
-if printf '%s\n' "$sweep" | grep -qF "$lic_token"; then
+if grep -qF "$lic_token" <<<"$sweep"; then
   fail "runbooks/check-in.md's Repo READMEs sweep now names $lic_token itself; the test for a stamped README belongs in runbooks/register-repo.md step 2 and nowhere else, or the two documents are free to drift apart"
 fi
+
+# --- 14. The STEP review's gap check ------------------------------------------
+# Step 7 of the recipe in prompts/README.md is the one place the gap check is defined: its four
+# kinds, and that the user chooses which gaps become substeps. Every PLAN's Definition of done is
+# copied from the STEP PLAN template, so that line is what an agent has open when it reviews a STEP,
+# and METHOD.md section 10 is where a resuming agent is told to run the review. Both point at the
+# recipe rather than restate it, and a renamed step would leave them pointing at nothing.
+PLAN_TPL="$DOCS/templates/step-plan-template.md"
+recipe7="$(awk '/^7\. \*\*On completion:\*\*/ { f = 1 } /^> \*\*Multiple contributors\*\*/ { f = 0 } f' "$ROOT/prompts/README.md" | tr -s ' \t\n' ' ' || true)"
+[ -n "$recipe7" ] || fail "could not read step 7 (On completion) out of the recipe in prompts/README.md"
+for k in "**missing**" "**partial**" "**contradicts**" "**unrequested**" "Add only the ones they choose"; do
+  case "$recipe7" in
+    *"$k"*) : ;;
+    *) fail "step 7 of the recipe in prompts/README.md no longer defines the gap check's \"$k\"" ;;
+  esac
+done
+plan_dod="$(awk '/^## Definition of done/ { f = 1; next } /^## / { f = 0 } f' "$PLAN_TPL" | tr -s ' \t\n' ' ' || true)"
+case "$plan_dod" in
+  *"gap check"*"prompts/README.md, step 7 of the recipe"*) : ;;
+  *) fail "the STEP PLAN template's Definition of done no longer has the gap check line pointing at step 7 of the recipe in prompts/README.md" ;;
+esac
+for p in "step 7 of the recipe in" "the gap check included"; do
+  contains "$METHOD" "$p" || fail "METHOD.md section 10 no longer sends the STEP review to step 7 of the recipe in prompts/README.md (missing: $p)"
+done
+
+# --- 15. The acceptance-criteria setting ------------------------------------------
+# overview.md's ACCEPTANCE-CRITERIA line says whether STEP PLANs state acceptance criteria. No
+# script reads it: the agent planning a STEP does, following step 2 of the recipe in
+# prompts/README.md. So the literal has three writers and one reader that must agree: the overview
+# template seeds it, the planning session writes it, and the recipe reads it. The PLAN template's
+# section and its Definition-of-done line point at that recipe step, and the gap check in step 7
+# compares against the criteria.
+ac_line="$(grep -F '<!-- ACCEPTANCE-CRITERIA:' "$OVERVIEW_TPL" | head -1 || true)"
+case "$ac_line" in
+  '<!-- ACCEPTANCE-CRITERIA: on -->'|'<!-- ACCEPTANCE-CRITERIA: off -->') : ;;
+  *) fail "templates/overview-template.md no longer seeds an ACCEPTANCE-CRITERIA line reading on or off (found: \"$ac_line\")" ;;
+esac
+recipe2="$(awk '/^2\. \*\*Confirm scope\*\*/ { f = 1 } /^3\. / { f = 0 } f' "$ROOT/prompts/README.md" | tr -s ' \t\n' ' ' || true)"
+[ -n "$recipe2" ] || fail "could not read step 2 (Confirm scope) out of the recipe in prompts/README.md"
+for k in "<!-- ACCEPTANCE-CRITERIA:" "**acceptance criteria**" "AC1"; do
+  case "$recipe2" in
+    *"$k"*) : ;;
+    *) fail "step 2 of the recipe in prompts/README.md no longer says when a STEP has acceptance criteria (missing: $k)" ;;
+  esac
+done
+contains "$DOCS/templates/planning-session.md" "<!-- ACCEPTANCE-CRITERIA:" \
+  || fail "templates/planning-session.md no longer names the ACCEPTANCE-CRITERIA line it writes into overview.md"
+contains "$PLAN_TPL" "## Acceptance criteria <!-- Only when step 2 of the recipe in prompts/README.md" \
+  || fail "the STEP PLAN template's Acceptance criteria section no longer points at step 2 of the recipe in prompts/README.md"
+case "$plan_dod" in
+  *"Each acceptance criterion is met"*) : ;;
+  *) fail "the STEP PLAN template's Definition of done no longer has the acceptance-criteria line" ;;
+esac
+case "$recipe7" in
+  *"any acceptance criteria"*) : ;;
+  *) fail "step 7 of the recipe in prompts/README.md no longer has the gap check compare against a PLAN's acceptance criteria" ;;
+esac
 
 echo "document contract ($(printf '%s\n' "$cites" | grep -c .) section citations, ${#conditionals[@]} conditional templates, marker $lic_token): PASS"

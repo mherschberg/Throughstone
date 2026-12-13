@@ -5,7 +5,7 @@
 > decision (a chosen framework, a logging library), record the *why* in an ADR and link it
 > from this file.
 
-**Baseline:** target a supported LTS release (.NET 8 or later). Follow Microsoft's
+**Baseline:** target a supported LTS release (.NET 10 or later). Follow Microsoft's
 [C# Coding Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 and the [Framework Design Guidelines](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/)
 for naming; the points below are where we're opinionated. Enforce style with an
@@ -86,8 +86,10 @@ treated as errors in CI so the standard is enforced, not just documented.
   is the simplest path to thread safety.
 
 ## Testing
-- **xUnit** (or NUnit/MSTest) with **FluentAssertions** for readable assertions and a mocking
-  library (**Moq** or **NSubstitute**). Tests live in a parallel `tests/` project.
+- **xUnit** (or NUnit/MSTest) with **AwesomeAssertions** for readable assertions (the
+  Apache-2.0 fork of FluentAssertions, which needs a paid licence for commercial use from
+  version 8) and a mocking library (**Moq** or **NSubstitute**). Tests live in a parallel
+  `tests/` project.
 - Name tests for the behavior under test, follow Arrange-Act-Assert, and keep them fast and
   deterministic — no sleeps, no shared mutable state. Gate slow/integration tests behind a
   trait/category so the unit suite stays quick.

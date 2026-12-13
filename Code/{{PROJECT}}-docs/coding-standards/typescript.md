@@ -5,9 +5,9 @@
 > decision (a chosen framework, a module system), record the *why* in an ADR and link it
 > from this file.
 
-**Baseline:** TypeScript in **`strict` mode**, Node 20+ (or current LTS). Format with
-**Prettier**, lint with **ESLint** (typescript-eslint) — let Prettier own formatting and
-ESLint own correctness. Consider also enabling `noUncheckedIndexedAccess` (not part of
+**Baseline:** TypeScript in **`strict` mode** (the default since TypeScript 6.0; don't turn
+it off), Node 24+ (or current LTS). Format with **Prettier**, lint with **ESLint**
+(typescript-eslint) — let Prettier own formatting and ESLint own correctness. Consider also enabling `noUncheckedIndexedAccess` (not part of
 `strict`, but a safe-by-default extra). Pin these in the repo so the standard is enforced,
 not just documented.
 

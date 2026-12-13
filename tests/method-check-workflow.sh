@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 #
-# Regression coverage for the method-check workflow every generated project ships
-# (.github/workflows/method-check.yml): the commands in its doctor step must fail when the doctor
-# fails, and succeed when it passes. Only those commands are run; the step's other keys are not
-# read.
+# Regression coverage for the method check every generated project ships, on both platforms: the
+# GitHub Actions workflow (.github/workflows/method-check.yml) and the GitLab CI/CD job
+# (templates/ci/gitlab/method-check.yml, placed as .gitlab/ci/method-check.yml as
+# templates/ci/README.md says). The commands in its doctor step must fail when the doctor fails,
+# and succeed when it passes. Only those commands are run; the step's other keys are not read.
 #
-# The step is run the way GitHub Actions runs a `shell: bash` step — `bash --noprofile --norc -eo
-# pipefail`, with CI set — from the root of a fresh clone of the repository the workflow sits in.
+# The GitHub step is run the way GitHub Actions runs a `shell: bash` step — `bash --noprofile
+# --norc -eo pipefail`. The GitLab script runs under `sh -e`, the stricter of the shells a runner
+# may use. Each runs with CI set, from the root of a fresh clone of the repository it sits in.
 # The step runs the doctor from one of two places, and this test covers both. In a docs hub that
 # is its own repository, as in multi-repo CI, the step runs scripts/check.sh at the root. Under a
 # mono project's workspace root it runs Code/<project>-docs/scripts/check.sh, even when the root
@@ -25,6 +27,8 @@ trap 'rm -rf "$TMP_ROOT"' EXIT
 
 SLUG="gate"
 WORKFLOW=".github/workflows/method-check.yml"
+GITLAB_TEMPLATE="templates/ci/gitlab/method-check.yml"
+GITLAB_JOB=".gitlab/ci/method-check.yml"
 failures=0
 bad() { printf 'FAIL: %s\n' "$1" >&2; failures=$((failures + 1)); }
 
@@ -73,6 +77,22 @@ bootstrap() {
   printf '%s\n' "$work"
 }
 
+# gitlab_doctor_step FILE — print the `- |` block under the method-check job's `script:`, without
+# its YAML indentation. The block ends at the first line indented no deeper than the `- |`.
+gitlab_doctor_step() {
+  awk '
+    /^method-check:/ { job = 1; next }
+    job && !body && /^[[:space:]]*- \|[[:space:]]*$/ { match($0, /^ */); key = RLENGTH; body = 1; next }
+    body {
+      blank = ($0 ~ /^[[:space:]]*$/)
+      match($0, /^ */)
+      if (!blank && RLENGTH <= key) exit
+      if (!blank && !ind) ind = RLENGTH
+      print substr($0, ind + 1)
+    }
+  ' "$1"
+}
+
 # doctor_step FILE — print the `run: |` block of the step whose name starts "Run method doctor",
 # without its YAML indentation. The block ends at the first line indented no deeper than `run:`.
 doctor_step() {
@@ -106,7 +126,8 @@ own_check() {
 
 # gate LABEL REPO HUB [BREAK] — clone REPO in place of the job's checkout step, run BREAK on the
 # docs hub inside the clone (HUB is its path there), then run the doctor step from the clone's
-# root. The clone sits two levels down because the doctor takes the workspace root to be two
+# root. PLATFORM picks the step: github, or gitlab, which first places the hub's GitLab job at the
+# clone's root. The clone sits two levels down because the doctor takes the workspace root to be two
 # folders above the docs hub, and that must stay inside this test's directory. GATE_STATUS is the
 # step's exit status and GATE_OUT what it printed.
 gate() {
@@ -115,9 +136,17 @@ gate() {
   step="$TMP_ROOT/$label.step.sh"
   git clone -q "$repo" "$clone" || { bad "$label: could not clone $repo"; return 1; }
   [ -z "$break_with" ] || "$break_with" "$clone/$hub"
-  doctor_step "$clone/$WORKFLOW" > "$step"
-  [ -s "$step" ] || { bad "$label: found no run step under \"Run method doctor\" in $WORKFLOW"; return 1; }
-  GATE_OUT="$(cd "$clone" && CI=true bash --noprofile --norc -eo pipefail "$step" 2>&1)"
+  if [ "$PLATFORM" = gitlab ]; then
+    mkdir -p "$clone/.gitlab/ci"
+    cp "$clone/$hub/$GITLAB_TEMPLATE" "$clone/$GITLAB_JOB" || { bad "$label: no $GITLAB_TEMPLATE"; return 1; }
+    gitlab_doctor_step "$clone/$GITLAB_JOB" > "$step"
+    [ -s "$step" ] || { bad "$label: found no script block under method-check: in $GITLAB_JOB"; return 1; }
+    GATE_OUT="$(cd "$clone" && CI=true sh -e "$step" 2>&1)"
+  else
+    doctor_step "$clone/$WORKFLOW" > "$step"
+    [ -s "$step" ] || { bad "$label: found no run step under \"Run method doctor\" in $WORKFLOW"; return 1; }
+    GATE_OUT="$(cd "$clone" && CI=true bash --noprofile --norc -eo pipefail "$step" 2>&1)"
+  fi
   GATE_STATUS=$?
 }
 
@@ -140,17 +169,23 @@ outcome() {
 multi="$(bootstrap multi)" || exit 1
 mono="$(bootstrap mono)"   || exit 1
 
-# A docs hub that is its own repository: CI checks out the hub, and the step finds scripts/check.sh
-# at its root.
-gate hub-healthy "$multi/Code/$SLUG-docs" . && outcome "hub repository, healthy project" pass
-gate hub-failing "$multi/Code/$SLUG-docs" . drift && outcome "hub repository, doctor failing" fail
+for PLATFORM in github gitlab; do
+  # A docs hub that is its own repository: CI checks out the hub, and the step finds
+  # scripts/check.sh at its root.
+  gate "$PLATFORM-hub-healthy" "$multi/Code/$SLUG-docs" . \
+    && outcome "$PLATFORM: hub repository, healthy project" pass
+  gate "$PLATFORM-hub-failing" "$multi/Code/$SLUG-docs" . drift \
+    && outcome "$PLATFORM: hub repository, doctor failing" fail
 
-# A mono project: CI checks out the workspace root, and the step finds the docs hub under Code/,
-# even when the root has a scripts/check.sh of its own.
-gate mono-healthy "$mono" "Code/$SLUG-docs" && outcome "mono workspace root, healthy project" pass
-gate mono-failing "$mono" "Code/$SLUG-docs" drift && outcome "mono workspace root, doctor failing" fail
-gate mono-own-check "$mono" "Code/$SLUG-docs" own_check \
-  && outcome "mono workspace root, own scripts/check.sh, doctor failing" fail
+  # A mono project: CI checks out the workspace root, and the step finds the docs hub under Code/,
+  # even when the root has a scripts/check.sh of its own.
+  gate "$PLATFORM-mono-healthy" "$mono" "Code/$SLUG-docs" \
+    && outcome "$PLATFORM: mono workspace root, healthy project" pass
+  gate "$PLATFORM-mono-failing" "$mono" "Code/$SLUG-docs" drift \
+    && outcome "$PLATFORM: mono workspace root, doctor failing" fail
+  gate "$PLATFORM-mono-own-check" "$mono" "Code/$SLUG-docs" own_check \
+    && outcome "$PLATFORM: mono workspace root, own scripts/check.sh, doctor failing" fail
+done
 
 if [ "$failures" -ne 0 ]; then
   printf 'method-check workflow: %d FAILURE(S)\n' "$failures" >&2

@@ -183,6 +183,15 @@ STEP's PLAN with its owner rather than silently replacing its index row.
    what it delivers and how it depends on the others. Roughly **2–3 sentences each** — a
    guideline, not a rule. Don't write the detailed plan, the substeps, or the definition of
    done here; those come when the STEP is started.
+6. **Ask about acceptance criteria.** A STEP that changes what a user sees or does can state that
+   behaviour in its PLAN before the design, as numbered acceptance criteria that its tests and
+   its review check against (`prompts/README.md`, step 2 of the recipe). Ask the user whether
+   this project wants them. Suggest yes for any project that has or will have users other than
+   its author, even if it has none yet; suggest no only for a personal project. With `on`, the
+   agent judges each STEP when it plans it and says which way it went; with `off`, PLANs never
+   have them.
+   Write the answer into `overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line, adding the line
+   below `NEXT-CHECK-IN` if it isn't there.
 
 **Testing note.** When a planned STEP clearly creates a new test surface (API, user flow, data
 path, integration boundary, migration, authorization rule, or performance-sensitive path),
@@ -192,9 +201,10 @@ detailed test plan belongs in the STEP PLAN when that STEP starts.
 ## Output
 - **Update `prompts/STEP-index.md`:** add a row for every implementation STEP of the target phase —
   global STEP number, title, status `Planned`, and the short (2–3 sentence) outline as its
-  scope — in dependency order after STEP-1. **That list, and the `NEXT-CHECK-IN` line item 4
-  writes into `overview.md`, are the whole deliverable.** On a
-  re-run, follow the history-preserving rules above instead of adding duplicate rows.
+  scope — in dependency order after STEP-1. **That list, and the `NEXT-CHECK-IN` and
+  `ACCEPTANCE-CRITERIA` lines items 4 and 6 write into `overview.md`, are the whole
+  deliverable.** On a re-run, follow the history-preserving rules above instead of adding
+  duplicate rows.
   - *In a team:* this batch is a number reservation like any other
     (`runbooks/collaboration.md` §2) — commit it on the shared trunk and push. If the
     push is rejected, move the **whole block** above the new `max` (not just one row), re-scan

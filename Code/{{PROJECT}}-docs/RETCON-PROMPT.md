@@ -696,6 +696,18 @@ component set — that is a **gap to record**, exactly like any other as-built g
 flag it, and let the forward work decide. Whether that work starts now or at the STEP that builds it
 is the user's choice, as for any area the code has nothing in yet (Stage 3, step 2).
 
+### `1.12` asks about versions older than a standard's Baseline
+An existing system may run an older release than a coding standard's **Baseline** asks for. That
+is the project's choice, not a failure to report. When `1.12` reconciles `coding-standards/`,
+compare each kept standard's Baseline with the version the code pins (`.python-version`,
+`pom.xml`, `global.json`, `engines`, `.ruby-version`, a Dockerfile's `FROM`), and where the code is
+older, ask rather than flag: *"I notice you're on Java 21 — do you want to stay on it, or make a
+note to upgrade?"* If that version no longer gets security updates, say so in the question. Either
+way, edit the Baseline to name the version the project runs, since the standard describes this
+project. If the user stays, offer an ADR for the choice (Stage 3, step 2's user-directed
+exception). If they want to upgrade, file a `registries/risks.yml` row for it, as Stage 3, step 4
+files a deferral's.
+
 ### The sessions that need a word about the float
 Floating Phasing changes what the earlier sessions that read it can read, and gives Phasing itself a
 different job. Nothing about their templates changes — these are the notes the wrapper adds when it runs them.

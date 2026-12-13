@@ -43,6 +43,14 @@ read, and maintain. This is a guideline to weigh, not a hard gate.
   `if`/`for`/`while`, and `{` on the same line as the function name. Define functions near the top;
   if a script has multiple functions, put the body in **`main()`** and call `main "$@"` at the end.
 
+## Documentation
+- A comment at the top of each script, below the shebang, says what it does and how to run it:
+  its arguments and the environment it reads.
+- **A comment above every function** (the project rule — see [`README.md`](README.md)) says what
+  it does, its arguments, what it prints, and what it returns, in the Google guide's header form
+  (Globals, Arguments, Outputs, Returns).
+- Comment the *why* of anything surprising, such as a disabled ShellCheck rule, with the reason.
+
 ## Commands & idioms
 - Prefer **`[[ … ]]`** over `[ … ]`/`test`; use `==` for string comparison and **`(( … ))`** for
   arithmetic and numeric comparison (never `<`/`>` inside `[[ … ]]`). Use **`$(…)`**, not
@@ -55,3 +63,9 @@ read, and maintain. This is a guideline to weigh, not a hard gate.
 - Use a **`trap … EXIT`** to clean up temp files and resources even on failure
   (`trap 'rm -f "${tmpfile}"' EXIT`). Check return values — `if cmd; then …` or `$?` — and inspect
   individual stages of a pipeline via the **`PIPESTATUS`** array.
+
+## Testing
+- Every script passes ShellCheck and shfmt in CI.
+- A script with logic worth testing gets **bats-core** tests, run in CI.
+- There is no line coverage by default: `kcov` measures it for substantial scripts; otherwise aim
+  for a test on each script with real logic.

@@ -5,7 +5,7 @@
 > decision (a chosen framework, a logging backend), record the *why* in an ADR and link it
 > from this file.
 
-**Baseline:** target a supported LTS release (Java 21 or later). Follow the
+**Baseline:** target a supported LTS release (Java 25 or later). Follow the
 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) for layout and
 naming; the points below are where we're opinionated. Format with **`google-java-format`**
 (via the **Spotless** plugin) so formatting is never hand-maintained or argued in review.
@@ -42,6 +42,9 @@ Gradle) so the standard is enforced in CI, not just documented here.
   once the project outgrows a handful of classes — it keeps related code together and limits
   blast radius. Use the JPMS module system or package-private visibility to enforce
   boundaries; expose the minimum surface.
+- In a codebase that mixes Java and Kotlin, Kotlin files follow [`kotlin.md`](kotlin.md), and its
+  *Kotlin and Java together* section covers the Java side too: nullability annotations on code
+  Kotlin calls.
 
 ## Language & immutability
 - **Prefer immutability.** Make fields `final` by default; expose unmodifiable collections.

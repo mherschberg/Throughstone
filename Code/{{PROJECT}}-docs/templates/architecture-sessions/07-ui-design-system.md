@@ -87,12 +87,14 @@ patterns branch from there.
 9. **Iconography.** Icon set/library.
 10. **Responsive / device strategy.** Web: breakpoints, mobile-web behavior. Native:
     device sizes, safe areas, orientation.
-11. **Accessibility.** Pick a target to design against — **WCAG 2.1 AA** is the common
-    default (and a legal requirement in many jurisdictions). Concretely: color-contrast
-    ratios, visible focus states, full keyboard navigation, adequate touch-target sizes, alt
-    text for meaningful images, labeled form fields, and screen-reader support (semantic
+11. **Accessibility.** Pick a target to design against — **WCAG 2.2 AA** is the default.
+    Many laws require Level AA of WCAG 2.0, 2.1, or 2.2, and a UI that meets 2.2 meets the
+    earlier versions too. Concretely: color-contrast ratios, visible focus states, full
+    keyboard navigation, adequate touch-target sizes, alt text for meaningful images,
+    labeled form fields, and screen-reader support (semantic
     HTML / ARIA / VoiceOver / TalkBack). Honor a reduced-motion preference (ties to decision
-    13). Not optional — and far cheaper designed in now than retrofitted.
+    13). Not optional — and far cheaper designed in now than retrofitted. For a web UI,
+    `coding-standards/web-ui.md` turns the target into rules for markup and styles.
 12. **Internationalization & localization.** Two separate questions. *Internationalization
     (i18n)* is whether the UI is **built to be translatable at all**: user-facing text pulled
     into a strings layer instead of hardcoded, layouts that tolerate longer translated text,
@@ -105,7 +107,9 @@ patterns branch from there.
     in or out deliberately.
 13. **Motion & transitions**; **data visualization** (if charts).
 14. **Implementation approach.** CSS framework / component library (web) or native toolkit;
-    how tokens are defined (e.g. CSS custom properties).
+    how tokens are defined (e.g. CSS custom properties). For a web UI, name the CSS approach
+    (plain CSS, CSS Modules, Tailwind, or another); `coding-standards/web-ui.md` holds the rules
+    that apply whichever it is.
 15. **Platform conventions** (if mobile/desktop). Respect iOS HIG / Android Material /
     desktop OS conventions where they differ from web.
 

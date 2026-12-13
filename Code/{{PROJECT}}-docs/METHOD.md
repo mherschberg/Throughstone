@@ -1,6 +1,6 @@
 # The Method
 
-**Method version: 1.1** — the core method is stable; expect continued refinement, especially in the collaboration and scaffold-update layers.
+**Method version: 1.2** — the core method is stable; expect continued refinement, especially in the collaboration and scaffold-update layers.
 
 > Built with **Throughstone** — this file and the other scaffold files (`templates/`,
 > `runbooks/`, `scripts/`) are © 2026 Mark A. Herschberg under BSD-3-Clause; the full text is
@@ -87,7 +87,7 @@ mono-repo-for-now it is a folder inside the root repo (§7).
   supersedes it, or append a dated amendment. There's an index at `adr/README.md`.
 
 Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
-`shell.md`, `api.md`; defaults ship for common languages, and the Test Strategy session
+`mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
 reconciles them to the stack you pick and records the result in the Test Strategy architecture
 doc — review what's there, add what's missing, prune the rest), `runbooks/`
 (repeatable procedures — `runbooks/README.md` lists the ones that ship; add your own
@@ -812,7 +812,8 @@ never blocks work, and no rule below it is skipped because a check-in is due.
    `Upcoming Prompts/` and run only the explicitly requested substep: *"run substep N.M"*. If the
    user says only *"run STEP N"*, identify the lowest open substep and wait for that explicit
    substep command. When the last substep is done, run the STEP's review
-   (*"run the STEP N review"*), then archive it (§5) and mark it `Done`.
+   (*"run the STEP N review"*; step 7 of the recipe in `prompts/README.md` says what it
+   covers, the gap check included), then archive it (§5) and mark it `Done`.
    **A Check-in STEP is the exception**: its two substeps are fixed and `runbooks/check-in.md` is
    their prompt, so *"run the check-in"* runs both, end to end. Nothing else is invoked whole.
 7. **The scheduled check-in reached, or none scheduled at all (§5 — the `NEXT-CHECK-IN` line

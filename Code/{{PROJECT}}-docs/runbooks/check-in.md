@@ -43,11 +43,11 @@ architecture doc (`architecture/*-architecture-overview.md`) and
 the Infrastructure & Deployment architecture doc and the Environments architecture doc vs. the
 deployed infrastructure and environments; the Interface Contracts architecture doc vs.
 the published and generated artifacts; security vs. the auth and secrets handling actually in
-place; the Test Strategy architecture doc's **CI gates** vs. the gates actually running (in a
-mono-repo-for-now project, `method-check.yml` runs only from the workspace root's
-`.github/workflows/`; confirm it is there, or at the docs hub's root in a multi-repo project,
-whether or not the doc names it; in a mono-repo-for-now project, a code folder's own `ci.yml` never
-runs); the Glossary architecture doc vs. the terms the code now uses. Also reconcile
+place; the Test Strategy architecture doc's **CI gates** vs. the gates actually running (the
+method check runs only from a repository root: the workspace root's in a mono-repo-for-now
+project, the docs hub's in a multi-repo one; confirm it is there, for the project's CI platform
+(`templates/ci/README.md`, "Method integrity"), whether or not the doc names it; in a mono-repo-for-now
+project, a code folder's own test starter never runs); the Glossary architecture doc vs. the terms the code now uses. Also reconcile
 `architecture/README.md`'s index against the docs actually present (a row per doc).
 
 **The repo registry.** `scripts/check.sh --check-in` makes three mechanical checks on

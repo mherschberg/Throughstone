@@ -53,12 +53,13 @@ built in rather than bolted on — especially where separately built pieces have
 5. **System / end-to-end tests.** How the whole system is tested together, and where tests
    that span more than one codebase live (often a dedicated tests repo or folder).
 6. **CI gates.** What must pass before code merges and before it deploys (tests, linters,
-   type checks, build). Keep the gate fast enough that people don't route around it. Two
-   workflows ship: the method-integrity check (`.github/workflows/method-check.yml`, which runs
-   `scripts/check.sh`), already live, and a test workflow to fill in for each codebase
-   (`templates/ci/code-repo-ci.yml`). See `templates/ci/README.md`.
+   type checks, build). Keep the gate fast enough that people don't route around it. Two gates
+   ship, for GitHub Actions and GitLab CI/CD: the method-integrity check, which runs
+   `scripts/check.sh`, and a test starter to fill in for each codebase. See
+   `templates/ci/README.md`, which also says how the platform the Infrastructure & Deployment
+   architecture doc picked gets its files.
    Under `layout: mono` each code folder still gets its own copy when it is registered, even where
-   a root workflow runs its tests: the root copy is an addition, not a replacement, and the
+   a root pipeline runs its tests: the root copy is an addition, not a replacement, and the
    folder's own copy gates it once a split makes it a repository.
    Include the contract-validation gates chosen in the Interface Contracts architecture doc where they apply.
 7. **Coverage tooling and reporting.** For each real implementation language, choose the
@@ -73,30 +74,66 @@ built in rather than bolted on — especially where separately built pieces have
    Vitest/Jest coverage with V8 or Istanbul/nyc; Go `go test -coverprofile=coverage.out ./...`;
    Rust `cargo llvm-cov` (or `grcov`/`tarpaulin` when it fits better); Dart/Flutter
    `dart test --coverage` / `flutter test --coverage` with LCOV output; C#/.NET Coverlet or
-   `dotnet test --collect:"XPlat Code Coverage"`. For substantial shell scripts, consider
-   `kcov`; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
-   rather than pretending there is universal line coverage; for APIs, track contract/e2e
+   `dotnet test --collect:"XPlat Code Coverage"`; Ruby SimpleCov; PHP PHPUnit or Pest coverage
+   with PCOV or Xdebug; Swift Xcode code coverage (`xcodebuild test -enableCodeCoverage YES`,
+   read with `xcrun xccov`) or `swift test --enable-code-coverage`; Kotlin Kover
+   (`koverHtmlReport`), or JaCoCo in a project that already uses it. For substantial shell
+   scripts, consider `kcov`; for Terraform there is no line coverage — count modules covered by
+   `terraform test` instead; for container images there is none either — smoke-test each image
+   you ship by starting it in CI; for Kubernetes manifests and Helm charts there is none
+   either — render and validate every chart and overlay in CI and smoke-test an install of each; for SQL, prefer migration/query tests or DB-specific tools such as pgTAP/tSQLt
+   rather than pretending there is universal line coverage; for MongoDB, likewise, test each
+   data-access function and pipeline against a real instance (mongodb-memory-server or
+   Testcontainers); for APIs, track contract/e2e
    coverage with OpenAPI/GraphQL/protobuf validation and tools such as Schemathesis, Dredd, or
-   Newman-style checks.
+   Newman-style checks; for GraphQL, GraphQL Inspector's `coverage` command lists the schema fields
+   no test operation selects; for protobuf there is no line coverage of a schema either — the
+   server language's tool measures the handlers, and every RPC gets at least one test call; for
+   a web UI there is none of markup or CSS — run axe-core in component and end-to-end tests on
+   every page and state, and test each new flow by hand with a keyboard and a screen reader,
+   since automated tools find only part of the problems.
 8. **Performance / load testing.** Whether and when load tests run (ties to the performance
    targets in the Scaling & Performance architecture doc).
 9. **Coding standards per language.** Confirm the implementation language(s) from the
    high-level stack (the Architecture Overview architecture doc's stack decision). Then reconcile `coding-standards/` to that list, **one
    language at a time**:
    - **If a `coding-standards/<lang>.md` already ships** (e.g. `python.md`, `typescript.md`,
-     `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`): tell the user it exists as a *default starting point*,
+     `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`, `php.md`, `swift.md`, `kotlin.md`): tell the user it exists as a *default starting point*,
      and ask them to review it and flag anything they want changed for this project. Apply
-     their edits.
+     their edits. Point out the version its **Baseline** names: it was current when this
+     Throughstone release shipped and may be behind today's releases, so ask whether it is the
+     version the project will use, and edit the Baseline to match. If it has sections marked for a framework (*(Rails)*, *(Laravel)*,
+     *(SwiftUI)*, *(Android)*) and the
+     project uses a different one, replace those sections with that framework's equivalents,
+     written from its own docs.
    - **If there's no file for that language:** create one by copying the structure of an
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
    - **Prune** the default standards for languages this project won't use.
-   - **`sql.md`, `shell.md`, and `api.md` are cross-cutting**, not 1.3 implementation languages:
-     keep `sql.md` if the project uses a relational database, `shell.md` if it ships shell scripts
-     (CI glue, dev scripts, entrypoints), and `api.md` if any boundary from the Architecture Overview architecture doc is an HTTP/REST API
-     it exposes or consumes — regardless of the language list; prune any that don't apply.
-     `sql.md`'s rules are secondary to the language docs where they conflict; `api.md` is the house
-     style that complements the HTTP/REST interface contract artifacts and policy from the Interface Contracts architecture doc.
+   - **`sql.md`, `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, and `web-ui.md` are cross-cutting**, not 1.3 implementation languages:
+     keep `sql.md` if the project uses a relational database, `mongodb.md` if it stores data in
+     MongoDB or a MongoDB-compatible service (the Data Model architecture doc's storage-choice
+     decision), `shell.md` if it ships shell scripts
+     (CI glue, dev scripts, entrypoints), `terraform.md` if it provisions infrastructure with
+     Terraform or OpenTofu (the Infrastructure & Deployment architecture doc's infrastructure-as-code
+     decision), `github-actions.md` if its CI runs on GitHub Actions and `gitlab-ci.md` if it
+     runs on GitLab CI/CD (the Infrastructure & Deployment architecture doc's build & deploy
+     pipeline decision), `docker.md` if it builds container images
+     and `kubernetes.md` if it runs on Kubernetes (both the Infrastructure & Deployment architecture
+     doc's compute-model decision); from the Interface Contracts architecture doc's boundary
+     inventory and contract-style decision, `api.md` if any boundary is an HTTP/REST API the
+     project exposes or consumes, `graphql.md` if any is a GraphQL API, and `protobuf.md` if any is a gRPC API or
+     carries protobuf messages or events (keep `api.md` with `graphql.md` or `protobuf.md`, since
+     both take their shared conventions from there); and `web-ui.md` if the Architecture Overview
+     architecture doc's client-surfaces decision includes a web app or any other UI a browser
+     engine renders (a desktop app on Electron or Tauri, or a webview in a native app; the UI /
+     Design System architecture doc records the CSS approach and accessibility target it follows)
+     — regardless of the language list; prune any that don't apply.
+     `sql.md`'s and `mongodb.md`'s rules are secondary to the language docs where they conflict; `api.md`,
+     `graphql.md`, and `protobuf.md` are the house styles that complement the HTTP/REST, GraphQL,
+     and gRPC/protobuf interface contract artifacts and policy from the Interface Contracts
+     architecture doc; `web-ui.md` covers the markup and styles a UI renders, and its component
+     code follows the language docs.
 
 ## Output
 Write `architecture/12-test-strategy.md` — the Test Strategy architecture doc (use

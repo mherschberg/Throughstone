@@ -51,7 +51,9 @@ how a small outage becomes permanent data loss.
 3. **Build & deploy pipeline.** How code becomes a running version: CI builds, artifacts,
    and how a deploy is triggered (and rolled back). Manual is OK for a first release if it's
    written down and repeatable — the optional `runbooks/release-deploy.md` checklist is where that
-   procedure lives operationally; this decision designs what it executes.
+   procedure lives operationally; this decision designs what it executes. Name the CI platform:
+   each code repo gets its CI starter from it (`templates/ci/README.md`). If it is GitLab CI/CD,
+   place the GitLab method check now, as that README's §1 says.
 4. **Infrastructure as code.** Terraform / Pulumi / provider tooling / none. How infra is
    provisioned reproducibly — even a single script beats clicking in a console.
 5. **Networking & TLS.** Load balancer / ingress, DNS, TLS certificates, public vs. private
@@ -82,7 +84,7 @@ how a small outage becomes permanent data loss.
 Write `architecture/08-infrastructure-deployment.md` (use `templates/architecture-doc-template.md`).
 Body:
 - **Hosting & compute** model + rationale
-- **Deploy pipeline** — build → deploy → rollback
+- **Deploy pipeline** — CI platform, build → deploy → rollback
 - **Infrastructure as code** approach
 - **Networking, TLS, secrets**
 - **Resilience** — single points of failure, availability target, failover & degraded-mode behavior
