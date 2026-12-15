@@ -3,7 +3,7 @@
 # init.sh — one-time bootstrap wizard.
 #
 # Turns this downloaded template into your project: detaches it from the template's git
-# origin, renames the {{PROJECT}} placeholder everywhere but init.sh, and sets up your repo(s).
+# origin, fills the {{PROJECT}} placeholder in the template's own files, and sets up your repo(s).
 # Run it once, from the workspace root, right after downloading.
 #
 # Flow:
@@ -693,6 +693,38 @@ fi
 #    AGENTS.md and doctor.sh point at a docs hub that does not exist, and the run exits 0.
 if [ ! -e "$ROOT/README.md" ] && [ ! -e "$ROOT/.github" ]; then
   refuse_not_fresh "Setup has already run here and stopped partway: README.md and .github/ are gone, but the template marker is not."
+fi
+
+# 8. Setup writes files the template does not ship: LICENSE, LICENSING.md, .gitignore and
+#    LICENSE-THROUGHSTONE in the repositories, the license posture in the docs hub, and an adopted
+#    codebase's STEP-1 PLAN and scratch README in Upcoming Prompts/. One already here is the user's,
+#    and writing over it would lose it without a word, so the run stops and names every one. Which
+#    of them a run writes depends on answers not yet given, so all are checked here, before the
+#    first question, and fixing what the stop names never means answering the questions twice. The
+#    user decides: move a file out to keep it, delete it to let setup write its own.
+SETUP_WRITES=(
+  LICENSING.md LICENSE-THROUGHSTONE
+  prompts/LICENSE prompts/LICENSING.md prompts/.gitignore prompts/LICENSE-THROUGHSTONE
+  "Code/{{PROJECT}}-docs/LICENSE" "Code/{{PROJECT}}-docs/LICENSING.md"
+  "Code/{{PROJECT}}-docs/.gitignore" "Code/{{PROJECT}}-docs/.throughstone/project-license"
+  "Upcoming Prompts/retcon/README.md"
+)
+EXISTING_WRITES=()
+for path in "${SETUP_WRITES[@]}" "Upcoming Prompts/"*-STEP-1-PLAN.md; do
+  if [ -e "$ROOT/$path" ] || [ -L "$ROOT/$path" ]; then EXISTING_WRITES+=("$path"); fi
+done
+if [ "${#EXISTING_WRITES[@]}" -gt 0 ]; then
+  {
+    echo "init.sh: setup stopped: it would replace files that are already here."
+    printf '    %s\n' "${EXISTING_WRITES[@]}"
+    echo "  Setup writes its own version of each of these. The template does not ship them, so they"
+    echo "  are yours, and setup will not replace them unless you say so. Nothing has been changed."
+    echo "  You can:"
+    echo "    - keep yours: move them out of this folder and run ./init.sh again. After setup, copy"
+    echo "      yours back over the new ones and commit them."
+    echo "    - let setup replace them: delete them and run ./init.sh again."
+  } >&2
+  exit 2
 fi
 
 say "Throughstone — setup"
@@ -1441,12 +1473,24 @@ rm -rf "$ROOT/brand" "$ROOT/docs"
 # --- 3. Replace the {{PROJECT}} token + description -------------------------
 say "Renaming {{PROJECT}} -> ${SLUG} ..."
 # Replace placeholder contents before repo initialization, so no generated file holds an
-# unresolved scaffold token. Skip init.sh, here and in the two passes below: it is the generator,
-# not a generated file, and the copy a project keeps is the one the template shipped.
-grep -rlF '{{PROJECT}}' . --exclude-dir=.git 2>/dev/null | while read -r f; do
-  [ "$f" = ./init.sh ] && continue
-  SLUG="$SLUG" perl -pi -e 's/\Q{{PROJECT}}\E/$ENV{SLUG}/g' "$f"
-done
+# unresolved scaffold token.
+# fill_placeholder TOKEN VALUE - write VALUE for TOKEN in the template's own files that carry
+# placeholders: the root pointers, doctor.sh, the docs hub and prompts/. Only there, because the
+# rest of the folder can hold a file of the user's with the same text, and setup leaves it alone.
+# init.sh is not among them: it is the generator, not a generated file, and the copy a project
+# keeps is the one the template shipped. The hub is under its template name until the first pass
+# has run and under the slug after.
+fill_placeholder() {
+  local hub="Code/${SLUG}-docs" path f
+  [ -d "$hub" ] || hub="Code/{{PROJECT}}-docs"
+  for path in AGENTS.md CLAUDE.md doctor.sh "$hub" prompts; do
+    [ -e "$path" ] || continue
+    grep -rlF -- "$1" "$path" || true
+  done | while IFS= read -r f; do
+    TOKEN="$1" VALUE="$2" perl -pi -e 's/\Q$ENV{TOKEN}\E/$ENV{VALUE}/g' "$f"
+  done
+}
+fill_placeholder '{{PROJECT}}' "$SLUG"
 # Rename the docs hub before filling descriptions so later scans walk the generated path.
 [ -d "Code/{{PROJECT}}-docs" ] && mv "Code/{{PROJECT}}-docs" "Code/${SLUG}-docs"
 
@@ -1464,20 +1508,14 @@ mkdir -p "$ROOT/.throughstone"
 # even when proprietary projects intentionally have no project LICENSE.
 printf '%s\n' "$PROJECT_LICENSE_ID" > "$DOCS/.throughstone/project-license"
 
-# description: fill {{PROJECT_DESCRIPTION}} everywhere but init.sh (AGENTS.md + every
-# architecture/planning-session "About" blurb) so no literal placeholder is left dangling.
+# description: fill {{PROJECT_DESCRIPTION}} (AGENTS.md + every architecture/planning-session
+# "About" blurb) so no literal placeholder is left dangling.
 # The one-liner is just a seed — the kickoff can later expand any of these from overview.md.
-grep -rlF '{{PROJECT_DESCRIPTION}}' . --exclude-dir=.git 2>/dev/null | while read -r f; do
-  [ "$f" = ./init.sh ] && continue
-  DESC="$DESC" perl -pi -e 's/\Q{{PROJECT_DESCRIPTION}}\E/$ENV{DESC}/g' "$f"
-done
+fill_placeholder '{{PROJECT_DESCRIPTION}}' "$DESC"
 # Fill generated collaboration docs, and the method-check workflow's push filter, with the
 # actual initialized trunk branch. The scaffold keeps the placeholder only where
 # generated-project text should name the branch.
-grep -rlF '{{TRUNK_BRANCH}}' . --exclude-dir=.git 2>/dev/null | while read -r f; do
-  [ "$f" = ./init.sh ] && continue
-  TRUNK_BRANCH="$TRUNK_BRANCH" perl -pi -e 's/\Q{{TRUNK_BRANCH}}\E/$ENV{TRUNK_BRANCH}/g' "$f"
-done
+fill_placeholder '{{TRUNK_BRANCH}}' "$TRUNK_BRANCH"
 
 # The scaffold notice ships in the docs hub as Code/<project>-docs/LICENSE-THROUGHSTONE, so it is
 # already in place. Open-source project licenses are stamped separately into each repo in step 6;

@@ -14,6 +14,15 @@ any project built with it.
   (`pre-upgrade-Throughstone-<release>-<YYYY-MM-DD>`) and again once the upgrade has merged
   (`post-upgrade-Throughstone-<release>-<YYYY-MM-DD>`), and push both tags. The pair shows what
   the upgrade changed, and the newest `post-upgrade-` tag says which release the project is on.
+- **`init.sh` no longer writes over files of yours.** Setup used to replace, without a word, any
+  `LICENSE`, `LICENSING.md`, `.gitignore` or `LICENSE-THROUGHSTONE` already in `prompts/`, the docs
+  hub or (mono-repo) the workspace root, and any STEP-1 PLAN or retcon scratch README already in
+  `Upcoming Prompts/`. Now it stops before the first question, names every such file, and changes
+  nothing: move them out and run it again to keep yours, or delete them and run it again to let
+  setup write its own. `--dry-run` stops the same way. Setup also fills `{{PROJECT}}`,
+  `{{PROJECT_DESCRIPTION}}` and `{{TRUNK_BRANCH}}` only in the template's own files (`AGENTS.md`,
+  `CLAUDE.md`, `doctor.sh`, the docs hub and `prompts/`), not in other files that happen to
+  contain them, such as your own code templates in `Code/`.
 
 ## [2.1.0] - 2026-12-13
 

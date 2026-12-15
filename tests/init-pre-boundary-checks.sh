@@ -2,8 +2,9 @@
 #
 # Regression coverage for what init.sh checks, and says, before its destructive boundary: a gh that
 # cannot create the repositories, the same URL for two repos, free text that cannot be written into
-# the generated files, a reused origin, a proprietary push to a repository setup did not create, and
-# files a mono project's first commit would take in. A refusal must leave the template untouched.
+# the generated files, a reused origin, a proprietary push to a repository setup did not create,
+# files a mono project's first commit would take in, and files of the user's that setup would write
+# over or fill placeholders in. A refusal must leave the template untouched.
 
 set -euo pipefail
 export LC_ALL=C
@@ -493,6 +494,83 @@ run_at_terminal "$W" y --mode=new --collab=solo --slug="$CASE" --desc="Terminal 
   --license=proprietary --layout=multi --remotes=no
 expect_finished
 [ -d "$W/Code/$CASE-docs" ] || fail "the run did not set up Code/$CASE-docs"
+
+# --- Files setup would write over, and the placeholders it fills ---------------------------------
+
+# The files init.sh looks for before writing its own, read from init.sh so the cases cover each one.
+eval "$(sed -n '/^SETUP_WRITES=(/,/^)/p' "$ROOT/init.sh")"
+[ "${#SETUP_WRITES[@]}" -gt 0 ] || { echo "FAIL: could not read SETUP_WRITES from init.sh" >&2; exit 1; }
+
+# Each one already here stops the run before the first question, named, and kept as it was.
+for path in "${SETUP_WRITES[@]}" "Upcoming Prompts/acme-STEP-1-PLAN.md"; do
+  CASE="already-here-$(printf '%s' "$path" | tr -c 'A-Za-z0-9' '-')"
+  W="$TMP_ROOT/$CASE"; copy_template "$W"
+  mkdir -p "$W/$(dirname "$path")"
+  printf 'mine\n' > "$W/$path"
+  run_init "$W" "${BASE[@]}" --slug=acme --desc="Checks" --license=proprietary --layout=multi \
+    --remotes=no
+  expect_refused "$W" "setup stopped: it would replace files that are already here."
+  grep -Fxq -- "    $path" "$OUT" || fail "the stop did not name $path"
+  [ "$(cat "$W/$path")" = mine ] || fail "$path was changed"
+done
+
+# One stop names every such file, so one rerun is enough, and --dry-run stops the same way.
+# Deleting them is how the user lets setup write its own: the run then carries on.
+CASE=already-here-delete-and-rerun
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+printf 'mine\n' > "$W/LICENSING.md"
+printf 'mine\n' > "$W/prompts/.gitignore"
+run_init "$W" "${BASE[@]}" --dry-run --slug="$CASE" --desc="Checks" --license=proprietary \
+  --layout=mono --remotes=no
+expect_refused "$W" "let setup replace them: delete them and run ./init.sh again."
+grep -Fxq "    LICENSING.md" "$OUT" || fail "the stop did not name LICENSING.md"
+grep -Fxq "    prompts/.gitignore" "$OUT" || fail "the stop did not name prompts/.gitignore"
+rm "$W/LICENSING.md" "$W/prompts/.gitignore"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary --layout=mono \
+  --remotes=no
+expect_finished
+grep -Fxq "# Licensing" "$W/LICENSING.md" || fail "setup did not write its own LICENSING.md"
+
+# list_files DIR - every file and link under DIR outside .git, as paths relative to DIR, sorted.
+list_files() {
+  ( cd "$1" && find . -path '*/.git' -prune -o \( -type f -o -type l \) -print ) \
+    | sed 's|^\./||' | sort
+}
+
+# A fresh template carries on. Every file the run creates that the template does not ship is one
+# the check looks for, one setup keeps when it is already there (overview.md, STEP-index.md), or
+# one in .github/, which the fresh-template guard covers. A file of the user's outside the
+# template's own folders keeps its placeholder text; every file of the template has its filled.
+USER_FILE="Code/myapp/header.mustache"
+USER_TEXT='Welcome to {{PROJECT}} ({{PROJECT_DESCRIPTION}}), built from {{TRUNK_BRANCH}}'
+for layout_mode in "multi existing" "mono new"; do
+  read -r layout mode <<< "$layout_mode"
+  CASE="writes-listed-$layout"
+  W="$TMP_ROOT/$CASE"; copy_template "$W"
+  mkdir -p "$W/$(dirname "$USER_FILE")"
+  printf '%s\n' "$USER_TEXT" > "$W/$USER_FILE"
+  list_files "$W" | sed "s|^Code/{{PROJECT}}-docs/|Code/$CASE-docs/|" | sort > "$TMP_ROOT/$CASE.before"
+  run_init "$W" "${BASE[@]}" --mode="$mode" --slug="$CASE" --desc="Checks" --license=mit \
+    --holder="Check Holder" --layout="$layout" --remotes=no
+  expect_finished
+  LISTED=$'\n'
+  for path in "${SETUP_WRITES[@]}"; do LISTED+="${path//"{{PROJECT}}"/$CASE}"$'\n'; done
+  while IFS= read -r f; do
+    case "$f" in
+      .github/*|"Code/$CASE-docs/overview.md"|prompts/STEP-index.md) continue ;;
+      "Upcoming Prompts/$CASE-STEP-1-PLAN.md") continue ;;
+    esac
+    case "$LISTED" in
+      *$'\n'"$f"$'\n'*) ;;
+      *) fail "setup wrote $f, which it does not look for before writing" ;;
+    esac
+  done < <(list_files "$W" | comm -13 "$TMP_ROOT/$CASE.before" -)
+  [ "$(cat "$W/$USER_FILE")" = "$USER_TEXT" ] || fail "setup filled placeholders in $USER_FILE"
+  LEFT="$(cd "$W" && find . -path '*/.git' -prune -o -type f -print0 \
+    | xargs -0 grep -lE '\{\{(PROJECT|PROJECT_DESCRIPTION|TRUNK_BRANCH)\}\}' \
+    | sed 's|^\./||' | grep -vxF -e init.sh -e "$USER_FILE" || true)"
+  [ -z "$LEFT" ] || fail "placeholders left unfilled in: $LEFT"
+done
 
 if [ "$FAILED" != "0" ]; then
   exit 1
