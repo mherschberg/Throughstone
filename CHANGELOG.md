@@ -9,6 +9,12 @@ any project built with it.
 
 ## [Unreleased]
 
+- **An upgrade is tagged before and after.** `UPDATING-THROUGHSTONE.md` now has the agent tag the
+  trunk branch of each repo an upgrade touches, before the upgrade branch is created
+  (`pre-upgrade-Throughstone-<release>-<YYYY-MM-DD>`) and again once the upgrade has merged
+  (`post-upgrade-Throughstone-<release>-<YYYY-MM-DD>`), and push both tags. The pair shows what
+  the upgrade changed, and the newest `post-upgrade-` tag says which release the project is on.
+
 ## [2.1.0] - 2026-12-13
 
 A smaller release than 2.0, mostly about how a STEP is planned and checked, and about coding

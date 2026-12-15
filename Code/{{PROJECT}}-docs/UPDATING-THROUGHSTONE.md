@@ -21,7 +21,8 @@ multiple repos, turn it into a tracked STEP before applying it, once the kickoff
 - **Project state is protected.** Never automatically update architecture docs, ADRs,
   project overview, STEP history, application code, or stamped/generated repo files.
 - **Make rollback boring.** Apply updates only when every affected repo has a clean working
-  tree and index, use the branch required by this guide, and keep the report with the change.
+  tree and index, tag each repo before and after the upgrade (§6), use the branch required by
+  this guide, and keep the report with the change.
 
 ## 2. File Buckets
 
@@ -1008,6 +1009,16 @@ Only apply when all of these are true:
   result
 - all files in the required update group are included
 
+Tag first: before the upgrade branch is created, tag the trunk branch in each affected repo, with
+the release you are upgrading to and today's date, and push the tag when you push the branch:
+
+```bash
+git tag -a pre-upgrade-Throughstone-<release>-<YYYY-MM-DD> -m "Before the Throughstone <release> upgrade" <trunk>
+```
+
+For example, `pre-upgrade-Throughstone-2.2-2026-12-15`. If a tag of that name already exists, ask
+the user what to do. Never move or replace an upgrade tag.
+
 Branch rule:
 
 - If the update meets the STEP threshold in §7, reserve a STEP and use the normal
@@ -1020,6 +1031,15 @@ After apply:
 1. Run the docs hub checks (`./doctor.sh check`).
 2. Preserve the update report in the branch or commit message.
 3. Tell the user what changed, what was skipped, and which manual review items remain.
+4. Once the upgrade has merged, tag the trunk branch in each affected repo the same way, dated the
+   day of the merge, and push the tag. If the user merges it, give them the commands.
+
+   ```bash
+   git tag -a post-upgrade-Throughstone-<release>-<YYYY-MM-DD> -m "After the Throughstone <release> upgrade" <trunk>
+   ```
+
+   The newest `post-upgrade-Throughstone-` tag says which release the project is on, and comparing
+   it with its `pre-upgrade-` tag shows what the upgrade changed.
 
 ## 7. When To Make It A STEP
 
@@ -1038,5 +1058,5 @@ whatever the update touches. Use §6's scaffold-update branch and add no row to
 adds the STEPs after it.
 
 The STEP's PLAN can be thin: point to this guide, list the update groups under review, and
-define done as "report reviewed, selected updates applied, checks passed, and skipped/protected
-files recorded."
+define done as "report reviewed, selected updates applied, checks passed, skipped/protected files
+recorded, and the post-upgrade tags made."
