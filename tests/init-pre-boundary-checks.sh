@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 #
 # Regression coverage for what init.sh checks, and says, before its destructive boundary: a gh that
-# cannot create the repositories, the same URL for two repos, free text that cannot be written into
+# cannot create the repositories, the same URL for two repos, flags that contradict each other or
+# name no value init.sh knows, an answer --non-interactive leaves missing, a slug too long or
+# already in use, a licence text missing from the template, free text that cannot be written into
 # the generated files, a reused origin, a proprietary push to a repository setup did not create,
-# files a mono project's first commit would take in, files of the user's that setup would write over
-# or fill placeholders in, and a Git that cannot commit. A refusal must leave the template untouched.
+# files a mono project's first commit would take in, files of the user's that setup would write
+# over or fill placeholders in, and a Git that cannot commit. A refusal must leave the template
+# untouched.
 
 set -euo pipefail
 export LC_ALL=C
@@ -89,11 +92,11 @@ run_init() {
   sed -n '1,/Detaching from the template/p' "$OUT" > "$PRE"
 }
 
-# expect_refused WORK TEXT - the run exited 2, said TEXT, and stopped before the boundary with
-# the template still in place.
+# expect_refused WORK TEXT [STATUS] - the run exited STATUS (2 when not given), said TEXT, and
+# stopped before the boundary with the template still in place.
 expect_refused() {
-  local work="$1" text="$2"
-  [ "$STATUS" -eq 2 ] || fail "expected exit 2, got $STATUS"
+  local work="$1" text="$2" want="${3:-2}"
+  [ "$STATUS" -eq "$want" ] || fail "expected exit $want, got $STATUS"
   grep -Fq -- "$text" "$OUT" || fail "expected '$text' in the output"
   if [ ! -f "$work/README.md" ] || [ ! -d "$work/Code/{{PROJECT}}-docs" ] || [ ! -d "$work/tests" ]; then
     fail "the template was changed before the refusal"
@@ -212,6 +215,130 @@ run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary 
   --docs-remote="$TMP_ROOT/$CASE-remote.git" --prompts-remote="$TMP_ROOT/$CASE-remote.git"
 expect_refused "$W" "the docs and prompts repos need different remote URLs"
 [ -z "$(git --git-dir="$TMP_ROOT/$CASE-remote.git" for-each-ref)" ] || fail "the remote was pushed to"
+
+# --- answers that are missing, unknown or contradictory -----------------------------------------
+
+# check_refused NAME TEXT ARGS... - a --non-interactive run with ARGS stops before the boundary
+# with TEXT and calls gh for nothing. --collab is left to ARGS, so INIT_COLLAB can be its only
+# source.
+check_refused() {
+  CASE="$1"; local text="$2"; shift 2
+  W="$TMP_ROOT/$CASE"; copy_template "$W"
+  run_init "$W" --non-interactive "$@"
+  expect_refused "$W" "$text"
+  [ ! -s "$GH_LOG" ] || { fail "gh was called"; cat "$GH_LOG" >&2; }
+}
+
+# check_dry_run NAME ARGS... - the control beside a refusal: a --non-interactive dry run with
+# ARGS gets through every check.
+check_dry_run() {
+  CASE="$1"; shift
+  W="$TMP_ROOT/$CASE"; copy_template "$W"
+  run_init "$W" --non-interactive --dry-run "$@"
+  expect_finished
+  grep -Fq "Dry run: nothing was changed." "$OUT" || fail "the dry run did not reach its end"
+}
+
+PLAIN=(--desc="Checks" --license=proprietary)
+
+# --non-interactive has a default for every answer but the slug, the description, the licence, an
+# open-source licence's holder, and, once remotes are asked for, the GitHub owner or the URLs.
+check_dry_run defaults --slug=defaults "${PLAIN[@]}"
+expect_pre "  Starting from: a new project"
+expect_pre "  Layout:        multi-repo"
+expect_pre "  Working:       solo"
+expect_pre "  Remotes:       none"
+check_refused required-slug "--slug is required in --non-interactive mode." "${PLAIN[@]}"
+check_refused required-desc "missing required value (--non-interactive): One-line description" \
+  --slug=required-desc --license=proprietary
+check_refused required-license "--license is required in --non-interactive mode" \
+  --slug=required-license --desc="Checks"
+check_refused required-holder "missing required value (--non-interactive): Copyright holder" \
+  --slug=required-holder --desc="Checks" --license=mit
+check_refused required-owner "missing required value (--non-interactive): GitHub owner/org" \
+  --slug=required-owner "${PLAIN[@]}" --remotes=yes
+check_refused required-remote-url "missing required value (--non-interactive): Project repo remote URL" \
+  --slug=required-remote-url "${PLAIN[@]}" --layout=mono --remotes=yes --remote-provider=manual
+check_refused required-prompts-remote "missing required value (--non-interactive): Prompts repo remote URL" \
+  --slug=required-prompts-remote "${PLAIN[@]}" --remotes=yes --docs-remote="$TMP_ROOT/unused.git"
+
+# A value outside the ones --help lists is refused, from a flag or from its environment variable.
+# Other spellings of a listed value are accepted, whatever their case.
+check_dry_run spellings --slug=spellings "${PLAIN[@]}" --layout=Mono-Repo --collab=TEAM --remotes=N
+expect_pre "  Layout:        mono-repo for now"
+expect_pre "  Working:       team"
+check_refused layout-invalid "invalid layout 'triple' (multi | mono) — from --layout or INIT_LAYOUT." \
+  --slug=layout-invalid "${PLAIN[@]}" --layout=triple
+INIT_LAYOUT=triple check_refused layout-invalid-env "invalid layout 'triple'" \
+  --slug=layout-invalid-env "${PLAIN[@]}"
+check_refused collab-invalid "invalid collab 'duo' (solo | team) — from --collab or INIT_COLLAB." \
+  --slug=collab-invalid "${PLAIN[@]}" --collab=duo
+INIT_COLLAB=duo check_refused collab-invalid-env "invalid collab 'duo'" \
+  --slug=collab-invalid-env "${PLAIN[@]}"
+check_refused remotes-invalid "invalid --remotes 'maybe' (yes | no)." \
+  --slug=remotes-invalid "${PLAIN[@]}" --remotes=maybe
+check_refused provider-invalid "invalid --remote-provider 'gitlab' (github | manual)." \
+  --slug=provider-invalid "${PLAIN[@]}" --remotes=yes --remote-provider=gitlab
+
+# Flags that contradict each other. The controls: caution-mono-url above is owner-with-manual
+# without --owner, and reuse-github-flags-no-gh is the github provider without gh, where nothing
+# has to be created.
+bare_remote "$TMP_ROOT/combo-remote.git"
+bare_remote "$TMP_ROOT/combo-docs.git"; bare_remote "$TMP_ROOT/combo-prompts.git"
+check_refused url-with-github "manual remote URL flags require --remote-provider=manual." \
+  --slug=url-with-github "${PLAIN[@]}" --layout=mono --remotes=yes --remote-provider=github \
+  --remote-url="$TMP_ROOT/combo-remote.git"
+RUN_PATH="$(path_without_gh)" check_refused github-without-gh \
+  "--remotes=yes with --remote-provider=github needs the 'gh' CLI, which isn't installed." \
+  --slug=github-without-gh "${PLAIN[@]}" --remotes=yes --owner=throughstone-test
+check_refused owner-with-manual "--owner is only used with --remote-provider=github." \
+  --slug=owner-with-manual "${PLAIN[@]}" --layout=mono --remotes=yes --remote-provider=manual \
+  --remote-url="$TMP_ROOT/combo-remote.git" --owner=throughstone-test
+check_refused provider-without-remotes "--remote-provider requires --remotes=yes." \
+  --slug=provider-without-remotes "${PLAIN[@]}" --remotes=no --remote-provider=manual
+check_refused owner-without-remotes "--owner requires --remotes=yes with --remote-provider=github." \
+  --slug=owner-without-remotes "${PLAIN[@]}" --remotes=no --owner=throughstone-test
+check_refused urls-without-remotes "remote URL flags require --remotes=yes (or omit --remotes)." \
+  --slug=urls-without-remotes "${PLAIN[@]}" --remotes=no \
+  --docs-remote="$TMP_ROOT/combo-docs.git" --prompts-remote="$TMP_ROOT/combo-prompts.git"
+# As the refusal says, the same URLs with --remotes left out set up remotes.
+check_dry_run urls-imply-remotes --slug=urls-imply-remotes "${PLAIN[@]}" \
+  --docs-remote="$TMP_ROOT/combo-docs.git" --prompts-remote="$TMP_ROOT/combo-prompts.git"
+expect_pre "                 docs:    $TMP_ROOT/combo-docs.git"
+
+# The slug names Code/<slug>-docs and every repository, so one too long for that, or one whose
+# folder is already here, is refused. 64 characters is the most allowed.
+SLUG64="$(printf '%064d' 0 | tr 0 a)"
+check_dry_run slug-64 --slug="$SLUG64" "${PLAIN[@]}"
+check_refused slug-65 "invalid --slug '${SLUG64}a' (65 characters is too long — keep it to 64)." \
+  --slug="${SLUG64}a" "${PLAIN[@]}"
+
+# with_docs_folder CASE NAME - a template copy that already has Code/NAME-docs; sets CASE and W.
+with_docs_folder() {
+  CASE="$1"; W="$TMP_ROOT/$CASE"; copy_template "$W"; mkdir -p "$W/Code/$2-docs"
+}
+
+with_docs_folder slug-docs-here slug-docs-here
+run_init "$W" --non-interactive --slug="$CASE" "${PLAIN[@]}"
+expect_refused "$W" "invalid --slug '$CASE' (Code/$CASE-docs already exists here"
+# Another slug's folder is not in the way.
+with_docs_folder slug-docs-other someone-else
+run_init "$W" --non-interactive --dry-run --slug="$CASE" "${PLAIN[@]}"
+expect_finished
+
+# An open-source licence's text comes from the template, so a template without it stops the run
+# before anything changes. It exits 1, as a broken template is not a wrong answer. A proprietary
+# project writes no licence text, so the same template is no obstacle to one.
+CASE=license-text-missing
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+rm "$W/Code/{{PROJECT}}-docs/templates/licenses/MIT.txt"
+run_init "$W" --non-interactive --slug="$CASE" --desc="Checks" --license=mit --holder="Test"
+expect_refused "$W" "project license template is missing: Code/{{PROJECT}}-docs/templates/licenses/MIT.txt" 1
+CASE=license-text-missing-proprietary
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+rm "$W/Code/{{PROJECT}}-docs/templates/licenses/MIT.txt"
+run_init "$W" --non-interactive --dry-run --slug="$CASE" "${PLAIN[@]}"
+expect_finished
 
 # --- free text written into the generated files -----------------------------------------------
 
