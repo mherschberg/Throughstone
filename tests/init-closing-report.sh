@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
 # Regression coverage for what init.sh reports about the repositories it made: the per-repo lines,
+# what it records in the registry about them, whether it uses the folder's own origin,
 # and an ending chosen by what the run did — the general backup-setup section only when no remote
 # was asked for, a statement that the project was pushed when a backup completed, and neither when
 # one failed. Every ending has a summary of what the run did, and closes on the handoff command.
@@ -48,6 +49,33 @@ refusing_remote() {
   bare_remote "$1"
   printf '#!/bin/sh\nexit 1\n' >"$1/hooks/pre-receive"
   chmod +x "$1/hooks/pre-receive"
+}
+
+# first_push_only_remote PATH - a bare remote that takes a branch it does not have yet and rejects
+# every later push to it, so a run's first push lands and its registry push does not.
+first_push_only_remote() {
+  bare_remote "$1"
+  printf '#!/bin/sh\nwhile read -r old new ref; do\n  case "$old" in *[!0]*) exit 1 ;; esac\ndone\n' \
+    >"$1/hooks/pre-receive"
+  chmod +x "$1/hooks/pre-receive"
+}
+
+# expect_root_row_remote URL - the committed registry's workspace-root row records URL.
+expect_root_row_remote() {
+  local row
+  row="$(git -C "$W" show "HEAD:Code/$CASE-docs/registries/repos.yml" \
+    | awk '/^[[:space:]]*-[[:space:]]*name:/ { n++ } n == 1')"
+  grep -Fq 'location: "."' <<<"$row" || fail "the first registry row is not the workspace root"
+  grep -Fxq "    remote: \"$1\"" <<<"$row" || { fail "the workspace-root row does not record $1"; printf '%s\n' "$row" >&2; }
+}
+
+# clone_of_throughstone WORK URL - make WORK look like a clone of Throughstone: the template
+# committed, with URL as its origin.
+clone_of_throughstone() {
+  ( cd "$1" && git init -q && git add -A \
+      && git -c user.name="Throughstone Test" -c user.email="throughstone-test@example.invalid" \
+        commit -qm "Throughstone" \
+      && git remote add origin "$2" )
 }
 
 fail() {
@@ -178,6 +206,38 @@ expect_in "already has Git history and was not reused" "$OUT"
 expect_line "  No remote is attached. To back up, create one empty repo on your host, private" "$END"
 expect_not_in "existing origin is kept" "$END"
 
+# Mono with an origin that cannot be reached: it cannot be shown to be empty, so it is not reused
+# either, and the run says why.
+CASE=mono-unverifiable-origin
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+( cd "$W" && git init -q && git remote add origin "$TMP_ROOT/$CASE-missing.git" )
+run_init "$W" "${BASE[@]}" --slug="$CASE" --license=proprietary --layout=mono --remotes=no
+expect_status 0
+expect_line "  note: existing root origin could not be verified as empty and was not reused:" "$OUT"
+expect_line "        $TMP_ROOT/$CASE-missing.git" "$OUT"
+expect_not_in "this folder already has an empty origin" "$OUT"
+[ -z "$(git -C "$W" remote)" ] || fail "the run attached the origin it could not verify"
+
+# A clone of Throughstone itself: its origin is the template's, not the project's, so it is
+# neither reused nor looked at, and there is nothing to say about it. Looking would find history,
+# or fail offline, and either answer prints a note in both layouts, so no note means no look.
+CASE=mono-throughstone-clone
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+clone_of_throughstone "$W" "https://github.com/mherschberg/Throughstone.git"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --license=proprietary --layout=mono --remotes=no
+expect_status 0
+expect_not_in "root origin" "$OUT"
+expect_not_in "empty origin" "$OUT"
+[ -z "$(git -C "$W" remote)" ] || fail "the run attached Throughstone's origin"
+
+CASE=multi-throughstone-clone
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+clone_of_throughstone "$W" "git@github.com:mherschberg/Throughstone"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --license=proprietary --layout=multi --remotes=no
+expect_status 0
+expect_not_in "root origin" "$OUT"
+expect_not_in "empty origin" "$OUT"
+
 # Multi: the advice covers both repos, and names the run's trunk.
 CASE=multi-none
 W="$TMP_ROOT/$CASE"; copy_template "$W"
@@ -231,6 +291,19 @@ expect_line "Saved:" "$END"
 expect_in "your project is committed locally with Git" "$END"
 expect_line "  It is also pushed to the remote named above." "$END"
 expect_no_setup_advice
+# A mono project's one repository is the workspace root, so that row records the remote.
+expect_root_row_remote "$REMOTE"
+expect_summary "done" "Registry: that commit pushed to $CASE"
+
+# The same through GitHub: the row records the URL of the repository gh created.
+CASE=mono-github
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --license=proprietary --layout=mono \
+  --remotes=yes --remote-provider=github --owner=closing-test
+expect_status 0
+expect_summary "done" "GitHub: created and pushed closing-test/$CASE (private)"
+expect_root_row_remote "$GH_REMOTE_ROOT/$CASE.git"
+expect_summary "done" "Registry: that commit pushed to $CASE"
 
 # Public, not the default, so the visibility in the report is the one the run used.
 CASE=multi-github
@@ -313,6 +386,36 @@ expect_in "The remote backup did not complete for: $CASE" "$END"
 expect_summary FAILED "Remote: push to this folder's existing origin ($REMOTE)"
 expect_in "Everything except" "$END"
 expect_handoff_last
+
+# The first push lands and the registry commit that follows it is refused: the remote is left
+# without the commit that records the remotes, so the backup is reported as not complete, naming
+# the repository that holds the registry.
+CASE=multi-registry-push-failed
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+first_push_only_remote "$TMP_ROOT/$CASE-docs.git"; bare_remote "$TMP_ROOT/$CASE-prompts.git"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --license=proprietary --layout=multi \
+  --remotes=yes --remote-provider=manual \
+  --docs-remote="$TMP_ROOT/$CASE-docs.git" --prompts-remote="$TMP_ROOT/$CASE-prompts.git"
+expect_status 1
+expect_summary "done" "Remote: $CASE-docs pushed to $TMP_ROOT/$CASE-docs.git"
+expect_summary "done" "Registry: the remote URLs recorded in registries/repos.yml"
+expect_summary FAILED "Registry: push that commit to $CASE-docs"
+expect_line "  (could not push the registry commit; it is committed in Code/$CASE-docs and not yet sent)" "$OUT"
+expect_in "The remote backup did not complete for: $CASE-docs" "$END"
+[ "$(git --git-dir="$TMP_ROOT/$CASE-docs.git" rev-parse refs/heads/main)" \
+  = "$(git -C "$W/Code/$CASE-docs" rev-parse HEAD~1)" ] \
+  || fail "the docs remote does not hold the commit before the registry commit"
+
+CASE=mono-registry-push-failed
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+first_push_only_remote "$TMP_ROOT/$CASE-remote.git"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --license=proprietary --layout=mono \
+  --remotes=yes --remote-provider=manual --remote-url="$TMP_ROOT/$CASE-remote.git"
+expect_status 1
+expect_summary "done" "Remote: $CASE pushed to $TMP_ROOT/$CASE-remote.git"
+expect_summary FAILED "Registry: push that commit to $CASE"
+expect_line "  (could not push the registry commit; it is committed in the workspace root and not yet sent)" "$OUT"
+expect_in "The remote backup did not complete for: $CASE" "$END"
 
 if [ "$FAILED" != "0" ]; then
   exit 1
