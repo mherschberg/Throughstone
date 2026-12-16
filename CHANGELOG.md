@@ -23,6 +23,11 @@ any project built with it.
   `{{PROJECT_DESCRIPTION}}` and `{{TRUNK_BRANCH}}` only in the template's own files (`AGENTS.md`,
   `CLAUDE.md`, `doctor.sh`, the docs hub and `prompts/`), not in other files that happen to
   contain them, such as your own code templates in `Code/`.
+- **If you stay on an older release, the upgrade guide now goes through what newer releases fix.**
+  When you decide not to upgrade, the agent reads `KNOWN-ISSUES.md` on GitHub, which links each
+  newer release's list of problems to watch for, checks which have happened in your project, and
+  offers the fixes. With your OK, item by item, it notes the ones about how agents behave in
+  `overview.md` and watches for them quietly from then on; delete a line to stop.
 
 ## [2.1.0] - 2026-12-13
 

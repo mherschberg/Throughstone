@@ -42,8 +42,8 @@ Code comments and the directions in the method's files say how things work **now
 welcome, including warnings about what goes wrong if a rule is not followed. How it used to work,
 and why it changed — the bug a fix answers, what it replaced — goes in the **commit message**,
 where `git log` and `git blame` find it. In the file it costs every later reader, human or AI,
-tokens and confusion. `CHANGELOG.md` and `UPDATING-THROUGHSTONE.md` record change by design, so
-the rule does not apply to them.
+tokens and confusion. `CHANGELOG.md`, `KNOWN-ISSUES.md` and `UPDATING-THROUGHSTONE.md` record
+change by design, so the rule does not apply to them.
 
 ## Placeholders in the scaffold's files
 
