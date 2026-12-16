@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
 # Regression coverage for what init.sh checks, and says, before its destructive boundary: a gh that
-# cannot create the repositories, the same URL for two repos, flags that contradict each other or
-# name no value init.sh knows, an answer --non-interactive leaves missing, a slug too long or
-# already in use, a licence text missing from the template, free text that cannot be written into
-# the generated files, a reused origin, a proprietary push to a repository setup did not create,
-# files a mono project's first commit would take in, files of the user's that setup would write
-# over or fill placeholders in, and a Git that cannot commit. A refusal must leave the template
-# untouched.
+# cannot create the repositories, the same URL for two repos, a manual remote that has history or
+# cannot be reached, flags that contradict each other or name no value init.sh knows, an answer
+# --non-interactive leaves missing, a slug too long or already in use, a licence text missing from
+# the template, free text that cannot be written into the generated files, a reused origin, a
+# proprietary push to a repository setup did not create, files a mono project's first commit would
+# take in, files of the user's that setup would write over or fill placeholders in, and a Git that
+# cannot commit. A refusal must leave the template untouched.
 
 set -euo pipefail
 export LC_ALL=C
@@ -215,6 +215,48 @@ run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary 
   --docs-remote="$TMP_ROOT/$CASE-remote.git" --prompts-remote="$TMP_ROOT/$CASE-remote.git"
 expect_refused "$W" "the docs and prompts repos need different remote URLs"
 [ -z "$(git --git-dir="$TMP_ROOT/$CASE-remote.git" for-each-ref)" ] || fail "the remote was pushed to"
+
+# --- manual remotes must be empty and reachable ---------------------------------------------------
+
+# seeded_remote PATH - a bare remote that already has a commit on main.
+seeded_remote() {
+  bare_remote "$1"
+  git init -q -b main "$1-seed"
+  git -C "$1-seed" -c user.name="Throughstone Test" -c user.email="throughstone-test@example.invalid" \
+    commit -q --allow-empty -m "Existing history"
+  git -C "$1-seed" push -q "$1" main
+}
+
+# A URL setup did not create is checked before anything changes, each one on its own: one with
+# history would be written over, and one that cannot be reached would fail after the boundary. The
+# controls are the manual cases below, whose remotes are empty.
+CASE=manual-history-project
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+seeded_remote "$TMP_ROOT/$CASE-remote.git"
+SEEDED="$(git --git-dir="$TMP_ROOT/$CASE-remote.git" rev-parse main)"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary --layout=mono \
+  --remotes=yes --remote-provider=manual --remote-url="$TMP_ROOT/$CASE-remote.git"
+expect_refused "$W" "project remote already has Git history and will not be overwritten:"
+expect_pre "  $TMP_ROOT/$CASE-remote.git"
+[ "$(git --git-dir="$TMP_ROOT/$CASE-remote.git" rev-parse main)" = "$SEEDED" ] || fail "the remote was pushed to"
+
+CASE=manual-history-prompts
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+bare_remote "$TMP_ROOT/$CASE-docs.git"; seeded_remote "$TMP_ROOT/$CASE-prompts.git"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary --layout=multi \
+  --remotes=yes --remote-provider=manual \
+  --docs-remote="$TMP_ROOT/$CASE-docs.git" --prompts-remote="$TMP_ROOT/$CASE-prompts.git"
+expect_refused "$W" "prompts remote already has Git history and will not be overwritten:"
+[ -z "$(git --git-dir="$TMP_ROOT/$CASE-docs.git" for-each-ref)" ] || fail "the docs remote was pushed to"
+
+CASE=manual-unreachable-docs
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+bare_remote "$TMP_ROOT/$CASE-prompts.git"
+run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary --layout=multi \
+  --remotes=yes --remote-provider=manual \
+  --docs-remote="$TMP_ROOT/$CASE-missing.git" --prompts-remote="$TMP_ROOT/$CASE-prompts.git"
+expect_refused "$W" "could not verify docs remote as empty/reachable:"
+expect_pre "  $TMP_ROOT/$CASE-missing.git"
 
 # --- answers that are missing, unknown or contradictory -----------------------------------------
 
@@ -475,6 +517,7 @@ manual_multi caution-proprietary --license=proprietary
 expect_finished
 caution_names "$TMP_ROOT/$CASE-docs.git"
 caution_names "$TMP_ROOT/$CASE-prompts.git"
+expect_not_in "records your intent only" "$OUT"
 
 CASE=caution-mono-url
 W="$TMP_ROOT/$CASE"; copy_template "$W"
@@ -493,6 +536,8 @@ manual_multi caution-declared-public --license=proprietary --visibility=public
 expect_finished
 expect_pre "WARNING: public visibility with a proprietary license"
 expect_not_in "this project is proprietary" "$OUT"
+# Setup cannot set the visibility of a repository it did not create, and says so.
+expect_pre "note: --visibility records your intent only; manual remotes must already have the desired host visibility."
 
 # --- files a mono project's first commit would take in -----------------------------------------
 
