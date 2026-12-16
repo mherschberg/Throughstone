@@ -28,6 +28,10 @@ any project built with it.
   newer release's list of problems to watch for, checks which have happened in your project, and
   offers the fixes. With your OK, item by item, it notes the ones about how agents behave in
   `overview.md` and watches for them quietly from then on; delete a line to stop.
+- **`init.sh` exits 1 when Git can't make commits.** Setup checks first that Git has your name and
+  email, and stops before the first question when it doesn't. Since 1.5 it printed how to set them
+  and then exited 0, so a script or agent running setup took the stop for a success. Nothing to do
+  in an existing project: setup runs once.
 
 ## [2.1.0] - 2026-12-13
 
