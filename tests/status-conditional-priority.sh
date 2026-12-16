@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Regression coverage for conditional-session priority in status.sh, for the per-title arms that
-# answer for whichever STEP is In progress, and for naming that STEP's owner.
+# answer for whichever STEP is In progress, and for naming that STEP's owner. Also for the answer
+# when no arm applies, and for an option passed to a script that takes none.
 
 set -euo pipefail
 export LC_ALL=C
@@ -167,5 +168,38 @@ write_index "$index" \
 | STEP-2 | Payments | | In progress | | Fixture |'
 output="$(run_status "$index")"
 assert_absent "$output" 'owned by'
+
+# A STEP whose status no arm reads leaves the resolver with no answer, and it says so rather than
+# guessing. This pins the fallback's wording only: which statuses ought to reach it is not asked
+# here.
+write_index "$index" \
+'| STEP-1 | Architecture | | Done | | Fixture |
+| STEP-2 | Ordinary implementation | | Blocked | | Fixture |'
+output="$(run_status "$index")"
+assert_contains "$output" 'Indeterminate from the index alone.'
+assert_contains "$output" 'resolve by hand via the next-action resolver in'
+assert_contains "$output" 'METHOD.md §10.'
+
+# Control: the same STEP Planned has an answer.
+write_index "$index" \
+'| STEP-1 | Architecture | | Done | | Fixture |
+| STEP-2 | Ordinary implementation | | Planned | | Fixture |'
+assert_absent "$(run_status "$index")" 'Indeterminate'
+
+# status.sh takes no options, so one passed is a usage error on stderr, exit 2, and no report.
+set +e
+unknown_err="$(THROUGHSTONE_STEP_INDEX="$index" "$STATUS" --verbose 2>&1 >/dev/null)"
+unknown_out="$(THROUGHSTONE_STEP_INDEX="$index" "$STATUS" --verbose 2>/dev/null)"
+unknown_status=$?
+set -e
+[ "$unknown_status" -eq 2 ] || {
+  printf 'FAIL: expected status.sh --verbose to exit 2, got %s\n' "$unknown_status" >&2
+  exit 1
+}
+assert_contains "$unknown_err" 'status.sh: unknown option: --verbose'
+[ -z "$unknown_out" ] || {
+  printf 'FAIL: expected status.sh --verbose to print nothing on stdout, got:\n%s\n' "$unknown_out" >&2
+  exit 1
+}
 
 echo "status.sh conditional priority + In-progress arms: PASS"
