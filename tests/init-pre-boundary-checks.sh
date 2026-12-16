@@ -3,8 +3,8 @@
 # Regression coverage for what init.sh checks, and says, before its destructive boundary: a gh that
 # cannot create the repositories, the same URL for two repos, free text that cannot be written into
 # the generated files, a reused origin, a proprietary push to a repository setup did not create,
-# files a mono project's first commit would take in, and files of the user's that setup would write
-# over or fill placeholders in. A refusal must leave the template untouched.
+# files a mono project's first commit would take in, files of the user's that setup would write over
+# or fill placeholders in, and a Git that cannot commit. A refusal must leave the template untouched.
 
 set -euo pipefail
 export LC_ALL=C
@@ -116,6 +116,32 @@ expect_not_in() {
 }
 
 BASE=(--non-interactive --collab=solo)
+
+# --- Git must be able to commit --------------------------------------------------------------
+
+# A Git with no name or email cannot make the commits setup ends with, so init.sh stops before its
+# first question. It must also exit non-zero: a script or an agent running setup reads the exit
+# status, not the message. The global config sets no identity and forbids guessing one, as a
+# machine whose hostname has no domain does, and every variable Git would take an identity from
+# is unset.
+CASE=git-cannot-commit
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+printf '[user]\n\tuseConfigOnly = true\n' > "$TMP_ROOT/$CASE.gitconfig"
+OUT="$TMP_ROOT/$CASE.out"
+set +e
+( cd "$W" && env -u GIT_AUTHOR_NAME -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL \
+    -u EMAIL GIT_CONFIG_GLOBAL="$TMP_ROOT/$CASE.gitconfig" GIT_CONFIG_NOSYSTEM=1 \
+    ./init.sh "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=mit --holder="Throughstone Test" \
+    --layout=multi --remotes=no ) >"$OUT" 2>&1 </dev/null
+STATUS=$?
+set -e
+[ "$STATUS" -eq 1 ] || fail "expected exit 1, got $STATUS"
+grep -Fq "it cannot create commits with your current configuration" "$OUT" \
+  || { fail "expected the Git configuration message"; cat "$OUT" >&2; }
+grep -Fq 'git config --global user.email' "$OUT" || fail "expected the fix to be shown"
+if [ ! -f "$W/README.md" ] || [ ! -d "$W/Code/{{PROJECT}}-docs" ] || [ ! -d "$W/tests" ]; then
+  fail "the template was changed"
+fi
 
 # --- gh must be able to create the repositories ------------------------------------------------
 

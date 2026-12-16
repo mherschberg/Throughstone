@@ -312,7 +312,7 @@ choose_license_interactively() {
 # Bootstrap creates brand-new repos after deleting template history, so author identity must be
 # valid before any destructive work begins.
 preflight_git_commit() {
-  local tmp out status
+  local tmp out
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/throughstone-git-preflight.XXXXXX")"
 
   if out="$(
@@ -328,7 +328,6 @@ preflight_git_commit() {
     return 0
   fi
 
-  status=$?
   rm -rf "$tmp"
   echo "init.sh: Git is installed, but it cannot create commits with your current configuration." >&2
   [ -n "$out" ] && printf '%s\n\n' "$out" >&2
@@ -346,7 +345,7 @@ Then rerun:
 For more help, see Git's first-time setup guide:
   https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
 EOF
-  exit "$status"
+  exit 1
 }
 
 # usage — document the automation surface. Flags override env vars; --non-interactive converts
