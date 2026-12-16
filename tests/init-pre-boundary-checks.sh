@@ -78,7 +78,7 @@ fail() {
 # run_init WORK ARGS... - run init.sh inside WORK with the gh stub on PATH, capturing both streams
 # in $OUT and the exit status in $STATUS. Everything printed before the boundary goes to $PRE.
 # UNREACHABLE=1 before the call makes the stub fail as gh does with no connection; RUN_PATH=...
-# replaces the PATH the run sees.
+# replaces the PATH the run sees; INPUT=FILE types FILE's lines as the answers.
 run_init() {
   local work="$1"; shift
   OUT="$TMP_ROOT/$CASE.out"; PRE="$TMP_ROOT/$CASE.pre"
@@ -86,7 +86,7 @@ run_init() {
   : > "$GH_LOG"; mkdir -p "$GH_REMOTE_ROOT"
   set +e
   ( cd "$work" && PATH="${RUN_PATH:-$STUB_BIN:$PATH}" GH_LOG="$GH_LOG" GH_REMOTE_ROOT="$GH_REMOTE_ROOT" \
-      GH_STUB_UNREACHABLE="${UNREACHABLE:-}" ./init.sh "$@" ) >"$OUT" 2>&1 </dev/null
+      GH_STUB_UNREACHABLE="${UNREACHABLE:-}" ./init.sh "$@" ) >"$OUT" 2>&1 <"${INPUT:-/dev/null}"
   STATUS=$?
   set -e
   sed -n '1,/Detaching from the template/p' "$OUT" > "$PRE"
@@ -451,6 +451,8 @@ expect_finished
 expect_pre "note: this folder already has an empty origin"
 expect_pre "$ORIGIN"
 expect_pre "It is reused as the project's remote, and the project will be pushed to it."
+expect_pre "  Remote:        this folder's existing origin, which the project is pushed to:"
+expect_pre "                 $ORIGIN"
 expect_not_in "not creating a repository on GitHub" "$PRE"
 # A clean folder with its own .git has nothing stray in it.
 expect_not_in "which are not part of the template" "$OUT"
@@ -461,6 +463,7 @@ run_init "$W" "${BASE[@]}" --slug="$CASE" --desc="Checks" --license=proprietary 
 expect_finished
 expect_pre "note: this folder already has an empty origin"
 expect_pre "It is kept as the project's remote. Nothing will be pushed to it."
+expect_pre "  Remote:        this folder's existing origin, kept; nothing is pushed to it:"
 # Nothing is pushed, so there is nothing to caution about.
 expect_not_in "this project is proprietary" "$OUT"
 
@@ -692,6 +695,159 @@ run_at_terminal "$W" y --mode=new --collab=solo --slug="$CASE" --desc="Terminal 
   --license=proprietary --layout=multi --remotes=no
 expect_finished
 [ -d "$W/Code/$CASE-docs" ] || fail "the run did not set up Code/$CASE-docs"
+
+# --- answers from the environment, and answers typed in ------------------------------------------
+
+# Every answer can come from an INIT_* variable instead of a flag, --non-interactive and --dry-run
+# included, and each one shows in the recap. No flag is passed in these runs.
+CASE=env-multi
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+bare_remote "$TMP_ROOT/$CASE-docs.git"; bare_remote "$TMP_ROOT/$CASE-prompts.git"
+INIT_NONINTERACTIVE=true INIT_DRY_RUN=yes INIT_MODE=existing INIT_SLUG="$CASE" \
+  INIT_DESC="From the environment" INIT_LICENSE=mit INIT_HOLDER="Env Holder" INIT_LAYOUT=multi \
+  INIT_REGISTRIES=no INIT_COLLAB=team INIT_ADR_AUTHORITY="the tech lead" INIT_TRUNK_BRANCH=develop \
+  INIT_REMOTES=yes INIT_REMOTE_PROVIDER=manual INIT_DOCS_REMOTE="$TMP_ROOT/$CASE-docs.git" \
+  INIT_PROMPTS_REMOTE="$TMP_ROOT/$CASE-prompts.git" INIT_VISIBILITY=private run_init "$W"
+expect_finished
+expect_pre "Dry run: nothing was changed."
+expect_pre "  Project:       $CASE — From the environment"
+expect_pre "  Starting from: an existing codebase (retcon) — the agent reads your code"
+expect_pre "  Layout:        multi-repo — Code/$CASE-docs/ and prompts/ are each a repo,"
+expect_pre "  License:       MIT, copyright Env Holder"
+expect_pre "  Working:       team — ADRs (architecture decision records) are accepted by the tech lead"
+expect_pre "  Trunk branch:  develop"
+expect_pre "  Remotes:       your existing repos, pushed to:"
+expect_pre "                 docs:    $TMP_ROOT/$CASE-docs.git"
+expect_pre "                 prompts: $TMP_ROOT/$CASE-prompts.git"
+expect_pre "--registries=no is ignored"
+expect_pre "note: --visibility records your intent only"
+
+CASE=env-mono-github
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+INIT_NONINTERACTIVE=1 INIT_DRY_RUN=1 INIT_MODE=new INIT_SLUG="$CASE" INIT_DESC="Checks" \
+  INIT_LICENSE=proprietary INIT_LAYOUT=mono INIT_COLLAB=solo INIT_REMOTES=yes \
+  INIT_REMOTE_PROVIDER=github INIT_OWNER=throughstone-test INIT_VISIBILITY=public run_init "$W"
+expect_finished
+expect_pre "  Layout:        mono-repo for now — one repo at this folder"
+expect_pre "  License:       proprietary — no open-source license"
+expect_pre "  Remotes:       new public GitHub repos, created and pushed to:"
+expect_pre "                 throughstone-test/$CASE"
+expect_pre "WARNING: public visibility with a proprietary license"
+
+CASE=env-mono-url
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+bare_remote "$TMP_ROOT/$CASE-remote.git"
+INIT_NONINTERACTIVE=1 INIT_DRY_RUN=1 INIT_SLUG="$CASE" INIT_DESC="Checks" INIT_LICENSE=proprietary \
+  INIT_LAYOUT=mono INIT_REMOTE_URL="$TMP_ROOT/$CASE-remote.git" run_init "$W"
+expect_finished
+expect_pre "  Remote:        your existing repo, pushed to:"
+expect_pre "                 $TMP_ROOT/$CASE-remote.git"
+
+# The provider from the environment decides what is asked for next: a URL, not a GitHub owner.
+INIT_REMOTE_PROVIDER=manual check_refused env-provider \
+  "missing required value (--non-interactive): Project repo remote URL" \
+  --slug=env-provider "${PLAIN[@]}" --layout=mono --remotes=yes
+
+# A flag wins over its variable.
+CASE="flag-over-env"
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+INIT_SLUG=from-env INIT_LAYOUT=mono run_init "$W" --non-interactive --dry-run --slug="$CASE" \
+  --layout=multi "${PLAIN[@]}"
+expect_finished
+expect_pre "  Project:       $CASE — Checks"
+expect_pre "  Layout:        multi-repo"
+
+# -y and --yes are --non-interactive: a missing slug is refused rather than asked for. An
+# INIT_NONINTERACTIVE that is not one of the yes words leaves the run asking, and the question
+# finds the input at its end.
+for flag in -y --yes; do
+  CASE="noninteractive$flag"
+  W="$TMP_ROOT/$CASE"; copy_template "$W"
+  run_init "$W" "$flag" "${PLAIN[@]}"
+  expect_refused "$W" "--slug is required in --non-interactive mode."
+done
+CASE=noninteractive-env-off
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+INIT_NONINTERACTIVE=0 run_init "$W" --mode=new "${PLAIN[@]}"
+expect_refused "$W" "missing required value (input ended): Project slug"
+
+# Each spelling --mode takes, in any case.
+for alias_mode in "greenfield new" "1 new" "Retcon existing" "adopt existing" "2 existing"; do
+  read -r alias mode <<< "$alias_mode"
+  check_dry_run "mode-$alias" --slug="mode-$(printf '%s' "$alias" | tr '[:upper:]' '[:lower:]')" \
+    --mode="$alias" "${PLAIN[@]}"
+  case "$mode" in
+    new)      expect_pre "  Starting from: a new project" ;;
+    existing) expect_pre "  Starting from: an existing codebase (retcon)" ;;
+  esac
+done
+
+# type_answers CASE LINES... - write LINES to a file for INPUT, one answer a line.
+type_answers() {
+  INPUT="$TMP_ROOT/$1.in"
+  shift
+  printf '%s\n' "$@" > "$INPUT"
+}
+
+# Asked rather than flagged: no gh, so the remotes question offers URLs instead, and the URL typed
+# is the one the project is pushed to. No at that question sets up none.
+CASE=typed-no-gh-url
+W="$TMP_ROOT/$CASE"; copy_template "$W"; bare_remote "$TMP_ROOT/$CASE-remote.git"
+type_answers "$CASE" y y "$TMP_ROOT/$CASE-remote.git"
+RUN_PATH="$(path_without_gh)" run_init "$W" --dry-run --mode=new --slug="$CASE" "${PLAIN[@]}" \
+  --layout=mono --collab=solo
+expect_finished
+expect_pre "GitHub auto-creation needs the 'gh' CLI, which is not installed."
+expect_pre "  Remote:        your existing repo, pushed to:"
+expect_pre "                 $TMP_ROOT/$CASE-remote.git"
+
+CASE=typed-no-gh-none
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+type_answers "$CASE" y n
+RUN_PATH="$(path_without_gh)" run_init "$W" --dry-run --mode=new --slug="$CASE" "${PLAIN[@]}" \
+  --layout=mono --collab=solo
+expect_finished
+expect_pre "GitHub auto-creation needs the 'gh' CLI, which is not installed."
+expect_pre "  Remotes:       none"
+
+# With gh, option 2 at the remote menu asks for both URLs.
+CASE=typed-menu-urls
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+bare_remote "$TMP_ROOT/$CASE-docs.git"; bare_remote "$TMP_ROOT/$CASE-prompts.git"
+type_answers "$CASE" y 2 "$TMP_ROOT/$CASE-docs.git" "$TMP_ROOT/$CASE-prompts.git"
+run_init "$W" --dry-run --mode=new --slug="$CASE" "${PLAIN[@]}" --layout=multi --collab=solo
+expect_finished
+expect_pre "                 docs:    $TMP_ROOT/$CASE-docs.git"
+expect_pre "                 prompts: $TMP_ROOT/$CASE-prompts.git"
+[ ! -s "$GH_LOG" ] || { fail "gh was called for typed URLs"; cat "$GH_LOG" >&2; }
+
+# A typed owner that is not a GitHub name is asked again; the answer after it is used. The blank
+# line takes the visibility question's default, which comes first.
+CASE=typed-owner-again
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+type_answers "$CASE" y 1 "" "github.com/throughstone-test/repo" "throughstone-test"
+run_init "$W" --dry-run --mode=new --slug="$CASE" "${PLAIN[@]}" --layout=mono --collab=solo
+expect_finished
+expect_pre "  -> 'github.com/throughstone-test/repo' is not a GitHub user or organization name"
+expect_pre "                 throughstone-test/$CASE"
+
+# A blank answer to a question with no default is asked again; input that ends there is refused.
+CASE=typed-blank-again
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+type_answers "$CASE" "" "Typed description"
+run_init "$W" --dry-run --mode=new --slug="$CASE" --license=proprietary --layout=multi \
+  --collab=solo --remotes=no
+expect_finished
+expect_pre "  -> One-line description is required."
+expect_pre "  Project:       $CASE — Typed description"
+
+CASE=typed-blank-ended
+W="$TMP_ROOT/$CASE"; copy_template "$W"
+type_answers "$CASE" ""
+run_init "$W" --mode=new --slug="$CASE" --license=proprietary --layout=multi --collab=solo \
+  --remotes=no
+expect_refused "$W" "missing required value (input ended): One-line description"
+INPUT=
 
 # --- Files setup would write over, and the placeholders it fills ---------------------------------
 
