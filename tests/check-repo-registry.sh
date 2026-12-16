@@ -385,6 +385,31 @@ refute "[PASS]" "unreadable registry"
 refute "[FAIL]" "unreadable registry"
 result OK "unreadable registry"
 
+# A registry that is not there at all is the third case, with its own words: there is no file to
+# restore rows to, and nothing to make readable.
+reg="$(registry_of "$multi")"
+mv "$reg" "$TMP_ROOT/repos.yml.aside"
+doctor "$multi" --check-in
+mv "$TMP_ROOT/repos.yml.aside" "$reg"
+expect "[WARN] no Code/registry-multi-docs/registries/repos.yml — skipping repo registry check" "no registry"
+refute "cannot read" "a missing registry is not an unreadable one"
+refute "found no repo rows" "a missing registry is not an empty one"
+refute "[PASS]" "no registry"
+result OK "no registry"
+
+# --check-in is the doctor's one option. Anything else stops the run before any check, so a
+# mistyped --check-in cannot run the every-run checks alone and report a pass that skipped check 10.
+DOC_OUT="$(bash "$(doctor_of "$multi")" --checkin 2>&1)"
+DOC_STATUS=$?
+[ "$DOC_STATUS" -eq 2 ] || bad "unknown option — expected exit 2, got $DOC_STATUS"
+case "$DOC_OUT" in
+  *"check.sh: unknown option: --checkin"*) ;;
+  *) bad "unknown option — expected the doctor to name it, got: $DOC_OUT" ;;
+esac
+case "$DOC_OUT" in
+  *"[PASS]"*|*"[FAIL]"*|*"[WARN]"*|*"RESULT:"*) bad "unknown option — the doctor ran checks it should not have" ;;
+esac
+
 # --- 9. The layout the registry declares, and the rows agreeing with it -----------
 # The coverage rule above asks whether a row's work is backed up anywhere, and the answer depends
 # on which layout the project is in: under `multi` every row answers for itself, under `mono` the
