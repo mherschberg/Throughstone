@@ -715,8 +715,15 @@ for path in "${SETUP_WRITES[@]}" "Upcoming Prompts/"*-STEP-1-PLAN.md; do
 done
 if [ "${#EXISTING_WRITES[@]}" -gt 0 ]; then
   {
+    echo
+    echo "************"
+    echo "*  NOTICE  *"
+    echo "************"
+    echo
     echo "init.sh: setup stopped: it would replace files that are already here."
+    echo
     printf '    %s\n' "${EXISTING_WRITES[@]}"
+    echo
     echo "  Setup writes its own version of each of these. The template does not ship them, so they"
     echo "  are yours, and setup will not replace them unless you say so. Nothing has been changed."
     echo "  You can:"

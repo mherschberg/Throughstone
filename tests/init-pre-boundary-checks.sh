@@ -523,6 +523,7 @@ printf 'mine\n' > "$W/prompts/.gitignore"
 run_init "$W" "${BASE[@]}" --dry-run --slug="$CASE" --desc="Checks" --license=proprietary \
   --layout=mono --remotes=no
 expect_refused "$W" "let setup replace them: delete them and run ./init.sh again."
+grep -Fxq "*  NOTICE  *" "$OUT" || fail "the stop did not open with its notice banner"
 grep -Fxq "    LICENSING.md" "$OUT" || fail "the stop did not name LICENSING.md"
 grep -Fxq "    prompts/.gitignore" "$OUT" || fail "the stop did not name prompts/.gitignore"
 rm "$W/LICENSING.md" "$W/prompts/.gitignore"
