@@ -306,6 +306,9 @@ expect "[WARN] no prompts/STEP-index.md at the workspace root — skipping the S
 expect "in a multi-repo project the roadmap is the prompts/ repo" "a checkout without the prompts repo"
 refute "not initialized" "a checkout without the prompts repo"
 refute "[PASS]" "a checkout without the prompts repo"
+look "Statuses valid"
+expect "[WARN] no prompts/STEP-index.md at the workspace root — skipping the status check" "a checkout without the prompts repo"
+refute "[PASS]" "a checkout without the prompts repo"
 [ "$DOC_STATUS" -eq 0 ] || bad "a checkout without the prompts repo — a WARN must not change the exit code, got $DOC_STATUS"
 
 # The second clause is an explanation, and it is true in one layout only: in mono-repo-for-now
@@ -333,6 +336,19 @@ look "Legacy local user profile fields"
 expect "[PASS] no Code/$SLUG-docs/overview.md in the docs hub — nothing to read" "a docs hub with no overview.md"
 refute "not initialized" "a docs hub with no overview.md"
 refute "[WARN]" "a docs hub with no overview.md"
+
+# The ADR registry is the docs hub's own file too, and two checks read it. Without it neither has
+# anything to compare, and each says so rather than passing over a registry it never opened.
+c="$(fixture no-adr-registry)"
+rm -f "$c/Code/$SLUG-docs/adr/README.md"
+doctor "$c"
+look "Duplicate ADR numbers"
+expect "[WARN] no Code/$SLUG-docs/adr/README.md — skipping ADR-number check" "a docs hub with no ADR registry"
+refute "[PASS]" "a docs hub with no ADR registry"
+look "ADR registry matches ADR files on disk"
+expect "[WARN] no Code/$SLUG-docs/adr/README.md — skipping ADR registry/disk check" "a docs hub with no ADR registry"
+refute "[PASS]" "a docs hub with no ADR registry"
+[ "$DOC_STATUS" -eq 0 ] || bad "a docs hub with no ADR registry — a WARN must not change the exit code, got $DOC_STATUS"
 
 # --- 8. Two ADR files on one number ----------------------------------------------
 # One registry row, two ADR-0001 files. The registry check counts each file's number, so the
