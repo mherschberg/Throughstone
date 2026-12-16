@@ -7,6 +7,7 @@ Trigger phrases:
 - "check for Throughstone updates"
 - "update the scaffold"
 - "compare this project to the latest Throughstone template"
+- "what should we watch for if we don't upgrade?"
 
 This is **scaffold/method maintenance**, not a created-project runbook. Runbooks cover the
 project you are building; this file covers the Throughstone machinery copied into that
@@ -947,6 +948,18 @@ Throughstone ships no updater tool, so an update is done by hand:
    implication/risk, recommendation, and whether it needs a tracked STEP.
 6. Apply only the reviewed changes the user explicitly approves, following the apply and STEP
    rules in §6 and §7, then run `./doctor.sh check`.
+7. If the user decides not to upgrade, offer to go through what the newer releases fix. Read
+   `https://github.com/mherschberg/Throughstone/blob/main/KNOWN-ISSUES.md`. It links each
+   release's list of the problems it fixed in the release before it. Read every list newer than
+   this project's release, newest first. This project's release is in its newest
+   `post-upgrade-Throughstone-` tag; with no such tag, it is the newest `### X migration` heading
+   in this file; if neither settles it, ask the user. If the lists are long, say so and ask
+   whether to upgrade instead. For each item, use its "how to tell" to check whether it has
+   happened here, and offer its fix if it has. An item about how agents behave can't be fixed
+   once: ask, item by item, whether to keep watching for it, and add each one the user wants to
+   `overview.md` under `## Watch for (staying on <release>)`, with this line under the heading:
+   "Watch for these quietly; raise one only when you see it happen." To stop watching for one,
+   delete its line; delete the heading when none is left.
 
 ## 4. Compare Model
 
@@ -1040,6 +1053,8 @@ After apply:
 
    The newest `post-upgrade-Throughstone-` tag says which release the project is on, and comparing
    it with its `pre-upgrade-` tag shows what the upgrade changed.
+5. If `overview.md` has a `## Watch for (staying on …)` section, delete each item that a release
+   up to the one you upgraded to fixes, and the heading when none is left.
 
 ## 7. When To Make It A STEP
 

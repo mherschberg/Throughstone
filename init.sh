@@ -498,7 +498,7 @@ command -v python3 >/dev/null 2>&1 || echo "Note: 'python3' not found — './doc
 # Every top-level entry Throughstone ships, pipe-delimited so entries with spaces stay intact. The
 # mono layout's stray-file warning in section 1 reads it too.
 # tests/init-fresh-template-guard.sh derives this from the template and fails if it drifts.
-TEMPLATE_ROOT_ENTRIES='|.github|.gitignore|AGENTS.md|ARTIFACT-TRAIL.md|CHANGELOG.md|CLAUDE.md|CODE_OF_CONDUCT.md|CONTRIBUTING.md|Code|LICENSE|README.md|SECURITY.md|TRADEMARK.md|Upcoming Prompts|brand|docs|doctor.sh|init.sh|prompts|tests|'
+TEMPLATE_ROOT_ENTRIES='|.github|.gitignore|AGENTS.md|ARTIFACT-TRAIL.md|CHANGELOG.md|CLAUDE.md|CODE_OF_CONDUCT.md|CONTRIBUTING.md|Code|KNOWN-ISSUES.md|LICENSE|README.md|SECURITY.md|TRADEMARK.md|Upcoming Prompts|brand|docs|doctor.sh|init.sh|prompts|tests|'
 
 # Every file Throughstone ships in the four folders section 2 deletes whole, .github/, tests/,
 # brand/ and docs/, one path per line. Check 6 reads it.
@@ -589,6 +589,7 @@ tests/init-mono-origin-reuse.sh
 tests/init-pre-boundary-checks.sh
 tests/init-retcon-mode.sh
 tests/init-trunk-branch.sh
+tests/known-issues-links.sh
 tests/links.sh
 tests/method-check-workflow.sh
 tests/registry-reader-parity.sh
@@ -1452,15 +1453,15 @@ rm -rf "$ROOT/.git"
 # it — that job belongs to Code/<project>-docs/LICENSE-THROUGHSTONE, which ships as
 # its own file and opens by saying what it does and does not cover. Drop the root LICENSE here.
 rm -f "$ROOT/LICENSE"
-# README/CHANGELOG/ARTIFACT-TRAIL are Throughstone-template files: the front door, release
-# history, and public explanation of the scaffold's output. After bootstrap they are stale
-# project content, and in multi-repo mode they would be stray files at the non-repo workspace
-# root. Drop them; generated-project context starts in the docs hub. Mono-repo projects can add
-# their own versions later.
+# README/CHANGELOG/KNOWN-ISSUES/ARTIFACT-TRAIL are Throughstone-template files: the front door,
+# release history, what older releases should watch for, and public explanation of the scaffold's
+# output. After bootstrap they are stale project content, and in multi-repo mode they would be
+# stray files at the non-repo workspace root. Drop them; generated-project context starts in the
+# docs hub. Mono-repo projects can add their own versions later.
 # The root .gitignore is the template maintainer's own. In multi-repo mode it belongs to no
 # repository, yet a search that honours ignore files, run from the workspace root, applies it to
 # every repo below. A mono root gets its own from write_gitignore.
-rm -f "$ROOT/README.md" "$ROOT/CHANGELOG.md" "$ROOT/ARTIFACT-TRAIL.md" "$ROOT/.gitignore"
+rm -f "$ROOT/README.md" "$ROOT/CHANGELOG.md" "$ROOT/KNOWN-ISSUES.md" "$ROOT/ARTIFACT-TRAIL.md" "$ROOT/.gitignore"
 # Community/health files describe the Throughstone template itself: contribution policy,
 # security contact, code of conduct, and trademark posture. Carrying them forward would leak the
 # template maintainer's contacts and assert Throughstone governance inside the user's project.
