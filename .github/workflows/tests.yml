@@ -75,3 +75,56 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+
+  # The same suite on macOS under /bin/bash 3.2, the bash a Mac without Homebrew's runs the
+  # scripts with; the job above runs bash 5. A job of its own, not a matrix, so it has a check
+  # name of its own and "Scaffold test suite" keeps its name. Whether this check is required is
+  # set in the branch rulesets.
+  suite-macos:
+    name: Scaffold test suite (macOS, bash 3.2)
+    runs-on: macos-latest
+    # The default is six hours. The suite takes about 25 minutes on a Mac.
+    timeout-minutes: 60
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # As in the job above.
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Give the runner a Git identity
+        # As in the job above.
+        run: |
+          git config --global user.name "Throughstone CI"
+          git config --global user.email "throughstone-ci@users.noreply.github.com"
+
+      - name: Put /bin/bash first on PATH
+        # The scripts start `#!/usr/bin/env bash`, which takes the first bash on PATH, and the
+        # runner may carry a newer one. A folder holding only a link to /bin/bash, put first,
+        # makes every script, and this job's later steps, run under 3.2.
+        run: |
+          mkdir "$RUNNER_TEMP/bash-3.2"
+          ln -s /bin/bash "$RUNNER_TEMP/bash-3.2/bash"
+          echo "$RUNNER_TEMP/bash-3.2" >> "$GITHUB_PATH"
+
+      - name: Run every test
+        # As in the job above. The first line of the log shows the bash that ran.
+        run: |
+          bash --version | head -1
+          status=0
+          for t in tests/*.sh; do
+            name="$(basename "$t")"
+            echo "::group::$name"
+            start=$SECONDS
+            if env -u CI "$t"; then
+              echo "PASS  $name  ($((SECONDS - start))s)"
+            else
+              rc=$?
+              echo "::error file=$t::$name failed (exit $rc)"
+              echo "FAIL  $name  (exit $rc, $((SECONDS - start))s)"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
