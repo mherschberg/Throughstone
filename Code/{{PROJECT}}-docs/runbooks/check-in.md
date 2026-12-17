@@ -31,9 +31,10 @@ found.
 ## Comparing the docs and the code  *(substeps N.1–N.3)*
 
 N.1 and N.2 compare the same docs and code from opposite ends, because each direction catches
-problems the other misses. **Both only take notes: neither changes a doc or the code.** Run each
-in a fresh chat, and don't read the other's section of the report until your own is written: a
-pass that has seen the other's answers tends to find them again. N.3 then applies the fixes.
+problems the other misses. **Both only take notes: neither changes a doc, the code, a registry
+row or a remote.** Run each in a fresh chat. N.2 keeps its notes outside the report until they are
+complete, then adds them, because opening the report shows N.1's: a pass that has seen the other's
+answers tends to find them again. N.3 then applies the fixes.
 
 Both passes cover each **non-`Deprecated`** `architecture/NN-*.md`, and the high-drift areas at
 least: the Data Model architecture doc (`architecture/*-data-model.md`) vs. the real
@@ -60,13 +61,13 @@ follow-up STEP in N.3, never a doc edit that blesses the drift.
 **Start with the mechanical pass.** From the workspace root, run
 `Code/{{PROJECT}}-docs/scripts/check.sh --check-in` — it catches the *structural* drift this
 substep otherwise checks by hand, and its output names each check. Note every `[FAIL]` and
-`[WARN]`.
+`[WARN]` in the report's *Mechanical pass* section, registry ones included.
 
 Then start from the docs. Note each claim an architecture doc makes that the code no longer
 bears out (a stale doc) in the report's *Architecture docs vs. code* section, and any row of
 `architecture/README.md`'s index that disagrees with the docs actually present (a row per doc).
-Then check the four areas below, noting what you find in each one's section. Each says what N.3
-does about a finding.
+Then check the four areas below, noting what you find in each one's section. Each ends with what
+to do about a finding: that is N.3's work. In N.2, note the finding and do nothing else.
 
 **The repo registry.** `scripts/check.sh --check-in` makes three mechanical checks on
 `registries/repos.yml`, and only those three.
@@ -132,6 +133,9 @@ report's *Disagreements* section. Apply everything else, and fill in each findin
 - **A `check.sh` `[FAIL]`** gets fixed. A `[WARN]` gets a decision rather than a reflex fix.
 - **The repo registry, repo READMEs, interface contracts and docstrings** → as each area in N.2
   says.
+
+Then re-run `check.sh --check-in`. A `[FAIL]` still there gets fixed, and a new `[WARN]` gets a
+decision. The remote check runs only once the `layout:` line is in.
 
 ## N.4 — Conditional coverage and the security-review gate
 

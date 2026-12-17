@@ -819,7 +819,8 @@ never blocks work, and no rule below it is skipped because a check-in is due.
    user says only *"run STEP N"*, identify the lowest open substep and wait for that explicit
    substep command. When the last substep is done, run the STEP's review
    (*"run the STEP N review"*; step 7 of the recipe in `prompts/README.md` says what it
-   covers, the gap check included), then archive it (§5) and mark it `Done`.
+   covers, the gap check included), then archive it (§5) and mark it `Done`. A Check-in STEP is
+   its own review, and its last substep archives it and marks it `Done`.
 7. **The scheduled check-in reached, or none scheduled at all (§5 — the `NEXT-CHECK-IN` line
    in `overview.md`)?** → **propose** a **Check-in STEP** at the next sensible breakpoint
    (§5; `runbooks/check-in.md`) — and then go on with whatever the rules above answered. **This

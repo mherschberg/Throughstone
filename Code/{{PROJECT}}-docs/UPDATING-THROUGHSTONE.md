@@ -95,8 +95,9 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
    - If a Check-in STEP is `In progress`, finish it before you upgrade: its PLAN names the old two
      substeps, which this release's runbook no longer has.
    - Step 1 already pulls `runbooks/check-in.md`, `runbooks/README.md`, `METHOD.md`, `AGENTS.md`
-     and the check-in report template. Pull `scripts/status.sh`, `prompts/README.md` and
-     `templates/step-plan-template.md` in the same review-required group.
+     and the check-in report template. Pull `scripts/status.sh`, `prompts/README.md`,
+     `templates/step-plan-template.md` and `templates/planning-session.md` in the same
+     review-required group.
    - If a Check-in STEP is `Planned` and its PLAN is already written in `Upcoming Prompts/`,
      rewrite its substep table from the list at the top of the new `runbooks/check-in.md`.
 

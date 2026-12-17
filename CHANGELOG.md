@@ -27,7 +27,7 @@ any project built with it.
   substeps, each started with *"run substep N.M"* like any other STEP's, so you can stop between
   them. Comparing the code against the docs and the docs against the code are now two substeps
   that only take notes, each in a fresh chat without reading the other's findings, so one
-  direction's answers don't steer the other. A third substep applies the fixes and asks you only
+  direction's answers don't steer the other. A third substep applies the fixes and asks you to rule
   where the two disagree. The check-in report follows the substeps, with new sections for the
   `check.sh --check-in` results, the repo registry and those disagreements, and `./doctor.sh
   status` gives a check-in the same advice as any other STEP. The runbook also drops text that

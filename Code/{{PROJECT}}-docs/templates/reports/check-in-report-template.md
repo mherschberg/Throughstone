@@ -8,7 +8,7 @@
 
 ## Drift
 
-<!-- N.1 and N.2 fill in Reviewed and Finding only; N.3 fills in Action. -->
+<!-- N.1 and N.2 fill in every column but Action; N.3 fills in Action. -->
 
 ### Code vs. still-correct docs
 
