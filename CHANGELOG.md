@@ -9,6 +9,19 @@ any project built with it.
 
 ## [Unreleased]
 
+- **Agents' rules get a home, and the check-in prunes them.** A standing rule from the user used
+  to end up wherever an agent wrote it, usually in the tool's own memory: on one machine, for one
+  tool, outside git, where no check-in looks, so rules piled up and rarely retired. Now the
+  project's rules live in the docs hub's `rules.md`, which every session reads, and each person's
+  in a `## Rules` section of their `.throughstone/local-user.md`; where they conflict, the project
+  rule wins. An agent turns a comment such as *"don't do that"* into a standing rule only after
+  rewriting it as the rule the user meant and getting the user's approval of the wording and of
+  which file it goes in. Open work and notes that aren't a STEP, a rule or a risk go in a new
+  `notes.md`. The check-in now also reviews the project's runbooks, every rule in both rule
+  files, `notes.md`, and any coding standards the user names. The new
+  `runbooks/gather-agent-rules.md` moves rules kept elsewhere into these files, with the user
+  confirming each group: an upgrade runs it once, and adopting a codebase offers it for the
+  adopted code's agent-instruction files.
 - **An upgrade is tagged before and after.** `UPDATING-THROUGHSTONE.md` now has the agent tag the
   trunk branch of each repo an upgrade touches, before the upgrade branch is created
   (`pre-upgrade-Throughstone-<release>-<YYYY-MM-DD>`) and again once the upgrade has merged
