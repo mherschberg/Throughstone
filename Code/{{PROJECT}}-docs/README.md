@@ -23,6 +23,8 @@ and the method that governs how it's built. This hub is *state* (the system as i
 | [`METHOD.md`](METHOD.md) | The method — read once before working here. |
 | [`AGENTS.md`](AGENTS.md) | Canonical agent context + the next-action resolver. |
 | [`ONBOARDING.md`](ONBOARDING.md) | New contributor setup guide for joining an existing project and starting the contributor's first STEP. |
+| [`rules.md`](rules.md) | The project's standing rules for agents and people. Every session reads it; the check-in prunes it. |
+| [`notes.md`](notes.md) | Open work and notes that aren't a STEP, a rule or a risk. |
 | [`UPDATING-THROUGHSTONE.md`](UPDATING-THROUGHSTONE.md) | How to compare and selectively adopt newer Throughstone scaffold/process changes after bootstrap. |
 | [`inputs/`](inputs/README.md) | Documents *you* bring that inform the design — specs, prior docs, UI designs, research. The architecture sessions read from here. |
 | [`architecture/`](architecture/README.md) | *What* the system is — living, versioned design docs (indexed). |

@@ -33,7 +33,7 @@ multiple repos, turn it into a tracked STEP before applying it, once the kickoff
 | **Process docs** | `METHOD.md`, `AGENTS.md`, `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `runbooks/*.md`, `coding-standards/*.md` | Review required. Changes may alter how contributors or agents work. Apply as a coherent group when files reference each other. |
 | **Templates for future use** | `templates/*.md`, `templates/architecture-sessions/*.md`, `templates/ci/*.yml`, `templates/ci/gitlab/*.yml` | Future-only by default. Updating them affects newly generated docs/sessions/repos; it does not rewrite existing generated outputs. |
 | **Stamped/generated files** | a repo `README.md` Throughstone stamped, the `## Role in <project>` section it adds to a README the repo already had, `LICENSE-THROUGHSTONE`, copied CI workflows, `.env.example`, STEP plans | Project-owned after creation. Never auto-update; provide advisory diffs only if explicitly requested. |
-| **Project state** | `overview.md`, `architecture/`, `adr/`, `prompts/STEP-index.md`, `prompts/<phase>/`, application code repos | Never auto-update from upstream Throughstone. Changes happen through the normal method: sessions, ADRs, STEPs, and check-ins. |
+| **Project state** | `overview.md`, `rules.md`, `notes.md`, `architecture/`, `adr/`, `prompts/STEP-index.md`, `prompts/<phase>/`, application code repos | Never auto-update from upstream Throughstone. Changes happen through the normal method: sessions, ADRs, STEPs, and check-ins. |
 
 `prompts/README.md` is the exception inside `prompts/`: it is scaffold/process guidance for
 future STEP authoring, not project history. Review it like other process docs. The STEP index,
@@ -71,6 +71,24 @@ During an update, treat those old `overview.md` sections as legacy project-state
 
 `scripts/check.sh` warns when it sees these legacy sections. The warning is advisory and does
 not fail the check.
+
+### 2.2 migration
+
+This section says only what to do. What changed, and why, is in this release's section of
+Throughstone's `CHANGELOG.md`. It starts from 2.1.
+
+1. **Where agent rules and notes live.** To give your agents' standing rules a home that every
+   session reads and the check-in prunes, and loose work and notes a home of their own:
+   - Copy `rules.md` and `notes.md` from the scaffold into your docs hub, and fill in the `PROJECT`
+     placeholder in each, as the 2.0 section's step 1 says.
+   - Pull these as one review-required group: `AGENTS.md`, `METHOD.md`, `BOOTSTRAP-PROMPT.md`,
+     `ONBOARDING.md`, `README.md`, `runbooks/README.md`, `runbooks/check-in.md`,
+     `runbooks/gather-agent-rules.md` and `templates/reports/check-in-report-template.md`. If you
+     are adopting an existing codebase and haven't landed the baseline, take `RETCON-PROMPT.md`
+     too.
+   - Then have your agent follow `runbooks/gather-agent-rules.md` once. It asks where your agents'
+     rules live today, sorts what it finds, and moves only what you confirm. Until you run it,
+     rules your agents keep elsewhere still work, but no check-in sees them.
 
 ### 2.1 migration
 

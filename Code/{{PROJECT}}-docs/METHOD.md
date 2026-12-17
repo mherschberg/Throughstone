@@ -86,6 +86,11 @@ mono-repo-for-now it is a folder inside the root repo (§7).
   rejected, consequences. You don't edit an ADR's decision later; you write a new ADR that
   supersedes it, or append a dated amendment. There's an index at `adr/README.md`.
 
+Two short files in the hub hold what agents follow and what the project wants kept:
+`rules.md`, the project's standing rules, which every session reads, and `notes.md`, open work and
+notes that aren't a STEP, a rule or a risk. Each person's own rules live in the rules section of
+their root `.throughstone/local-user.md`.
+
 Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
 `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
 reconciles them to the stack you pick and records the result in the Test Strategy architecture
@@ -747,9 +752,9 @@ upstream Throughstone release, reports what changed, and separates "can be appli
 text merge" from "safe." Pull only scaffold/process material — `METHOD.md`, `AGENTS.md`,
 `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`,
 `coding-standards/`, and `scripts/` — and only after review.
-Never auto-update your own `architecture/`, `adr/`, `overview.md`, `prompts/STEP-index.md`,
-archived `prompts/<phase>/` content, application code, or files stamped from templates into
-project repos.
+Never auto-update your own `architecture/`, `adr/`, `overview.md`, `rules.md`, `notes.md`,
+`prompts/STEP-index.md`, archived `prompts/<phase>/` content, application code, or files stamped
+from templates into project repos.
 
 Treat scaffold updates as advisory by default. Scripts can change behavior, templates affect
 future generated work, and process docs can alter how contributors or agents operate. When an

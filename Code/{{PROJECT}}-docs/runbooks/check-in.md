@@ -109,7 +109,7 @@ For the shape of a conditional follow-up STEP, see `METHOD.md` §4, "Adding a se
 
 ### Beyond the architecture docs
 
-Sweep four things:
+Sweep eight things:
 - **Repo READMEs** — sweep each `registries/repos.yml` row present on this machine, and let its
   README decide which case applies.
   **Stamped from `templates/repo-readme-template.md`** (`runbooks/register-repo.md` step 2 says
@@ -138,6 +138,21 @@ Sweep four things:
   and the documents its `refs:` entries point to still exist and still explain the risk. Close
   items that are mitigated, update stale rows, create missing source artifacts, and file
   follow-up STEPs for anything whose trigger has fired or whose severity is no longer acceptable.
+- **Runbooks** — read each runbook the project filled in or added against the current
+  architecture and deployment: its steps still work, and the commands, paths and services it names
+  still exist. Fix a stale step in place (a doc fix, not a bug STEP). Throughstone's own procedure
+  runbooks, such as this one, change when the project upgrades, not here.
+- **Rules for agents** — read every rule in `rules.md`, and in the rules section of root
+  `.throughstone/local-user.md` on this machine. Check that each still applies, still says why,
+  hasn't passed its until date, its facts are still true, and it isn't being applied wider than
+  its words. In `AGENTS.md`, `METHOD.md` and `prompts/README.md`, read what changed since the last
+  check-in, and flag any project rule added there, since it belongs in `rules.md`. List what fails
+  in the check-in report with a recommendation; change, move or remove a rule only on the user's
+  yes.
+- **Coding standards** — ask the user whether any need a review, and review the ones they name
+  against the current stack and code.
+- **Notes** — go through `notes.md` with the user: remove what's done or no longer wanted, and
+  turn open work that's ready to plan into a STEP.
 
 ### Security-review gate
 
