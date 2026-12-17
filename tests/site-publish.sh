@@ -137,8 +137,8 @@ expect_check_fails 'a page whose content differs' \
   fail 'a content difference was reported as a file-list difference' "$site_err"
 grep -Fxq 'p { color: red; }' "$case_root/docs/sub/a.css" || fail '--check rewrote docs/sub/a.css'
 
-# The Pages files: each check and publish refuses without them, and a publish refuses before it
-# deletes or copies anything.
+# The Pages files: each check and publish refuses without them, or with a CNAME in brand/site/ that
+# would be copied over docs/CNAME, and a publish refuses before it deletes or copies anything.
 pages_case() {
   local label="$1" message="$2" mode
   for mode in --check publish; do
@@ -150,6 +150,7 @@ pages_case() {
       no-cname) rm "$case_root/docs/CNAME" ;;
       wrong-cname) printf 'example.org\n' > "$case_root/docs/CNAME" ;;
       no-nojekyll) rm "$case_root/docs/.nojekyll" ;;
+      source-cname) printf 'example.org\n' > "$case_root/brand/site/CNAME" ;;
     esac
     if [ "$mode" = publish ]; then
       run_site "$case_root"
@@ -165,6 +166,9 @@ pages_case() {
 pages_case no-cname 'docs/CNAME is missing; Throughstone.org relies on this GitHub Pages CNAME file.'
 pages_case wrong-cname 'docs/CNAME must contain throughstone.org for the custom domain.'
 pages_case no-nojekyll 'docs/.nojekyll is missing; GitHub Pages should bypass Jekyll for this static site.'
+pages_case source-cname 'brand/site/CNAME exists; publishing would copy it over docs/CNAME.'
+grep -Fxq 'throughstone.org' "$case_root/docs/CNAME" ||
+  fail 'a brand/site/CNAME replaced docs/CNAME before the refusal'
 
 # Arguments: help goes to stdout and succeeds; anything else prints usage to stderr, exits 2 and
 # leaves docs/ alone.
