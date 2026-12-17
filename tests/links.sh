@@ -20,6 +20,17 @@ assert_contains() {
   fi
 }
 
+# assert_line OUTPUT LINE — LINE is one whole line of OUTPUT. A finding whose target text runs on,
+# such as a title kept in the destination, still contains the shorter one.
+assert_line() {
+  local output="$1" expected="$2"
+  if ! grep -Fxq -- "$expected" <<<"$output"; then
+    printf 'FAIL: expected output to have the line: %s\n' "$expected" >&2
+    printf '%s\n' "$output" >&2
+    return 1
+  fi
+}
+
 fixture="$TMP_ROOT/workspace"
 mkdir -p "$fixture/Code/acme-docs/scripts" \
   "$fixture/Code/acme-docs/runbooks" \
@@ -106,6 +117,42 @@ cat > "$fixture/Code/acme-docs/adr/ADR-0006-forgetful-programs-start-small.md" <
 # ADR-0006: Forgetful programs start small
 ADR
 
+# Link syntax the parser has to read as Markdown does. Every link here resolves, so the clean run
+# below fails if any of them is misread; parser-broken.md, further down, gives each its broken
+# twin, which must be reported. A repeated heading gets -1, -2 ... after its slug, as on GitHub. A
+# line starting with # inside a fence is not a heading, and a ~~~ fence hides a link as a ```
+# one does. A destination may sit in angle brackets or be percent-encoded, which lets it hold a
+# space, and may hold balanced parentheses; a title after it is not part of it. A collapsed
+# reference takes its label from its text, in any letter case. An escaped bracket opens no link.
+printf '# Two Words\n' > "$fixture/Code/acme-docs/runbooks/two words.md"
+printf '# File One\n' > "$fixture/Code/acme-docs/runbooks/file(1).md"
+cat > "$fixture/Code/acme-docs/parser.md" <<'PARSER'
+# Parser
+
+## Setup
+
+## Setup
+
+Both [setup](#setup) and [the second setup](#setup-1) are anchors.
+
+~~~text
+[in a tilde fence](never-written.md)
+~~~
+
+```bash
+# Not a heading
+```
+
+In angle brackets: [two words](<runbooks/two words.md>).
+Percent-encoded: [two words again](runbooks/two%20words.md).
+Collapsed: [Docs Ref][].
+Escaped: \[not a link](never-written.md), and \[nor this][nowhere].
+Titled: [titled](runbooks/check-in.md "The check-in").
+Parenthesised: [numbered](runbooks/file(1).md).
+
+[docs ref]: README.md
+PARSER
+
 cat > "$fixture/Code/acme-docs/templates/generated.md" <<'TEMPLATE'
 # Generated Template
 
@@ -137,7 +184,15 @@ cat > "$fixture/Upcoming Prompts/active.md" <<'UPCOMING'
 [active missing](missing.md)
 UPCOMING
 
-output="$("$fixture/Code/acme-docs/scripts/links.sh")"
+set +e
+output="$("$fixture/Code/acme-docs/scripts/links.sh" 2>&1)"
+status=$?
+set -e
+[ "$status" -eq 0 ] || {
+  printf 'FAIL: expected links.sh on the clean fixture to exit 0, got %s\n' "$status" >&2
+  printf '%s\n' "$output" >&2
+  exit 1
+}
 assert_contains "$output" "RESULT: OK"
 
 # Runbooks/ below has the wrong letter case, and so does MIRROR/, the name of a symlink to the hub.
@@ -158,10 +213,29 @@ cat > "$fixture/Code/acme-docs/broken.md" <<'BROKEN'
 [anchor with a target](runbooks/check-in.md#32-the-rule-adr-0006adradr-0006-forgetful-programs-start-smallmd-decision-1)
 BROKEN
 
-# A broken link in a root pointer has to be reported too. The clean run is checked only for
-# RESULT: OK, which holds whether or not AGENTS.md is read, so a finding attributed to AGENTS.md
-# is what shows that the file is in scope.
+# The broken twins of parser.md's links, one per line, in the order they appear there; the escaped
+# link's twin is the same link without its backslash. The last line puts an anchor on a file that
+# is not Markdown, where no heading can define one.
+cat > "$fixture/Code/acme-docs/parser-broken.md" <<'PARSERBROKEN'
+# Parser Broken
+
+[a third setup](parser.md#setup-2)
+[a fenced heading](parser.md#not-a-heading)
+[missing, in angle brackets](<runbooks/no such.md>)
+[missing, percent-encoded](runbooks/no%20such.md)
+[An Undefined Collapsed Reference][]
+[unescaped](never-written.md)
+[missing, titled](never-written.md "A title")
+[missing, parenthesised](runbooks/gone(1).md)
+[an anchor on a script](scripts/links.sh#usage)
+PARSERBROKEN
+
+# A broken link in each of the four root files has to be reported too. The clean run is checked
+# only for RESULT: OK, which holds whether or not a root file is read, so a finding attributed to
+# it is what shows that the file is in scope. README.md's is the last one added below.
 printf '\n[pointer to nowhere](never-written.md)\n' >> "$fixture/AGENTS.md"
+printf '\n[pointer to nowhere](never-written.md)\n' >> "$fixture/CLAUDE.md"
+printf '\n[tour stop to nowhere](never-written.md)\n' >> "$fixture/ARTIFACT-TRAIL.md"
 
 # A missing file reached through the symlink beside the workspace is reported like any other.
 printf '\n[missing, back in](../workspace-alias/never-written.md)\n' >> "$fixture/README.md"
@@ -188,8 +262,69 @@ assert_contains "$output" "→ fix: use Code/acme-docs/runbooks/check-in.md"
 assert_contains "$output" \
   "broken.md:7 links to path with wrong case: ../MIRROR/runbooks/check-in.md"
 assert_contains "$output" "AGENTS.md:5 links to missing file: never-written.md"
+assert_line "$output" "  [FAIL] CLAUDE.md:5 links to missing file: never-written.md"
+assert_line "$output" "  [FAIL] ARTIFACT-TRAIL.md:5 links to missing file: never-written.md"
 assert_contains "$output" \
   "README.md:10 links to missing file: ../workspace-alias/never-written.md"
+
+pb="  [FAIL] Code/acme-docs/parser-broken.md"
+assert_line "$output" "$pb:3 links to missing anchor: parser.md#setup-2"
+assert_line "$output" "$pb:4 links to missing anchor: parser.md#not-a-heading"
+assert_line "$output" "$pb:5 links to missing file: runbooks/no such.md"
+assert_line "$output" "$pb:6 links to missing file: runbooks/no%20such.md"
+assert_line "$output" "$pb:7 uses undefined reference link: [An Undefined Collapsed Reference]"
+assert_line "$output" "$pb:8 links to missing file: never-written.md"
+assert_line "$output" "$pb:9 links to missing file: never-written.md"
+assert_line "$output" "$pb:10 links to missing file: runbooks/gone(1).md"
+assert_line "$output" "$pb:11 links to anchor on a non-Markdown target: scripts/links.sh#usage"
+# parser.md resolves in full, so no finding may name it.
+if grep -Fq 'Code/acme-docs/parser.md:' <<<"$output"; then
+  printf 'FAIL: parser.md has only working links, yet links.sh reported it\n%s\n' "$output" >&2
+  exit 1
+fi
+
+# The script takes no options, and it needs python3. Both stop the run before any link is read.
+set +e
+output="$("$fixture/Code/acme-docs/scripts/links.sh" --fix 2>"$TMP_ROOT/links.err")"
+status=$?
+set -e
+[ "$status" -eq 2 ] || {
+  printf 'FAIL: expected links.sh to exit 2 on an option, got %s\n' "$status" >&2
+  exit 1
+}
+[ "$(cat "$TMP_ROOT/links.err")" = "links.sh: unknown option: --fix" ] || {
+  printf 'FAIL: links.sh did not name the unknown option\n' >&2
+  cat "$TMP_ROOT/links.err" >&2
+  exit 1
+}
+[ -z "$output" ] || {
+  printf 'FAIL: links.sh checked links despite an unknown option\n%s\n' "$output" >&2
+  exit 1
+}
+
+# A PATH with only what the script needs before python3: bash for its shebang, and dirname.
+nopython="$TMP_ROOT/no-python-bin"
+mkdir -p "$nopython"
+ln -s "$(command -v bash)" "$nopython/bash"
+ln -s "$(command -v dirname)" "$nopython/dirname"
+set +e
+output="$(PATH="$nopython" "$fixture/Code/acme-docs/scripts/links.sh" 2>"$TMP_ROOT/links.err")"
+status=$?
+set -e
+[ "$status" -eq 1 ] || {
+  printf 'FAIL: expected links.sh without python3 to exit 1, got %s\n' "$status" >&2
+  cat "$TMP_ROOT/links.err" >&2
+  exit 1
+}
+[ "$(cat "$TMP_ROOT/links.err")" = "links.sh: python3 is required to parse Markdown links" ] || {
+  printf 'FAIL: links.sh did not say python3 is missing\n' >&2
+  cat "$TMP_ROOT/links.err" >&2
+  exit 1
+}
+[ -z "$output" ] || {
+  printf 'FAIL: links.sh printed a report without python3\n%s\n' "$output" >&2
+  exit 1
+}
 
 # The letter-case check lists each folder on a link's path. A folder above the workspace that
 # cannot be listed must not matter, and one inside it that cannot be listed is a finding, not a
