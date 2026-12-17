@@ -8,17 +8,59 @@
 
 ## Drift
 
-| Area | Reviewed | Finding | Action |
-|------|----------|---------|--------|
-| Architecture docs vs. code | {{docs/repos}} | {{none / summary}} | {{doc fixed / ADR written / bug STEP filed}} |
-| Code vs. still-correct docs | {{docs/repos}} | {{none / summary}} | {{bug STEP filed / fixed here}} |
-| Repo READMEs | {{repos}} | {{none / summary}} | {{updated / re-registered / raised / follow-up}} |
-| Interface contracts | {{artifacts}} | {{none / summary}} | {{updated / follow-up}} |
-| Docstrings | {{areas}} | {{none / summary}} | {{updated / follow-up}} |
-| Runbooks | {{runbooks}} | {{none / summary}} | {{updated / follow-up}} |
-| Rules for agents | {{rules.md, local-user.md, changed scaffold files, the user's answer on rules kept elsewhere}} | {{none / summary}} | {{kept / changed / moved / removed, on the user's yes}} |
-| Coding standards | {{the ones the user named / none}} | {{none / summary}} | {{updated / follow-up}} |
-| Notes | {{notes.md}} | {{none / summary}} | {{removed / made a STEP / kept}} |
+### Architecture docs vs. code
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{docs/repos}} | {{none / summary}} | {{doc fixed / ADR written / bug STEP filed}} |
+
+### Code vs. still-correct docs
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{docs/repos}} | {{none / summary}} | {{bug STEP filed / fixed here}} |
+
+### Repo READMEs
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{repos}} | {{none / summary}} | {{updated / re-registered / raised / follow-up}} |
+
+### Interface contracts
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{artifacts}} | {{none / summary}} | {{updated / follow-up}} |
+
+### Docstrings
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{areas}} | {{none / summary}} | {{updated / follow-up}} |
+
+### Runbooks
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{runbooks}} | {{none / summary}} | {{updated / follow-up}} |
+
+### Rules for agents
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{rules.md, local-user.md, changed scaffold files, the user's answer on rules kept elsewhere}} | {{none / summary}} | {{kept / changed / moved / removed, on the user's yes}} |
+
+### Coding standards
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{the ones the user named / none}} | {{none / summary}} | {{updated / follow-up}} |
+
+### Notes
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{notes.md}} | {{none / summary}} | {{removed / made a STEP / kept}} |
 
 ## Conditional Coverage
 

@@ -50,6 +50,10 @@ any project built with it.
   `./doctor.sh links` failed on any docs-hub page that used a footnote. A footnote's text is now
   read as prose, and a link inside it is still checked. An existing project gets the fix when it
   upgrades.
+- **The check-in report's Drift section is easier to read.** Its one table, a row per area
+  reviewed, grew too wide and long to scan, so each area is now a heading of its own with a small
+  table under it. An existing project gets it with the check-in report template, which the
+  upgrade guide already pulls for this release.
 
 ## [2.1.0] - 2026-12-13
 
