@@ -36,7 +36,13 @@ case "${1:-}" in
     ;;
 esac
 
+# The custom domain lives in docs/CNAME alone. A CNAME in brand/site/ would be copied over it, and
+# the comparison below leaves CNAME out, so nothing would report the change.
 require_pages_files() {
+  if [ -e "$SRC/CNAME" ]; then
+    printf 'ERROR: %s exists; publishing would copy it over docs/CNAME. Delete it: the custom domain belongs in docs/CNAME only.\n' "$SRC/CNAME" >&2
+    return 1
+  fi
   if [ ! -f "$DEST/CNAME" ]; then
     printf 'ERROR: %s is missing; Throughstone.org relies on this GitHub Pages CNAME file.\n' "$DEST/CNAME" >&2
     return 1
