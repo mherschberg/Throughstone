@@ -83,7 +83,7 @@ jobs:
   suite-macos:
     name: Scaffold test suite (macOS, bash 3.2)
     runs-on: macos-latest
-    # The default is six hours. The suite takes about 25 minutes on a Mac.
+    # The default is six hours. The suite takes about 7 minutes on this runner.
     timeout-minutes: 60
     steps:
       - name: Check out the repository
