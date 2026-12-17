@@ -227,12 +227,18 @@ def extract_inline_links(line):
     return links
 
 
+# A reference-link definition: `[label]: destination`. A label starting with ^ is a footnote
+# (`[^1]: Some text.`), whose text is prose, not a destination; links inside it are still checked
+# as inline links.
+REFERENCE_DEFINITION_RE = re.compile(r"^\s{0,3}\[(?!\^)([^\]]+)\]:\s*(.+?)\s*$")
+
+
 # extract_reference_definition LINE — return the destination from a Markdown reference definition.
 def extract_reference_definition(line):
-    match = re.match(r"^\s{0,3}\[[^\]]+\]:\s*(.+?)\s*$", line)
+    match = REFERENCE_DEFINITION_RE.match(line)
     if not match:
         return None
-    return parse_destination(match.group(1))
+    return parse_destination(match.group(2))
 
 
 # reference_label TEXT — normalize a Markdown reference-link label for lookup.
@@ -244,7 +250,7 @@ def reference_label(text):
 def reference_definitions(path):
     definitions = {}
     for _, line in iter_content_lines(path):
-        match = re.match(r"^\s{0,3}\[([^\]]+)\]:\s*(.+?)\s*$", line)
+        match = REFERENCE_DEFINITION_RE.match(line)
         if match:
             definitions[reference_label(match.group(1))] = parse_destination(match.group(2))
     return definitions
