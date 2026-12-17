@@ -124,6 +124,8 @@ ADR
 # one does. A destination may sit in angle brackets or be percent-encoded, which lets it hold a
 # space, and may hold balanced parentheses; a title after it is not part of it. A collapsed
 # reference takes its label from its text, in any letter case. An escaped bracket opens no link.
+# A footnote definition looks like a reference definition, but its text is prose, not a
+# destination; a link inside it is still a link.
 printf '# Two Words\n' > "$fixture/Code/acme-docs/runbooks/two words.md"
 printf '# File One\n' > "$fixture/Code/acme-docs/runbooks/file(1).md"
 cat > "$fixture/Code/acme-docs/parser.md" <<'PARSER'
@@ -149,8 +151,10 @@ Collapsed: [Docs Ref][].
 Escaped: \[not a link](never-written.md), and \[nor this][nowhere].
 Titled: [titled](runbooks/check-in.md "The check-in").
 Parenthesised: [numbered](runbooks/file(1).md).
+Footnoted.[^1]
 
 [docs ref]: README.md
+[^1]: A footnote, with [a link](runbooks/check-in.md).
 PARSER
 
 cat > "$fixture/Code/acme-docs/templates/generated.md" <<'TEMPLATE'
@@ -214,8 +218,9 @@ cat > "$fixture/Code/acme-docs/broken.md" <<'BROKEN'
 BROKEN
 
 # The broken twins of parser.md's links, one per line, in the order they appear there; the escaped
-# link's twin is the same link without its backslash. The last line puts an anchor on a file that
-# is not Markdown, where no heading can define one.
+# link's twin is the same link without its backslash. Then come an anchor on a file that is not
+# Markdown, where no heading can define one; a footnote whose own link is broken, which must still
+# be reported; and a reference definition whose destination is broken.
 cat > "$fixture/Code/acme-docs/parser-broken.md" <<'PARSERBROKEN'
 # Parser Broken
 
@@ -228,6 +233,8 @@ cat > "$fixture/Code/acme-docs/parser-broken.md" <<'PARSERBROKEN'
 [missing, titled](never-written.md "A title")
 [missing, parenthesised](runbooks/gone(1).md)
 [an anchor on a script](scripts/links.sh#usage)
+[^2]: A footnote, with [a broken link](never-written.md).
+[gone]: never-written.md
 PARSERBROKEN
 
 # A broken link in each of the four root files has to be reported too. The clean run is checked
@@ -277,6 +284,8 @@ assert_line "$output" "$pb:8 links to missing file: never-written.md"
 assert_line "$output" "$pb:9 links to missing file: never-written.md"
 assert_line "$output" "$pb:10 links to missing file: runbooks/gone(1).md"
 assert_line "$output" "$pb:11 links to anchor on a non-Markdown target: scripts/links.sh#usage"
+assert_line "$output" "$pb:12 links to missing file: never-written.md"
+assert_line "$output" "$pb:13 links to missing file: never-written.md"
 # parser.md resolves in full, so no finding may name it.
 if grep -Fq 'Code/acme-docs/parser.md:' <<<"$output"; then
   printf 'FAIL: parser.md has only working links, yet links.sh reported it\n%s\n' "$output" >&2
