@@ -2214,4 +2214,159 @@ grep -Fq "target is not a directory" "$TMP_ROOT/notice-nodir.out"
 [ "$notice_noargs_status" -eq 2 ]
 grep -Fq "[--notice-only] TARGET_REPO" "$TMP_ROOT/notice-noargs.out"
 
+# A notice the target cannot take is a warning too. A dangling link where the notice goes is not
+# there to the existence check but makes cp fail, on any filesystem and as any user. Without the
+# link, the same run writes the notice: that is the control.
+notice_unwritable="$TMP_ROOT/notice-unwritable"
+rm -rf "$notice_unwritable"
+mkdir -p "$notice_unwritable"
+ln -s no-such-dir/LICENSE-THROUGHSTONE "$notice_unwritable/LICENSE-THROUGHSTONE"
+set +e
+"$notice_priv_script" --notice-only "$notice_unwritable" \
+  >"$TMP_ROOT/notice-unwritable.out" 2>"$TMP_ROOT/notice-unwritable.err"
+notice_unwritable_status=$?
+set -e
+[ "$notice_unwritable_status" -eq 0 ] || {
+  echo "FAIL: --notice-only exited $notice_unwritable_status when it could not write the notice" >&2
+  exit 1
+}
+grep -Fq "could not write $notice_unwritable/LICENSE-THROUGHSTONE; notice not written" \
+  "$TMP_ROOT/notice-unwritable.err" || {
+  echo "FAIL: --notice-only did not warn that it could not write the notice" >&2
+  cat "$TMP_ROOT/notice-unwritable.err" >&2
+  exit 1
+}
+! grep -Fq "Throughstone license:" "$TMP_ROOT/notice-unwritable.out" || {
+  echo "FAIL: --notice-only reported a notice it did not write" >&2
+  exit 1
+}
+rm "$notice_unwritable/LICENSE-THROUGHSTONE"
+"$notice_priv_script" --notice-only "$notice_unwritable" >"$TMP_ROOT/notice-writable.out"
+grep -Fxq "Throughstone license: $notice_unwritable/LICENSE-THROUGHSTONE" "$TMP_ROOT/notice-writable.out"
+
+# --- The default mode's refusals ---------------------------------------------
+# Each case breaks one thing in a working setup, runs the default mode into a target, and checks
+# that it exits 1 with its own message and writes nothing into the target. Putting that one thing
+# back and running again into the same target has to succeed: that is the control, and it shows
+# the refusal came from the break. The hub paths in the messages are left out of the patterns:
+# the script prints its hub as `cd && pwd` gives it, which need not be spelled as TMP_ROOT is.
+priv_hub="$notice_priv_hub"
+open_hub="$notice_open/Code/license-mono-docs"
+
+# apply_into CMD... — run CMD, keeping stdout and stderr apart. Sets apply_status.
+apply_into() {
+  set +e
+  "$@" >"$TMP_ROOT/apply.out" 2>"$TMP_ROOT/apply.err"
+  apply_status=$?
+  set -e
+}
+
+apply_fail() {
+  echo "FAIL: $1" >&2
+  cat "$TMP_ROOT/apply.out" "$TMP_ROOT/apply.err" >&2
+  exit 1
+}
+
+# expect_refusal LABEL TARGET FRAGMENT... — exit 1, every FRAGMENT on stderr, the target empty.
+expect_refusal() {
+  local label="$1" target="$2" fragment
+  shift 2
+  [ "$apply_status" -eq 1 ] || apply_fail "$label: exited $apply_status, not 1"
+  for fragment in "$@"; do
+    grep -Fq -- "$fragment" "$TMP_ROOT/apply.err" || apply_fail "$label: stderr lacks '$fragment'"
+  done
+  [ -z "$(find "$target" -mindepth 1 -print -quit)" ] ||
+    apply_fail "$label: wrote into the target before refusing"
+}
+
+# expect_applied LABEL TARGET — the control: exit 0, the notice and LICENSING.md written.
+expect_applied() {
+  local label="$1" target="$2"
+  [ "$apply_status" -eq 0 ] || apply_fail "$label, put back: exited $apply_status, not 0"
+  [ -f "$target/LICENSE-THROUGHSTONE" ] && [ -f "$target/LICENSING.md" ] ||
+    apply_fail "$label, put back: did not write the notice and LICENSING.md"
+}
+
+# A posture that is none of the four IDs.
+apply_target="$TMP_ROOT/apply-bad-posture"
+mkdir -p "$apply_target"
+cp "$priv_hub/.throughstone/project-license" "$TMP_ROOT/posture-keep"
+printf 'GPL-3.0\n' > "$priv_hub/.throughstone/project-license"
+apply_into "$notice_priv_script" "$apply_target"
+expect_refusal 'an unknown posture' "$apply_target" \
+  'apply-project-license.sh: invalid project-license posture in ' \
+  '/.throughstone/project-license: GPL-3.0'
+mv "$TMP_ROOT/posture-keep" "$priv_hub/.throughstone/project-license"
+apply_into "$notice_priv_script" "$apply_target"
+expect_applied 'an unknown posture' "$apply_target"
+
+# A proprietary posture beside a project LICENSE in the docs hub: the two disagree about whether
+# the project is open source.
+apply_target="$TMP_ROOT/apply-proprietary-hub-license"
+mkdir -p "$apply_target"
+printf 'MIT License\n' > "$priv_hub/LICENSE"
+apply_into "$notice_priv_script" "$apply_target"
+expect_refusal 'a proprietary hub with a LICENSE' "$apply_target" \
+  'apply-project-license.sh: project posture is Proprietary, but the docs hub has a project LICENSE: ' \
+  '/LICENSE'
+rm "$priv_hub/LICENSE"
+apply_into "$notice_priv_script" "$apply_target"
+expect_applied 'a proprietary hub with a LICENSE' "$apply_target"
+[ ! -e "$apply_target/LICENSE" ] || apply_fail 'a proprietary project, put back: wrote a LICENSE'
+
+# The default mode needs the notice it copies; --notice-only only warns without it.
+apply_target="$TMP_ROOT/apply-no-notice"
+mkdir -p "$apply_target"
+mv "$priv_hub/LICENSE-THROUGHSTONE" "$TMP_ROOT/notice-keep"
+apply_into "$notice_priv_script" "$apply_target"
+expect_refusal 'a hub without LICENSE-THROUGHSTONE' "$apply_target" \
+  'apply-project-license.sh: missing Throughstone notice: ' \
+  '/LICENSE-THROUGHSTONE'
+mv "$TMP_ROOT/notice-keep" "$priv_hub/LICENSE-THROUGHSTONE"
+apply_into "$notice_priv_script" "$apply_target"
+expect_applied 'a hub without LICENSE-THROUGHSTONE' "$apply_target"
+
+# A target whose LICENSING.md says something else. An open-source project would write three
+# files here, and must write none of them. The target is given with a trailing slash, as a
+# registry location is: every path printed has to carry one slash, not two.
+apply_target="$TMP_ROOT/apply-other-licensing"
+mkdir -p "$apply_target"
+printf 'Our own licensing.\n' > "$apply_target/LICENSING.md"
+apply_into "$notice_open/Code/license-mono-docs/scripts/apply-project-license.sh" "$apply_target/"
+[ "$apply_status" -eq 1 ] || apply_fail "a different LICENSING.md: exited $apply_status, not 1"
+grep -Fxq "apply-project-license.sh: refusing to overwrite different licensing summary: $apply_target/LICENSING.md" \
+  "$TMP_ROOT/apply.err" || apply_fail 'a different LICENSING.md: no refusal naming it'
+grep -Fxq 'Our own licensing.' "$apply_target/LICENSING.md" ||
+  apply_fail 'a different LICENSING.md: it was overwritten'
+[ ! -e "$apply_target/LICENSE-THROUGHSTONE" ] && [ ! -e "$apply_target/LICENSE" ] ||
+  apply_fail 'a different LICENSING.md: other files were written before refusing'
+
+rm "$apply_target/LICENSING.md"
+apply_into "$notice_open/Code/license-mono-docs/scripts/apply-project-license.sh" "$apply_target/"
+expect_applied 'a different LICENSING.md' "$apply_target"
+printf '%s\n' \
+  "Throughstone license: $apply_target/LICENSE-THROUGHSTONE" \
+  "licensing summary: $apply_target/LICENSING.md" \
+  "project license: $apply_target/LICENSE" > "$TMP_ROOT/apply-expected.out"
+cmp -s "$TMP_ROOT/apply-expected.out" "$TMP_ROOT/apply.out" ||
+  apply_fail 'an open-source apply did not report each file written, with one slash'
+cmp -s "$open_hub/LICENSE" "$apply_target/LICENSE" || apply_fail 'the project LICENSE is not the hub copy'
+grep -Fq 'licensed under Apache-2.0' "$apply_target/LICENSING.md" ||
+  apply_fail 'LICENSING.md does not name the posture'
+
+# A repeat run finds all three files current, says so for each, and changes none of them.
+rm -rf "$TMP_ROOT/apply-snapshot"
+cp -Rp "$apply_target" "$TMP_ROOT/apply-snapshot"
+apply_into "$notice_open/Code/license-mono-docs/scripts/apply-project-license.sh" "$apply_target"
+[ "$apply_status" -eq 0 ] || apply_fail "a repeat run exited $apply_status, not 0"
+printf '%s\n' \
+  "Throughstone license: $apply_target/LICENSE-THROUGHSTONE (already current)" \
+  "licensing summary: $apply_target/LICENSING.md (already current)" \
+  "project license: $apply_target/LICENSE (already current)" > "$TMP_ROOT/apply-expected.out"
+cmp -s "$TMP_ROOT/apply-expected.out" "$TMP_ROOT/apply.out" ||
+  apply_fail 'a repeat run did not report every file as already current'
+[ ! -s "$TMP_ROOT/apply.err" ] || apply_fail 'a repeat run wrote to stderr'
+diff -r "$TMP_ROOT/apply-snapshot" "$apply_target" >/dev/null ||
+  apply_fail 'a repeat run changed the target'
+
 echo "init.sh license choice validation: PASS"
