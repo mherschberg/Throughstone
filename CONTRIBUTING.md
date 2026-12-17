@@ -98,9 +98,7 @@ neither: say so in the commit message.
 ## Placeholders in the scaffold's files
 
 Write the docs hub as `Code/{{PROJECT}}-docs/`. `init.sh` replaces the placeholder with each
-project's slug, so the path names the real folder. Where a file instructs a project's
-contributors, write `Code/<project>-docs/` instead, as `ONBOARDING.md` does; its opening note
-says what `<project>` stands for.
+project's slug, so the path names the real folder.
 
 `./doctor.sh check` also runs in your clone, where it reads the scaffold as it stands. So a
 value in a template must be true of the scaffold too, or the check fails in every clone. If only
