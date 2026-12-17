@@ -101,8 +101,7 @@ teammate will need later.
 > For thin STEPs (step 5 below says which), write the thin PLAN and record the runbook/session
 > substeps instead of authoring normal substep prompts; still stop for approval before running
 > the runbook or session.
-> Substep execution requires an explicit substep command such as **"run substep 6.1"** — or, for
-> a Check-in STEP, *"run the check-in"* (`Code/{{PROJECT}}-docs/METHOD.md` §10 rule 6).
+> Substep execution requires an explicit substep command such as **"run substep 6.1"**.
 > Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much
 > technical background you can assume, **Communication style** sets how much reasoning comes
 > with a decision. If the file is missing or either value isn't one of the listed answers,
@@ -151,7 +150,7 @@ teammate will need later.
    families, rather than a list to keep up to date:
    - **Runbook-driven.** `Code/{{PROJECT}}-docs/runbooks/README.md` marks which runbooks are
      STEP-shaped — that list is the one to check. The runbook defines the substeps, including
-     how many: the check-in has exactly two, a repository split has as many as that split's
+     how many: the check-in has eight, a repository split has as many as that split's
      shape needs.
    - **Session-driven**, where the substeps are architecture sessions in
      `Code/{{PROJECT}}-docs/templates/architecture-sessions/`. The architecture STEP-1 is the
