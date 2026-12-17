@@ -47,6 +47,14 @@ jobs:
           git config --global user.name "Throughstone CI"
           git config --global user.email "throughstone-ci@users.noreply.github.com"
 
+      - name: Lint shell scripts
+        # Every tracked *.sh, at warning level and above, with the runner's own shellcheck: its
+        # version moves with the runner image, and the first line of the log says which one ran.
+        shell: bash
+        run: |
+          shellcheck --version | sed -n 2p
+          git ls-files -z '*.sh' | xargs -0 shellcheck -S warning
+
       - name: Run every test
         # `env -u CI`: check.sh skips its workspace-root hygiene section on any non-empty CI, and
         # Actions sets CI=true in every step. Running with it set would silently drop coverage.
