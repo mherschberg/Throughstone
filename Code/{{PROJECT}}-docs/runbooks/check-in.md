@@ -146,9 +146,10 @@ Sweep eight things:
   `.throughstone/local-user.md` on this machine. Check that each still applies, still says why,
   hasn't passed its until date, its facts are still true, and it isn't being applied wider than
   its words. In `AGENTS.md`, `METHOD.md` and `prompts/README.md`, read what changed since the last
-  check-in, and flag any project rule added there, since it belongs in `rules.md`. List what fails
-  in the check-in report with a recommendation; change, move or remove a rule only on the user's
-  yes.
+  check-in, and flag any project rule added there, since it belongs in `rules.md`. Ask the user
+  whether rules have piled up anywhere else, such as a tool's memory; if so, run
+  `runbooks/gather-agent-rules.md`. List what fails in the check-in report with a recommendation;
+  change, move or remove a rule only on the user's yes.
 - **Coding standards** — ask the user whether any need a review, and review the ones they name
   against the current stack and code.
 - **Notes** — go through `notes.md` with the user: remove what's done or no longer wanted, and

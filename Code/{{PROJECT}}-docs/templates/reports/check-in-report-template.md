@@ -16,7 +16,7 @@
 | Interface contracts | {{artifacts}} | {{none / summary}} | {{updated / follow-up}} |
 | Docstrings | {{areas}} | {{none / summary}} | {{updated / follow-up}} |
 | Runbooks | {{runbooks}} | {{none / summary}} | {{updated / follow-up}} |
-| Rules for agents | {{rules.md, local-user.md, changed scaffold files}} | {{none / summary}} | {{kept / changed / moved / removed, on the user's yes}} |
+| Rules for agents | {{rules.md, local-user.md, changed scaffold files, the user's answer on rules kept elsewhere}} | {{none / summary}} | {{kept / changed / moved / removed, on the user's yes}} |
 | Coding standards | {{the ones the user named / none}} | {{none / summary}} | {{updated / follow-up}} |
 | Notes | {{notes.md}} | {{none / summary}} | {{removed / made a STEP / kept}} |
 
