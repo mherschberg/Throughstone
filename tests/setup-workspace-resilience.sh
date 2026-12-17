@@ -356,7 +356,7 @@ assert_no_placeholders() {
   ( cd "$work" && grep -rlF '{{' . --exclude-dir=.git 2>/dev/null ) \
     | sed -e 's|^\./||' -e "s|^Code/$slug-docs/|Code/DOCS/|" | sort > "$actual"
   diff -u "$RETAINED_PLACEHOLDERS" "$actual" \
-    || bad "$slug: the files still holding a {{ token have drifted (- expected, + found)"
+    || bad "$slug: the files still holding a {{ token have drifted (- expected, + found); a file meant to keep one goes in RETAINED_PLACEHOLDERS in this test"
 
   # A content grep never looks at a path, so the find below does. The docs hub ships as the
   # literal directory Code/{{PROJECT}}-docs and step 3 renames it; a generated path that still
