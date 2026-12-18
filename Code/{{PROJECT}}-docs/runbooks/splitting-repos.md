@@ -3,13 +3,14 @@
 > **How to run:** Two cases behind one procedure. Answer the three questions in **Before you
 > start**, then go to your case — you don't pick which, it falls out of the first answer, and a
 > mono-repo-for-now project that wants one repo out runs Case 2 first and then Case 1.
-> Tell your agent *"run the split"* and it follows this file.
+> Run it like any STEP: *"run substep N.1"*, then the next, from the breakpoints under
+> *Substeps* below.
 > - **Case 1 — Splitting a code repo in two.** The ordinary one: a repo grew two things that
 >   should ship separately. Any number of times.
 > - **Case 2 — Converting mono-repo-for-now to multi-repo.** At most once per project, and only
 >   if you started mono (`METHOD.md` §7). The workspace root stops being a repo.
 >
-> **Do the whole split on one machine, in one go.** It turns on local state no repo carries — the
+> **Do the whole split on one machine, without handing it off partway.** It turns on local state no repo carries — the
 > build directory, the files you carry across by hand, the mapping you wrote down — so a
 > half-finished one does not hand off.
 >

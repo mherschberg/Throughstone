@@ -100,6 +100,7 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
      review-required group.
    - If a Check-in STEP is `Planned` and its PLAN is already written in `Upcoming Prompts/`,
      rewrite its substep table from the list at the top of the new `runbooks/check-in.md`.
+   - Pull `runbooks/splitting-repos.md` too: a split is now run substep by substep the same way.
 
 ### 2.1 migration
 
