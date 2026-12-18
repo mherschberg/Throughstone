@@ -443,7 +443,7 @@ Authoring a STEP is a planning action, not execution approval. If the user's com
 whole implementation STEP (`run STEP N`, `start STEP N`, `kick off STEP N`, or similar),
 write or revise the PLAN and any substep prompts, present them, and wait. Actual work begins
 only after an explicit substep command (or, for a thin conditional follow-up STEP, an explicit
-by-name conditional-session invocation; for a Check-in STEP, *"run the check-in"*, §10 rule 6).
+by-name conditional-session invocation).
 
 Treat STEP planning as an interactive discussion, not a silent document-generation task.
 Before writing the PLAN, confirm the scope with the user and ask for clarification when
@@ -466,7 +466,8 @@ re-evaluate every available conditional architecture session, review the accepte
 `registries/risks.yml`, and **run every test suite**. The implementation planning session
 interleaves these when it outlines a phase, placing each at a sensible breakpoint (after a
 capability lands, not mid-feature). Title its index row `Check-in` — a scope may follow
-(`Check-in: phase 1`) — so the roadmap reads clearly and `status.sh` knows it is a check-in.
+(`Check-in: phase 1`) — so the roadmap reads clearly. Its substeps are fixed: the runbook
+lists them, and each is run by its own substep command like any other STEP's.
 
 **When the next one is due is recorded, not calculated.** `overview.md` carries
 `<!-- NEXT-CHECK-IN: … -->`, holding either a STEP number (`STEP-45`) or a date (`2026-11-15`).
@@ -818,9 +819,8 @@ never blocks work, and no rule below it is skipped because a check-in is due.
    user says only *"run STEP N"*, identify the lowest open substep and wait for that explicit
    substep command. When the last substep is done, run the STEP's review
    (*"run the STEP N review"*; step 7 of the recipe in `prompts/README.md` says what it
-   covers, the gap check included), then archive it (§5) and mark it `Done`.
-   **A Check-in STEP is the exception**: its two substeps are fixed and `runbooks/check-in.md` is
-   their prompt, so *"run the check-in"* runs both, end to end. Nothing else is invoked whole.
+   covers, the gap check included), then archive it (§5) and mark it `Done`. A Check-in STEP is
+   its own review, and its last substep archives it and marks it `Done`.
 7. **The scheduled check-in reached, or none scheduled at all (§5 — the `NEXT-CHECK-IN` line
    in `overview.md`)?** → **propose** a **Check-in STEP** at the next sensible breakpoint
    (§5; `runbooks/check-in.md`) — and then go on with whatever the rules above answered. **This

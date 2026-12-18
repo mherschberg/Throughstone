@@ -8,17 +8,31 @@
 
 ## Drift
 
-### Architecture docs vs. code
-
-| Reviewed | Finding | Action |
-|----------|---------|--------|
-| {{docs/repos}} | {{none / summary}} | {{doc fixed / ADR written / bug STEP filed}} |
+<!-- N.1 and N.2 fill in every column but Action; N.3 fills in Action. -->
 
 ### Code vs. still-correct docs
 
 | Reviewed | Finding | Action |
 |----------|---------|--------|
 | {{docs/repos}} | {{none / summary}} | {{bug STEP filed / fixed here}} |
+
+### Mechanical pass
+
+| Check | Result | Action |
+|-------|--------|--------|
+| {{check.sh --check-in check}} | {{FAIL / WARN: message}} | {{fixed / decision and why}} |
+
+### Architecture docs vs. code
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{docs/repos}} | {{none / summary}} | {{doc fixed / ADR written / bug STEP filed}} |
+
+### Repo registry
+
+| Reviewed | Finding | Action |
+|----------|---------|--------|
+| {{registries/repos.yml}} | {{none / summary}} | {{row fixed / re-registered / remote created / local-only kept}} |
 
 ### Repo READMEs
 
@@ -37,6 +51,34 @@
 | Reviewed | Finding | Action |
 |----------|---------|--------|
 | {{areas}} | {{none / summary}} | {{updated / follow-up}} |
+
+### Disagreements
+
+| Mismatch | N.1 said | N.2 said | User's ruling | Action |
+|----------|----------|----------|---------------|--------|
+| {{what differs}} | {{code drifted}} | {{doc is stale}} | {{which side is right}} | {{doc fixed / ADR written / bug STEP filed}} |
+
+## Conditional Coverage
+
+| Conditional session | Current disposition | Evidence | Follow-up |
+|---------------------|---------------------|----------|-----------|
+| {{templates/architecture-sessions/conditional-*.md}} | {{Included / Deferred / N/A / Needs follow-up}} | {{doc/STEP/report}} | {{STEP-N / None}} |
+
+## Security Review Gate
+
+| Level | Current status | Due? | Action |
+|-------|----------------|------|--------|
+| S0 Security Baseline | {{latest / none}} | {{yes/no}} | {{STEP-N / none}} |
+| S1 Security Sweep | {{latest / none}} | {{yes/no}} | {{STEP-N / none}} |
+| S2 Security Audit | {{latest / none}} | {{yes/no}} | {{STEP-N / none}} |
+
+## Risks And Debt
+
+| Risk/debt item | Status before | Decision | Action |
+|----------------|---------------|----------|--------|
+| {{RISK-0000 / description}} | {{open / monitoring / ...}} | {{still valid / close / promote}} | {{registry update / follow-up STEP / none}} |
+
+## Working Docs
 
 ### Runbooks
 
@@ -61,26 +103,6 @@
 | Reviewed | Finding | Action |
 |----------|---------|--------|
 | {{notes.md}} | {{none / summary}} | {{removed / made a STEP / kept}} |
-
-## Conditional Coverage
-
-| Conditional session | Current disposition | Evidence | Follow-up |
-|---------------------|---------------------|----------|-----------|
-| {{templates/architecture-sessions/conditional-*.md}} | {{Included / Deferred / N/A / Needs follow-up}} | {{doc/STEP/report}} | {{STEP-N / None}} |
-
-## Risks And Debt
-
-| Risk/debt item | Status before | Decision | Action |
-|----------------|---------------|----------|--------|
-| {{RISK-0000 / description}} | {{open / monitoring / ...}} | {{still valid / close / promote}} | {{registry update / follow-up STEP / none}} |
-
-## Security Review Gate
-
-| Level | Current status | Due? | Action |
-|-------|----------------|------|--------|
-| S0 Security Baseline | {{latest / none}} | {{yes/no}} | {{STEP-N / none}} |
-| S1 Security Sweep | {{latest / none}} | {{yes/no}} | {{STEP-N / none}} |
-| S2 Security Audit | {{latest / none}} | {{yes/no}} | {{STEP-N / none}} |
 
 ## Tests
 

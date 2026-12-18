@@ -144,8 +144,8 @@ STEP's PLAN with its owner rather than silently replacing its index row.
    **If the answer is yes, that code gets a baseline check-in before anything is built on it.**
    STEP-1 writes documents and runs nothing, so the architecture describes a baseline nobody has
    checked. Title the row `Check-in: baseline` — the same `Check-in` prefix the periodic check-ins
-   below use — and give it the ordinary job: `runbooks/check-in.md`, once, end to end, **both**
-   substeps. Nothing about that runbook changes here, a failing inherited suite included.
+   below use — and give it the ordinary job: `runbooks/check-in.md`, all eight substeps. Nothing
+   about that runbook changes here, a failing inherited suite included.
 
    Place it at the **front** of this phase's STEPs — ahead of the scaffold STEP, so the suite is
    measured on the code as you took it on.
