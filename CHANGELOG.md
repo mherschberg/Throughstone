@@ -66,6 +66,11 @@ any project built with it.
   reviewed, grew too wide and long to scan, so each area is now a heading of its own with a small
   table under it. An existing project gets it with the check-in report template, which the
   upgrade guide already pulls for this release.
+- **Adoption leaves another team's decisions to that team.** When you adopt a codebase and say
+  someone else owns part of it, a decision about how that part should work from now on is written
+  as a **Proposed** ADR naming its owner, who accepts it, even if you ask for it to be set now.
+  Before, it landed **Accepted** on your word alone, so it read as settled to any agent working in
+  that code. An existing project gets it with the upgrade, if it is still adopting.
 
 ## [2.1.0] - 2026-12-13
 

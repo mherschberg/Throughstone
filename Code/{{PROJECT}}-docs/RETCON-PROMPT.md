@@ -507,6 +507,12 @@ something like *"that sounds like a decision worth recording as an ADR — want 
 and take a no gracefully; the answer still lands in the Decision Summary either way. The line is
 **user-directed vs. agent-assumed**, not old vs. new.
 
+**Unless the decision is about an area the user doesn't own.** When the user has said another
+person or team owns an area — another team's repos, say — a forward decision for it is that
+owner's to accept, not the user's, even if the user asks for it to be set now. Write the ADR as
+**Proposed**, name that area's owner in its Context as the one who accepts it, and tell the user it
+stays Proposed until they do.
+
 The test is per decision, not per session: **can the running code answer this?** A single session
 usually mixes both — the Security session harvests the auth mechanism from the code and asks you
 about the acceptable-risk posture. Never interview what the code can answer; never guess what only a
