@@ -26,8 +26,9 @@
 #      covers is flagged as a bus-factor risk; warns when the registry declares no layout, when
 #      it holds no rows at all, and when it cannot be read
 #  11. (--check-in only) No STEP worktree or merged STEP branch is left behind — warns on a
-#      worktree whose STEP is Done, one outside worktrees/, one whose folder is gone, and a step-*
-#      branch another branch already contains; names an agent tool's own worktrees and leaves them
+#      worktree whose STEP is Done or Abandoned, one outside worktrees/, one whose folder is gone,
+#      and a step-* branch another branch already contains; names an agent tool's own worktrees
+#      and leaves them
 #
 # The registry changes on the rare path — a repo created, adopted or split out — so it is not
 # validated on every run. Pass --check-in; runbooks/check-in.md is what does.
@@ -824,7 +825,7 @@ if [ "$CHECK_IN" -eq 1 ]; then
           step-[0-9]*)
             num="${wbranch#step-}"; num="${num%%[!0-9]*}"
             stat="$(printf '%s\n' "$step_status" | awk -F'\t' -v n="$((10#$num))" '$1 == n { print $2; exit }')"
-            [ "$stat" = "Done" ] && why="${why:+$why; }STEP-$((10#$num)) is Done"
+            case "$stat" in Done|Abandoned) why="${why:+$why; }STEP-$((10#$num)) is $stat" ;; esac
             ;;
         esac
         [ -z "$why" ] || wt_found="$wt_found$shown${wbranch:+ ($wbranch)}: $why|"
@@ -852,12 +853,12 @@ EOF
     if [ -n "$wt_found" ]; then
       warn "worktree(s) to close out:"
       printf '%s' "$wt_found" | tr '|' '\n' | while IFS= read -r line; do printf '         %s\n' "$line"; done
-      hint "for a STEP that is Done, run its close-out (prompts/README.md, recipe step 7): commit what is left, then git worktree remove <path> and git branch -d <branch>, never forcing either; git refuses when something would be lost, and that goes to the user. A worktree whose STEP is still running moves: make worktrees/step-NNNN/ first, then git worktree move <path> <workspace>/worktrees/step-NNNN/<repo>, naming the whole destination. See $DOCS_REL/METHOD.md §7."
+      hint "for a STEP that is Done or Abandoned, run its close-out with the user, as prompts/README.md recipe step 7 says, with no merge for an Abandoned one. For a worktree whose STEP is still running, see $DOCS_REL/runbooks/check-in.md, N.2."
     fi
     if [ -n "$merged_found" ]; then
       warn "merged STEP branch(es) to delete:"
       printf '%s' "$merged_found" | tr '|' '\n' | while IFS= read -r line; do printf '         %s\n' "$line"; done
-      hint "delete each with git -C <repo> branch -d <branch>. Another branch already holds every commit on it, and git refuses one that holds anything more."
+      hint "another branch already holds every commit on each. Delete them with the user, as prompts/README.md recipe step 7 says."
     fi
     if [ -n "$tool_found" ]; then
       pass "worktree(s) an agent tool made in its own .claude/worktrees/, left to that tool:$tool_found"

@@ -42,7 +42,7 @@ if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]
     main_root="$(cd "$(dirname "$hub_common")/../.." && pwd -P)"
     docs_phys="$(cd "$DOCS_DIR" && pwd -P)"
     case "$docs_phys" in
-      "$main_root"/*) ROOT="$main_root" ;;
+      "$main_root"/*) ROOT="$main_root"; DOCS_REL="${hub_common%/.git}"; DOCS_REL="${DOCS_REL#"$main_root"/}" ;;
     esac
   fi
 fi

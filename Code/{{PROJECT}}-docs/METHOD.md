@@ -719,14 +719,16 @@ branch, is just as valid.
   holding the one line `*`. Nothing in `worktrees/` is committed unless the user explicitly says
   so; the work inside each worktree is committed to its STEP branch as usual.
 - **Making one.** In the repo's main checkout, with the trunk up to date:
-  `git worktree add <workspace>/worktrees/step-NNNN/<repo> -b step-NNNN-short-name`. Ignored
-  files don't come along: bring a `.env` across by hand, never committing it.
+  `git worktree add <workspace>/worktrees/step-NNNN/<repo> -b step-NNNN-short-name` (in
+  mono-repo-for-now, `<workspace>/worktrees/step-NNNN`). Ignored files don't come along: bring a
+  `.env` across by hand, never committing it.
 - **The main checkouts stay on the trunk** while STEPs run in worktrees. Numbers are reserved
   (`runbooks/collaboration.md` §2) and branches merged there, since git checks a branch out in
   only one place at a time.
 - **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
-  `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has empty copies
-  of them, and removing a worktree deletes its ignored files without asking.
+  `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
+  `Upcoming Prompts/` and no `.throughstone/` at all, and removing a worktree deletes its ignored
+  files without asking.
 - **A worktree your agent tool made.** If your tool opened you in a worktree of its own, such as
   one in `.claude/worktrees/`, work there for that repo, make no second copy, and leave removing
   it to the tool.
@@ -736,8 +738,9 @@ branch, is just as valid.
   them: a package manager's shared store (pnpm's, for example), a tool's own cache (Terraform's
   `TF_PLUGIN_CACHE_DIR`), or a copy-on-write copy of the main checkout's folder where the file
   system supports one.
-- **Two copies running at once.** A worktree's folder has the repo's name, so Docker Compose gives
-  it the main checkout's project name, and the two share containers and volumes: a
+- **Two copies running at once.** Docker Compose names a project after its compose file's `name:`
+  line or, without one, the folder the file is in, which is the same in every copy except at the
+  top of a mono-repo worktree. Copies with the same name share containers and volumes: a
   `docker compose down -v` in one deletes the other's data. Give each copy its own name
   (`COMPOSE_PROJECT_NAME`, or `docker compose -p`) and its own ports. Start a heavy run, such as an
   image build, an end-to-end suite or an emulator, only once the last one has finished: two at

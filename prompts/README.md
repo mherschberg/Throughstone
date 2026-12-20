@@ -207,9 +207,11 @@ teammate will need later.
      `git worktree remove` on it. Git refuses while the worktree holds uncommitted changes or
      untracked files: show those to the user, and never use `--force`. A worktree an agent tool
      made for itself is left to that tool.
-   - **Its branch.** `git branch -d step-NNNN-short-name`. Git refuses a branch holding commits
-     the trunk lacks, as after a squash merge: show the user what is on it, and delete it with
-     `-D` only on their yes. Branches on the remote follow your host's own settings.
+   - **Its branch.** In the main checkout, on the trunk, run `git branch -d step-NNNN-short-name`.
+     Git deletes it only when its commits are also on the remote branch it tracks or, if it
+     tracks none, on the trunk; so it refuses a local-only branch after a squash merge. If git
+     refuses, show the user what is on the branch, and delete it with `-D` only on their yes.
+     Branches on the remote follow your host's own settings.
 
    Then delete the empty `worktrees/step-NNNN/` folder. The main checkout is on the trunk, where
    the next STEP starts. Then tell the user

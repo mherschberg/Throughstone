@@ -66,7 +66,8 @@ substep otherwise checks by hand, and its output names each check. Note every `[
 Then start from the docs. Note each claim an architecture doc makes that the code no longer
 bears out (a stale doc) in the report's *Architecture docs vs. code* section, and any row of
 `architecture/README.md`'s index that disagrees with the docs actually present (a row per doc).
-Then check the five areas below, noting what you find in each one's section. Each ends with what
+Then check the five areas below, noting what you find in each one's section of the report, except
+STEP worktrees: check 11 finds those, so they are already in *Mechanical pass*. Each ends with what
 to do about a finding: that is N.3's work. In N.2, note the finding and do nothing else.
 
 **The repo registry.** `scripts/check.sh --check-in` makes three mechanical checks on
@@ -118,14 +119,19 @@ entry for no row at all, so every repo in the project goes back through the regi
 - **Docstrings** — spot-check that docstrings describe what the code *now does*, not what it
   was first written to do. A docstring that lies is worse than none; fix it in place (a doc
   fix, not a bug STEP).
-- **STEP worktrees and merged STEP branches** — `scripts/check.sh --check-in` names every
-  worktree and STEP branch a STEP left behind in the registered repos on this machine
-  (`METHOD.md` §7, *STEP worktrees*). A worktree whose STEP is `Done` and a merged STEP branch are
-  cleared with the user, as `prompts/README.md` recipe step 7 says, forcing nothing; a worktree
+- **STEP worktrees and merged STEP branches** — `scripts/check.sh --check-in` names, in the
+  registered repos on this machine, each worktree whose STEP is `Done` or `Abandoned`, each one
+  outside `worktrees/`, each one whose folder is gone, and each STEP branch another branch
+  already holds (`METHOD.md` §7, *STEP worktrees*). It cannot see a branch merged by squash, since
+  no other branch holds its commits. A worktree whose STEP is `Done` and a merged STEP branch are
+  cleared with the user, as `prompts/README.md` recipe step 7 says, forcing nothing; an
+  `Abandoned` STEP's worktree and branch are cleared the same way, with no merge; a worktree
   whose folder is gone is forgotten with `git worktree prune`. A worktree outside `worktrees/`
-  whose STEP is still running moves to `worktrees/step-NNNN/<repo>/`: make the STEP folder first,
-  then run `git worktree move` with that whole destination. The worktrees an agent tool keeps
-  in its own `.claude/worktrees/` are named only, and left to that tool.
+  whose STEP is still running may stay where it is until its STEP closes, or move to
+  `worktrees/step-NNNN/<repo>/` (in mono-repo-for-now, `worktrees/step-NNNN/`): make the folder
+  above it first, since git does not, then run `git worktree move` with that whole destination.
+  The worktrees an agent tool keeps in its own `.claude/worktrees/` are named only, and left to
+  that tool.
 
 ### N.3 — Apply the drift fixes
 

@@ -113,7 +113,8 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
    - Leave the worktrees you already have where they are. Each goes when its STEP closes, and
      `check.sh --check-in` names any left behind, wherever it sits.
    - To clear STEP branches already merged, run this in each repo, putting your trunk's name in
-     place of `<trunk>`. `git branch -d` deletes only a branch whose commits the trunk holds:
+     place of `<trunk>`. `git branch --merged` lists only the branches whose commits the trunk
+     holds:
      ```bash
      for b in $(git branch --merged <trunk> --format='%(refname:short)' | grep '^step-'); do git branch -d "$b"; done
      ```

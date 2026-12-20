@@ -10,9 +10,9 @@
 # the copy's own files, its STEP index included, are the ones read.
 #
 # The second is check 11, which runs only with --check-in. It names what a STEP left behind: a
-# worktree whose STEP is Done, one outside worktrees/, one whose folder is gone, and a step-* branch
-# another branch already contains. It names an agent tool's own .claude/worktrees/ without asking
-# anyone to remove them. Every finding is a warning, so the run still exits 0.
+# worktree whose STEP is Done or Abandoned, one outside worktrees/, one whose folder is gone, and a
+# step-* branch another branch already contains. It names an agent tool's own .claude/worktrees/
+# without asking anyone to remove them. Every finding is a warning, so the run still exits 0.
 #
 # The temporary folder's name holds a space, because real workspaces often have one.
 
@@ -135,6 +135,7 @@ g -C "$HUB" worktree add -q "$TOOL" -b tool-branch || bad "could not add the too
 out="$(env -u CI bash "$TOOL/scripts/check.sh" 2>&1)"
 expect_line   "$out" "Throughstone check — $WS" "check.sh from a tool's worktree: the workspace root"
 expect_not_in "$out" "no prompts/STEP-index.md" "check.sh from a tool's worktree: the STEP index"
+[ "$(bash "$TOOL/scripts/status.sh" 2>&1)" = "$main_status" ] || bad "status.sh from a tool's worktree differs from the main checkout"
 
 # --- Check 7: worktrees/ is allowed at the root, and a stray entry is not ----------
 echo "Check 7 with worktrees/ and a stray entry at the root ..."
@@ -147,12 +148,15 @@ rmdir "$WS/stray-thing"
 # --- Check 11: what a STEP left behind --------------------------------------------
 echo "Check 11 with each kind of leftover planted ..."
 add_rows "$WS/prompts/STEP-index.md" "| STEP-2 | Two | | Done | x |
-| STEP-3 | Three | | In progress | x |"
+| STEP-3 | Three | | In progress | x |
+| STEP-7 | Seven | | Abandoned | x |"
 # Outside the place: a worktree of the prompts repo inside Code/.
 g -C "$WS/prompts" worktree add -q "$WS/Code/elsewhere" -b step-0003-three || bad "could not add the outside worktree"
 # Gone: a worktree whose folder was deleted by hand.
 g -C "$HUB" worktree add -q "$WS/worktrees/step-0004/$SLUG-docs" -b step-0004-four || bad "could not add the gone worktree"
 rm -rf "$WS/worktrees/step-0004"
+# Abandoned: a worktree in its place whose STEP was dropped.
+g -C "$HUB" worktree add -q "$WS/worktrees/step-0007/$SLUG-docs" -b step-0007-dropped || bad "could not add the abandoned worktree"
 # Merged: a step branch merged into main and checked out nowhere. Not merged: one with its own commit.
 g -C "$HUB" branch step-0005-merged
 g -C "$WT" checkout -q step-0005-merged && echo a > "$WT/merged.txt" && g -C "$WT" add merged.txt \
@@ -177,6 +181,7 @@ status=$?
 sec="$(section "$full" 11)"
 expect_in "$sec" "worktrees/step-0002/$SLUG-docs (step-0002-two): STEP-2 is Done" "check 11: a Done STEP's worktree"
 expect_in "$sec" "Code/elsewhere (step-0003-three): outside worktrees/" "check 11: a worktree outside worktrees/"
+expect_in "$sec" "worktrees/step-0007/$SLUG-docs (step-0007-dropped): STEP-7 is Abandoned" "check 11: an Abandoned STEP's worktree"
 expect_in "$sec" "worktrees/step-0004/$SLUG-docs (step-0004-four): its folder is gone" "check 11: a worktree whose folder is gone"
 merged_line="$(printf '%s\n' "$sec" | grep "Code/$SLUG-docs: step-" || true)"
 expect_in     "$merged_line" "step-0005-merged" "check 11: a merged STEP branch"
