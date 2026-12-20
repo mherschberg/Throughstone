@@ -25,6 +25,9 @@
 #      declares, and every row can be read and has a location — any repo no recorded remote
 #      covers is flagged as a bus-factor risk; warns when the registry declares no layout, when
 #      it holds no rows at all, and when it cannot be read
+#  11. (--check-in only) No STEP worktree or merged STEP branch is left behind — warns on a
+#      worktree whose STEP is Done, one outside worktrees/, one whose folder is gone, and a step-*
+#      branch another branch already contains; names an agent tool's own worktrees and leaves them
 #
 # The registry changes on the rare path — a repo created, adopted or split out — so it is not
 # validated on every run. Pass --check-in; runbooks/check-in.md is what does.
@@ -53,6 +56,24 @@ ROOT="$(cd "$DOCS_DIR/../.." && pwd)"
 # standing: this script never changes the caller directory, and the documented flow runs it
 # from the workspace root. links.sh renders its diagnostics the same way.
 DOCS_REL="Code/$(basename "$DOCS_DIR")"
+# A STEP may work in a linked git worktree of the docs hub (METHOD.md §7, "STEP worktrees"). When
+# the hub is a repository of its own, two folders up from such a copy is worktrees/, not the
+# workspace. The workspace is then the folder two above the hub's main checkout, which holds the
+# shared git directory as its .git, and the hub's path is printed as where this copy really sits.
+# A mono-repo worktree is a whole copy of the workspace, so two folders up is already right there.
+# A copy outside that workspace keeps the two-folders-up root; a check-in run from the main checkout
+# names it as a worktree outside worktrees/. status.sh and links.sh find the root the same way.
+if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]; then
+  hub_git="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-dir)" && pwd -P; } 2>/dev/null )"
+  hub_common="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
+  if [ -n "$hub_common" ] && [ "$hub_git" != "$hub_common" ] && [ "$(basename "$hub_common")" = ".git" ]; then
+    main_root="$(cd "$(dirname "$hub_common")/../.." && pwd -P)"
+    docs_phys="$(cd "$DOCS_DIR" && pwd -P)"
+    case "$docs_phys" in
+      "$main_root"/*) ROOT="$main_root"; DOCS_REL="${docs_phys#"$main_root"/}" ;;
+    esac
+  fi
+fi
 # Authoritative project state is split between the workspace-root STEP index and docs-hub
 # registries/templates. Keep those assumptions centralized so each check reads the same files.
 INDEX="$ROOT/prompts/STEP-index.md"
@@ -311,10 +332,11 @@ if [ -n "${CI:-}" ]; then
 elif [ -e "$ROOT/.git" ]; then
   pass "workspace root is itself a repo — hygiene rule relaxed; skipping"
 else
-  # Allowed root entries are per-machine pointers, repo containers, and transient prompt intake.
+  # Allowed root entries are per-machine pointers, repo containers, transient prompt intake, and
+  # the per-machine folder for STEP worktrees (METHOD.md §7).
   # One list element per entry: `Upcoming Prompts` holds a space, and a list joined on spaces
   # cannot tell that entry from two entries called `Upcoming` and `Prompts`.
-  allow=(CLAUDE.md AGENTS.md init.sh doctor.sh .git .gitignore .gitattributes .DS_Store .claude .throughstone Code prompts "Upcoming Prompts")
+  allow=(CLAUDE.md AGENTS.md init.sh doctor.sh .git .gitignore .gitattributes .DS_Store .claude .throughstone Code prompts "Upcoming Prompts" worktrees)
   # A registered repo may sit at any path inside the workspace and is never made to move
   # (METHOD.md §7), so the root entry a row's location: points into is expected here too — the
   # project put it there deliberately and the registry is where it said so. Only the head of the
@@ -697,6 +719,157 @@ if [ "$CHECK_IN" -eq 1 ]; then
   fi
 else
   hdr "10. Repo registry ($DOCS_REL/registries/repos.yml)"
+  pass "skipped — run with --check-in (this check belongs to the periodic check-in)"
+fi
+
+# --- 11. STEP worktrees and merged STEP branches (--check-in only) ------------
+# A STEP may work in git worktrees, one folder per STEP under worktrees/ at the workspace root
+# (METHOD.md §7, "STEP worktrees"), and its close-out removes them and deletes its merged branch
+# (prompts/README.md, recipe step 7). This check finds what was left behind. It asks git, in every
+# repo the registry lists, for each worktree that repo has, wherever it sits, and for its local
+# step-* branches. It only warns: removing anything is the close-out, done with the user.
+if [ "$CHECK_IN" -eq 1 ]; then
+  hdr "11. STEP worktrees and merged STEP branches"
+  if ! command -v git >/dev/null 2>&1; then
+    pass "skipped — git is not on PATH"
+  elif [ ! -r "$REPOS_REGISTRY" ]; then
+    pass "skipped — no readable $DOCS_REL/registries/repos.yml to list the repos (check 10 reports why)"
+  else
+    # The place belongs to the main checkout. Run from a mono-repo worktree, ROOT is that worktree:
+    # its .git is a file, and the shared git directory it names sits in the main checkout.
+    ws_main="$(cd "$ROOT" && pwd -P)"
+    if [ -f "$ROOT/.git" ]; then
+      wt_common="$( { cd "$ROOT" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
+      if [ -n "$wt_common" ] && [ "$(basename "$wt_common")" = ".git" ]; then
+        ws_main="$(dirname "$wt_common")"
+      fi
+    fi
+    place="$ws_main/worktrees"
+    # STEP number and status for every STEP row the status check reads: a row at the left margin
+    # under a header row with a Status column.
+    step_status=""
+    if [ -f "$INDEX" ]; then
+      step_status="$(awk -F'|' '
+        function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+        $0 !~ /^[[:space:]]*\|/ { st = 0; next }
+        {
+          ishdr = 0
+          for (i = 1; i <= NF; i++) if (trim($i) == "Status") { st = i; ishdr = 1 }
+          if (ishdr || !st) next
+          if ($0 ~ /^\|[[:space:]]*STEP-[0-9]+[[:space:]]*\|/) {
+            n = trim($2); sub(/^STEP-/, "", n)
+            print (n + 0) "\t" trim($st)
+          }
+        }
+      ' "$INDEX")"
+    fi
+    # Every row's location:, comment lines skipped as check 10 skips them.
+    reg_locs="$(awk '
+      function val(t) { sub(/^[^:]*:[[:space:]]*"?/, "", t); sub(/"?[[:space:]]*$/, "", t); return t }
+      /^[[:space:]]*#/ { next }
+      /^[[:space:]]*location:/ { print val($0) }
+    ' "$REPOS_REGISTRY")"
+    wt_found=""
+    tool_found=""
+    merged_found=""
+    asked=0
+    seen="|"
+    while IFS= read -r loc; do
+      [ -n "$loc" ] || continue
+      dir="$ROOT/$loc"
+      [ -d "$dir" ] || continue
+      # Only a row that is a repository of its own is asked. A mono row other than "." is a folder
+      # inside the root repository, whose own row asks for it, and a folder that is not a checkout
+      # would otherwise answer for whatever repository happens to contain the workspace.
+      [ -z "$(git -C "$dir" rev-parse --show-prefix 2>/dev/null || echo no)" ] || continue
+      common="$( { cd "$dir" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
+      [ -n "$common" ] || continue
+      case "$seen" in *"|$common|"*) continue ;; esac
+      seen="$seen$common|"
+      asked=$((asked + 1))
+      repo="${loc%/}"
+      list="$(git -C "$dir" worktree list --porcelain 2>/dev/null)"
+      # One "path<TAB>branch" line per worktree, the main checkout (always listed first) left out.
+      wts="$(printf '%s\n\n' "$list" | awk '
+        /^worktree / { p = substr($0, 10); b = ""; next }
+        /^branch /   { b = substr($0, 8); sub(/^refs\/heads\//, "", b); next }
+        /^$/         { if (p != "") { n++; if (n > 1) print p "\t" b }; p = ""; b = "" }
+      ')"
+      while IFS="$(printf '\t')" read -r wpath wbranch; do
+        [ -n "$wpath" ] || continue
+        gone=0
+        if [ -d "$wpath" ]; then wphys="$(cd "$wpath" && pwd -P)"; else gone=1; wphys="$wpath"; fi
+        shown="${wphys#"$ws_main"/}"
+        # An agent tool keeps its own worktrees as folders directly inside a .claude/worktrees/
+        # folder. Such a worktree is named and left to that tool, its folder gone or not. The path
+        # is judged from the workspace, so a workspace that itself sits under such a folder, or a
+        # STEP worktree made inside a tool worktree, is still judged as a STEP worktree.
+        tool_rest=""
+        case "$shown" in
+          .claude/worktrees/*)   tool_rest="${shown#.claude/worktrees/}" ;;
+          */.claude/worktrees/*) tool_rest="${shown##*/.claude/worktrees/}" ;;
+        esac
+        if [ -n "$tool_rest" ] && [ "${tool_rest#*/}" = "$tool_rest" ]; then
+          tool_found="$tool_found${tool_found:+;} $shown${wbranch:+ ($wbranch)}"
+          [ "$gone" -eq 0 ] || tool_found="$tool_found (folder gone)"
+          continue
+        fi
+        if [ "$gone" -eq 1 ]; then
+          wt_found="$wt_found$shown${wbranch:+ ($wbranch)}: its folder is gone; run git -C \"$repo\" worktree prune|"
+          continue
+        fi
+        why=""
+        case "$wphys" in "$place"/*) ;; *) why="outside worktrees/" ;; esac
+        case "$wbranch" in
+          step-[0-9]*)
+            num="${wbranch#step-}"; num="${num%%[!0-9]*}"
+            stat="$(printf '%s\n' "$step_status" | awk -F'\t' -v n="$((10#$num))" '$1 == n { print $2; exit }')"
+            [ "$stat" = "Done" ] && why="${why:+$why; }STEP-$((10#$num)) is Done"
+            ;;
+        esac
+        [ -z "$why" ] || wt_found="$wt_found$shown${wbranch:+ ($wbranch)}: $why|"
+      done <<EOF
+$wts
+EOF
+      # A step-* branch no worktree has checked out, whose last commit another branch, local or
+      # remote-tracking and not itself a STEP branch, already contains: nothing on it would be lost.
+      # Only refs are asked, so a detached HEAD holding the commits never counts.
+      # Asking which branches contain it needs no trunk name, so repos with different trunks are
+      # read alike. A branch merged by squash is not seen, since no other branch holds its commits.
+      used="$(printf '%s\n' "$list" | awk '/^branch refs\/heads\// { sub(/^branch refs\/heads\//, ""); print }')"
+      merged=""
+      for b in $(git -C "$dir" for-each-ref --format='%(refname:short)' 'refs/heads/step-*' 2>/dev/null); do
+        if printf '%s\n' "$used" | grep -qxF "$b"; then continue; fi
+        holder="$(git -C "$dir" for-each-ref --contains "$b" --format='%(refname:short)' refs/heads refs/remotes 2>/dev/null \
+          | grep -v -e '^step-' -e '/step-' | head -n 1)"
+        [ -z "$holder" ] || merged="$merged $b"
+      done
+      [ -z "$merged" ] || merged_found="$merged_found$repo:$merged|"
+    done <<EOF
+$reg_locs
+EOF
+
+    if [ -n "$wt_found" ]; then
+      warn "worktree(s) to close out:"
+      printf '%s' "$wt_found" | tr '|' '\n' | while IFS= read -r line; do printf '         %s\n' "$line"; done
+      hint "for a STEP that is Done, run its close-out (prompts/README.md, recipe step 7): commit what is left, then git worktree remove <path> and git branch -d <branch>, never forcing either; git refuses when something would be lost, and that goes to the user. A worktree whose STEP is still running moves: make worktrees/step-NNNN/ first, then git worktree move <path> <workspace>/worktrees/step-NNNN/<repo>, naming the whole destination. See $DOCS_REL/METHOD.md §7."
+    fi
+    if [ -n "$merged_found" ]; then
+      warn "merged STEP branch(es) to delete:"
+      printf '%s' "$merged_found" | tr '|' '\n' | while IFS= read -r line; do printf '         %s\n' "$line"; done
+      hint "delete each with git -C <repo> branch -d <branch>. Another branch already holds every commit on it, and git refuses one that holds anything more."
+    fi
+    if [ -n "$tool_found" ]; then
+      pass "worktree(s) an agent tool made in its own .claude/worktrees/, left to that tool:$tool_found"
+    fi
+    if [ "$asked" -eq 0 ]; then
+      pass "no repo in $DOCS_REL/registries/repos.yml is a git checkout under $ROOT — nothing to ask"
+    elif [ -z "$wt_found" ] && [ -z "$merged_found" ]; then
+      pass "no leftover STEP worktree or merged STEP branch in $asked repo(s)"
+    fi
+  fi
+else
+  hdr "11. STEP worktrees and merged STEP branches"
   pass "skipped — run with --check-in (this check belongs to the periodic check-in)"
 fi
 

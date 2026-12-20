@@ -24,6 +24,19 @@ fi
 
 DOCS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$(cd "$DOCS_DIR/../.." && pwd)"
+# From a linked git worktree of a docs hub that is a repository of its own, the workspace is the
+# one above the hub's main checkout. check.sh finds the root the same way, and its comment says why.
+if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]; then
+  hub_git="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-dir)" && pwd -P; } 2>/dev/null )"
+  hub_common="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
+  if [ -n "$hub_common" ] && [ "$hub_git" != "$hub_common" ] && [ "$(basename "$hub_common")" = ".git" ]; then
+    main_root="$(cd "$(dirname "$hub_common")/../.." && pwd -P)"
+    docs_phys="$(cd "$DOCS_DIR" && pwd -P)"
+    case "$docs_phys" in
+      "$main_root"/*) ROOT="$main_root" ;;
+    esac
+  fi
+fi
 
 if ! command -v python3 >/dev/null 2>&1; then
   echo "links.sh: python3 is required to parse Markdown links" >&2

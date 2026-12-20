@@ -574,6 +574,7 @@ tests/check-docs-and-templates.sh
 tests/check-nothing-to-inspect.sh
 tests/check-repo-registry.sh
 tests/check-root-hygiene.sh
+tests/check-step-worktrees.sh
 tests/coding-standards-lists.sh
 tests/doc-contract.sh
 tests/doctor-dispatcher.sh

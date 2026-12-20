@@ -31,6 +31,21 @@ ROOT="$(cd "$DOCS_DIR/../.." && pwd)"
 # the reader, not the tool"). Paths already at the workspace root — prompts/, Upcoming Prompts/ —
 # are written bare; anything inside the docs hub carries this prefix.
 DOCS_REL="Code/$(basename "$DOCS_DIR")"
+# From a linked git worktree of a docs hub that is a repository of its own, the workspace is the
+# one above the hub's main checkout. check.sh finds the root the same way, and its comment says why.
+# The prefix stays the main checkout's hub: what this script prints is advice to act on, and the
+# per-machine steps it names, such as setup-workspace.sh, belong to the main checkout.
+if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]; then
+  hub_git="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-dir)" && pwd -P; } 2>/dev/null )"
+  hub_common="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
+  if [ -n "$hub_common" ] && [ "$hub_git" != "$hub_common" ] && [ "$(basename "$hub_common")" = ".git" ]; then
+    main_root="$(cd "$(dirname "$hub_common")/../.." && pwd -P)"
+    docs_phys="$(cd "$DOCS_DIR" && pwd -P)"
+    case "$docs_phys" in
+      "$main_root"/*) ROOT="$main_root" ;;
+    esac
+  fi
+fi
 
 # File assumptions: the docs hub sits at Code/<project>-docs/, while the runtime
 # STEP index lives at the project root in prompts/STEP-index.md.
