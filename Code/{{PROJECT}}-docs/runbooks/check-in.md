@@ -66,7 +66,7 @@ substep otherwise checks by hand, and its output names each check. Note every `[
 Then start from the docs. Note each claim an architecture doc makes that the code no longer
 bears out (a stale doc) in the report's *Architecture docs vs. code* section, and any row of
 `architecture/README.md`'s index that disagrees with the docs actually present (a row per doc).
-Then check the four areas below, noting what you find in each one's section. Each ends with what
+Then check the five areas below, noting what you find in each one's section. Each ends with what
 to do about a finding: that is N.3's work. In N.2, note the finding and do nothing else.
 
 **The repo registry.** `scripts/check.sh --check-in` makes three mechanical checks on
@@ -118,6 +118,14 @@ entry for no row at all, so every repo in the project goes back through the regi
 - **Docstrings** — spot-check that docstrings describe what the code *now does*, not what it
   was first written to do. A docstring that lies is worse than none; fix it in place (a doc
   fix, not a bug STEP).
+- **STEP worktrees and merged STEP branches** — `scripts/check.sh --check-in` names every
+  worktree and STEP branch a STEP left behind in the registered repos on this machine
+  (`METHOD.md` §7, *STEP worktrees*). A worktree whose STEP is `Done` and a merged STEP branch are
+  cleared with the user, as `prompts/README.md` recipe step 7 says, forcing nothing; a worktree
+  whose folder is gone is forgotten with `git worktree prune`. A worktree outside `worktrees/`
+  whose STEP is still running moves to `worktrees/step-NNNN/<repo>/`: make the STEP folder first,
+  then run `git worktree move` with that whole destination. The worktrees an agent tool keeps
+  in its own `.claude/worktrees/` are named only, and left to that tool.
 
 ### N.3 — Apply the drift fixes
 
@@ -131,8 +139,8 @@ report's *Disagreements* section. Apply everything else, and fill in each findin
 - **Code that drifted from a still-correct doc** → **don't "fix" the doc to bless the drift.**
   File it as a bug / follow-up STEP.
 - **A `check.sh` `[FAIL]`** gets fixed. A `[WARN]` gets a decision rather than a reflex fix.
-- **The repo registry, repo READMEs, interface contracts and docstrings** → as each area in N.2
-  says.
+- **The repo registry, repo READMEs, interface contracts, docstrings, and STEP worktrees and
+  branches** → as each area in N.2 says.
 
 Then re-run `check.sh --check-in`. A `[FAIL]` still there gets fixed, and a new `[WARN]` gets a
 decision. The remote check runs only once the `layout:` line is in.
@@ -225,5 +233,5 @@ turn that into a STEP number or a date and write it into `overview.md`'s
 `<!-- NEXT-CHECK-IN: … -->` line, replacing whatever is there, and write the same STEP number or
 date into the report's Summary. If they don't answer, don't invent a date: leave the line as it
 is, say in the Summary that the next one isn't scheduled yet, and tell them it is still waiting
-on them. Then merge the check-in's branch into the trunk and check out the trunk, as every STEP's
+on them. Then merge the check-in's branch into the trunk and clear it away, as every STEP's
 close does (`prompts/README.md`, recipe step 7).

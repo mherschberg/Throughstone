@@ -314,7 +314,8 @@ the ADRs), not in any one tool's memory or conversation. In particular an agent 
 - **Read the index first and warn on overlap** (§4) before starting a STEP.
 - **Edit only its own rows** in shared table files (§5).
 - Use its own `step-NNNN` branch (§1), so parallel agents — including ones in separate git
-  worktrees — never collide in the working tree.
+  worktrees — never collide in the working tree. Worktrees go in `worktrees/step-NNNN/`, as
+  `METHOD.md` §7 (*STEP worktrees*) says.
 
 > **Worktrees isolate code, not the number reservation.** The reservation race (§2) is
 > refereed by `git push` being rejected, which only happens between **independent clones

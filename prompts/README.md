@@ -102,7 +102,8 @@ teammate will need later.
 > substeps instead of authoring normal substep prompts; still stop for approval before running
 > the runbook or session.
 > Substep execution requires an explicit substep command such as **"run substep 6.1"**.
-> Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much
+> Read both values in root `.throughstone/local-user.md` (the main checkout's, when you work in a
+> worktree): **Experience level** sets how much
 > technical background you can assume, **Communication style** sets how much reasoning comes
 > with a decision. If the file is missing or either value isn't one of the listed answers,
 > ask the two local-profile
@@ -118,7 +119,10 @@ teammate will need later.
    Ask clarifying questions where the planned work, dependencies, repo ownership, or order
    are uncertain. When there are real alternatives, present appropriate options with pros
    and cons and let the user choose or adjust. Work the STEP on a branch named
-   `step-NNNN-short-name` (the same name in every repo it touches).
+   `step-NNNN-short-name` (the same name in every repo it touches). Working it in git worktrees,
+   so it can run beside other STEPs, is optional. If you do, put one worktree for each repo it
+   touches in `worktrees/step-NNNN/`, as `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*)
+   says.
    If `Code/{{PROJECT}}-docs/overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line reads `on`,
    also judge whether this STEP changes what a user sees or does, and tell the user which way you
    went; they can overrule you. If it does, agree its **acceptance criteria** with them: numbered
@@ -194,7 +198,21 @@ teammate will need later.
    Conventions.)
    (STEP-1's review is the Cross-Cutting Review; a Check-in STEP is its own review.)
    Then merge the STEP's branch into the trunk in every repo it touched (by PR, if that is how
-   your project merges) and check out the trunk, where the next STEP starts. Then tell the user
+   your project merges). Merge in the main checkout, checking out the trunk there first if the
+   STEP was worked in it; never check out the trunk inside a worktree. Then clear the STEP away
+   in each repo, forcing nothing:
+   - **Its worktree, if it had one.** Run `git status --ignored` in it and ask the user about
+     anything listed that can't be rebuilt, such as a `.env` or a local database, because removing
+     a worktree deletes its ignored files without asking. Then, from the main checkout, run
+     `git worktree remove` on it. Git refuses while the worktree holds uncommitted changes or
+     untracked files: show those to the user, and never use `--force`. A worktree an agent tool
+     made for itself is left to that tool.
+   - **Its branch.** `git branch -d step-NNNN-short-name`. Git refuses a branch holding commits
+     the trunk lacks, as after a squash merge: show the user what is on it, and delete it with
+     `-D` only on their yes. Branches on the remote follow your host's own settings.
+
+   Then delete the empty `worktrees/step-NNNN/` folder. The main checkout is on the trunk, where
+   the next STEP starts. Then tell the user
    the next action via the next-action resolver (`Code/{{PROJECT}}-docs/METHOD.md` §10) — and
    say so as well if a **Check-in STEP** is due, which is a proposal beside the next action
    rather than the next action itself (§10 rule 7).

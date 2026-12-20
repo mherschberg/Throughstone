@@ -71,6 +71,19 @@ any project built with it.
   as a **Proposed** ADR naming its owner, who accepts it, even if you ask for it to be set now.
   Before, it landed **Accepted** on your word alone, so it read as settled to any agent working in
   that code. An existing project gets it with the upgrade, if it is still adopting.
+- **STEP worktrees get one place, and a STEP's close-out clears them away.** Agents often run
+  STEPs side by side in git worktrees, but the method named no place for them and its close-out
+  never removed them, so worktrees, merged STEP branches and their build output piled up on the
+  user's disk. Now a STEP worked in worktrees keeps them in `worktrees/step-NNNN/` at the workspace
+  root, a folder that is never committed, and its close-out removes each worktree and deletes the
+  merged branch, forcing neither: whatever git refuses goes to the user. `check.sh --check-in`
+  names what is left in every registered repo: a worktree whose STEP is Done, one outside
+  `worktrees/`, one whose folder is gone, and a merged STEP branch. `check.sh`, `status.sh` and
+  `links.sh` now find the workspace when they run from a worktree of the docs hub. The method also
+  says to keep build output in ignored folders, share heavy dependencies between copies, give each
+  copy its own Compose name and ports, run one heavy job at a time, and have run scripts stop what
+  they start. An existing project gets it with the upgrade; worktrees it already has stay where
+  they are until their STEP closes.
 
 ## [2.1.0] - 2026-12-13
 

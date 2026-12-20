@@ -102,6 +102,22 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
      rewrite its substep table from the list at the top of the new `runbooks/check-in.md`.
    - Pull `runbooks/splitting-repos.md` too: a split is now run substep by substep the same way.
 
+3. **STEP worktrees.** To give STEP worktrees one place and have each STEP's close-out clear them:
+   - Pull `scripts/check.sh`, `scripts/status.sh` and `scripts/links.sh`, and copy the new
+     `templates/worktrees-readme.md`, filling in the `PROJECT` placeholder as the 2.0 section's
+     step 1 says.
+   - Pull these as one review-required group: `METHOD.md`, `AGENTS.md`,
+     `runbooks/collaboration.md`, `runbooks/check-in.md` and `coding-standards/shell.md`, and
+     `prompts/README.md`. Steps 1 and 2 already pull some of them; take this step's changes in the
+     same review.
+   - Leave the worktrees you already have where they are. Each goes when its STEP closes, and
+     `check.sh --check-in` names any left behind, wherever it sits.
+   - To clear STEP branches already merged, run this in each repo, putting your trunk's name in
+     place of `<trunk>`. `git branch -d` deletes only a branch whose commits the trunk holds:
+     ```bash
+     for b in $(git branch --merged <trunk> --format='%(refname:short)' | grep '^step-'); do git branch -d "$b"; done
+     ```
+
 ### 2.1 migration
 
 This section says only what to do. What changed, and why, is in this release's section of
