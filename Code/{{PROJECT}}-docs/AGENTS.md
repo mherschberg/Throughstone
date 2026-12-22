@@ -169,8 +169,9 @@ It covers later contributor onboarding; initial project bootstrap still starts f
 
 **Workspace-root hygiene (multi-repo):** the workspace root should contain only per-machine
 pointers and config (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.throughstone/`), the root helper
-(`doctor.sh`), the repo folders (`Code/*`, `prompts/`), and the `Upcoming Prompts/` working
-folder (scratch for the in-flight STEP). If you create
+(`doctor.sh`), the repo folders (`Code/*`, `prompts/`), the `Upcoming Prompts/` working
+folder (scratch for the in-flight STEP), and `worktrees/`, where STEPs worked in git worktrees
+keep them (`Code/{{PROJECT}}-docs/METHOD.md` §7). If you create
 or find any *other* file at the workspace root, **ask whether it belongs in a repo** —
 durable content almost always belongs in `Code/{{PROJECT}}-docs/`. In mono-repo-for-now the root
 is itself a repo, so this rule does not apply there.

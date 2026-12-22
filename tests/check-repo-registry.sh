@@ -98,7 +98,7 @@ doctor() {
   DOC_STATUS=$?
   # The heading names the registry file by a path that carries the project slug, so the
   # assertions read the section body only: a refutation must not match the path in a heading.
-  SEC="$(printf '%s\n' "$DOC_OUT" | awk '/^10\. Repo registry/ { f = 1; next } f && /^Summary$/ { exit } f')"
+  SEC="$(printf '%s\n' "$DOC_OUT" | awk '/^10\. Repo registry/ { f = 1; next } f && (/^Summary$/ || /^[0-9]+\. /) { exit } f')"
   case "$DOC_OUT" in
     *"10. Repo registry"*) ;;
     *) bad "the doctor printed no check 10 section at all (args: ${*:-none})" ;;
