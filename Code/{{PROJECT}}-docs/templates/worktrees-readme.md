@@ -8,8 +8,8 @@ the main checkout. See `Code/{{PROJECT}}-docs/METHOD.md` §7.
   mono-repo project the folder is itself the STEP's worktree.
 - Nothing in this folder is committed: the `.gitignore` beside this file ignores all of it. The
   work inside each worktree is committed to its STEP branch as usual.
-- When a STEP closes, its folder is removed, once its work is committed and its branch is merged
-  or pushed. Run `git worktree list` in a repo to see every worktree it has.
+- When a STEP closes, its folder is removed. Run `git worktree list` in a repo to see every
+  worktree it has.
 - Remove a worktree with `git worktree remove`, never by deleting its folder. Deleting the folder
   throws away anything not yet committed, and git keeps the branch marked as in use.
 - A tool run from the repo root (a test runner, linter, bundler or file watcher) should skip this

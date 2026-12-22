@@ -430,7 +430,7 @@ one into the other.
 - **`Upcoming Prompts/` is a workspace folder, not generally a repo** — it's scratch space
   for the STEP in flight, un-versioned until the STEP completes and is moved into
   `prompts/`. (You *can* make it a repo if you want in-flight work versioned; most don't.)
-  It's the one allowed working folder at the workspace root (see §7 hygiene).
+  It's an allowed working folder at the workspace root (see §7 hygiene).
 
 ### Authoring and revising a STEP
 A STEP's **PLAN and all its substep prompts are written together in a single chat** — that
@@ -624,10 +624,11 @@ versioned (the root is not a repo). `Code/{{PROJECT}}-docs/scripts/setup-workspa
 pointers and `doctor.sh` on each developer's machine, and each developer sets up their own
 profile (`ONBOARDING.md` §3).
 
-**Workspace-root hygiene:** besides the per-machine files above, the repo folders, and
-the `Upcoming Prompts/` working folder, no other file should sit at the workspace root (the
-one-time `init.sh` may linger there until you delete it post-bootstrap — that's expected). If
-any *other* file appears, ask whether it belongs in a repo (usually the docs hub) and move it.
+**Workspace-root hygiene:** besides the per-machine files above, the repo folders, the
+`Upcoming Prompts/` working folder and `worktrees/` (*STEP worktrees*, below), no other file
+should sit at the workspace root (the one-time `init.sh` may linger there until you delete it
+post-bootstrap — that's expected). If any *other* file appears, ask whether it belongs in a repo
+(usually the docs hub) and move it.
 
 **Path conventions in docs.** A shell command and a path you merely name are written
 differently. Writing one as the other is how an instruction becomes a dead end.
@@ -723,12 +724,13 @@ branch, is just as valid.
   mono-repo-for-now, `<workspace>/worktrees/step-NNNN`). Ignored files don't come along: bring a
   `.env` across by hand, never committing it.
 - **The main checkouts stay on the trunk** while STEPs run in worktrees. Numbers are reserved
-  (`runbooks/collaboration.md` §2) and branches merged there, since git checks a branch out in
-  only one place at a time.
+  (`runbooks/collaboration.md` §2), `prompts/STEP-index.md` is edited and branches are merged
+  there, since git checks a branch out in only one place at a time. `./doctor.sh` at the
+  workspace root reads the main checkouts: run `./doctor.sh status` there, and to check a
+  docs-hub worktree run that copy's own `scripts/doctor.sh check`.
 - **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
   `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
-  `Upcoming Prompts/` and no `.throughstone/` at all, and removing a worktree deletes its ignored
-  files without asking.
+  `Upcoming Prompts/` and no root `.throughstone/`.
 - **A worktree your agent tool made.** If your tool opened you in a worktree of its own, such as
   one in `.claude/worktrees/`, work there for that repo, make no second copy, and leave removing
   it to the tool.
@@ -739,12 +741,12 @@ branch, is just as valid.
   `TF_PLUGIN_CACHE_DIR`), or a copy-on-write copy of the main checkout's folder where the file
   system supports one.
 - **Two copies running at once.** Docker Compose names a project after its compose file's `name:`
-  line or, without one, the folder the file is in, which is the same in every copy except at the
-  top of a mono-repo worktree. Copies with the same name share containers and volumes: a
-  `docker compose down -v` in one deletes the other's data. Give each copy its own name
-  (`COMPOSE_PROJECT_NAME`, or `docker compose -p`) and its own ports. Start a heavy run, such as an
-  image build, an end-to-end suite or an emulator, only once the last one has finished: two at
-  once can run the machine out of memory.
+  line or, without one, the folder the file is in, so two copies usually get the same name.
+  Copies with the same name share containers and volumes: a `docker compose down -v` in one
+  deletes the other's data. Give each copy its own name (`COMPOSE_PROJECT_NAME`, or
+  `docker compose -p`) and its own ports. Start a heavy run, such as an image build, an end-to-end
+  suite or an emulator, only once the last one has finished: two at once can run the machine out
+  of memory.
 - **Tools that walk the repo.** In mono-repo-for-now `worktrees/` sits inside the repository, so a
   test runner, linter, bundler or file watcher run from its root walks into every worktree. Add
   `worktrees/` to that tool's ignore list.

@@ -37,9 +37,10 @@ step-NNNN-short-name        e.g. step-0042-payment-webhooks
   one logical STEP stays recognizable across repos.
 - This holds **even when you're solo.** It costs nothing alone and means the workflow is
   identical the day a second contributor arrives — no mode switch.
-- PR gates, how the branch merges, and when it is deleted are **standard practice** — the method
-  only fixes the name, the cross-repo consistency, and that the branch merges into the trunk when
-  its STEP closes (`prompts/README.md`, step 7 of "Recipe: adding a new STEP").
+- PR gates, how the branch merges, and when it is deleted on the remote are **standard
+  practice** — the method only fixes the name, the cross-repo consistency, and that the branch
+  merges into the trunk and is deleted on your machine when its STEP closes
+  (`prompts/README.md`, step 7 of "Recipe: adding a new STEP").
 
 ## 2. Reserving a STEP number (the one hard rule)
 STEP numbers are **global and never reset** (`METHOD.md` §1, §8). `prompts/` is project-wide —
@@ -322,7 +323,8 @@ the ADRs), not in any one tool's memory or conversation. In particular an agent 
 > sharing a remote**. Git worktrees share one clone (one `.git`, one set of refs) and can't
 > both check out the shared trunk (where the reserve commit lands) at once, so
 > there's no push/reject between them. Worktree
-> agents get working-tree isolation for *code*, but to reserve a STEP number an agent should
-> work from its **own clone of the repository §2 names**, with the shared remote.
+> agents get working-tree isolation for *code*; to reserve a STEP number an agent works in the
+> main checkout of the repository §2 names, which stays on the trunk (`METHOD.md` §7, *STEP
+> worktrees*), one agent at a time.
 
 A fresh agent picks up wherever the files are; no shared conversation is needed.

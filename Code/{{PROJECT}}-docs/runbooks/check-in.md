@@ -129,7 +129,8 @@ entry for no row at all, so every repo in the project goes back through the regi
   whose folder is gone is forgotten with `git worktree prune`. A worktree outside `worktrees/`
   whose STEP is still running may stay where it is until its STEP closes, or move to
   `worktrees/step-NNNN/<repo>/` (in mono-repo-for-now, `worktrees/step-NNNN/`): make the folder
-  above it first, since git does not, then run `git worktree move` with that whole destination.
+  above it first, since git does not (if `worktrees/` is not there yet, make it as `METHOD.md` §7
+  says, with its `.gitignore`), then run `git worktree move` with that whole destination.
   The worktrees an agent tool keeps in its own `.claude/worktrees/` are named only, and left to
   that tool.
 

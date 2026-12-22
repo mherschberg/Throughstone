@@ -107,14 +107,17 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
      `templates/worktrees-readme.md`, filling in the `PROJECT` placeholder as the 2.0 section's
      step 1 says.
    - Pull these as one review-required group: `METHOD.md`, `AGENTS.md`,
-     `runbooks/collaboration.md`, `runbooks/check-in.md` and `coding-standards/shell.md`, and
-     `prompts/README.md`. Steps 1 and 2 already pull some of them; take this step's changes in the
-     same review.
+     `runbooks/collaboration.md`, `runbooks/check-in.md`, `coding-standards/shell.md` if you kept
+     it, and `prompts/README.md`. Steps 1 and 2 already pull some of them; take this step's
+     changes in the same review. Fill in the placeholders as the 2.0 section's step 1 says:
+     `runbooks/collaboration.md` holds `TRUNK_BRANCH` as well as `PROJECT`.
    - Leave the worktrees you already have where they are. Each goes when its STEP closes, and
      `check.sh --check-in` names any left behind, wherever it sits.
-   - To clear STEP branches already merged, run this in each repo, putting your trunk's name in
-     place of `<trunk>`. `git branch --merged` lists only the branches whose commits the trunk
-     holds:
+   - To clear STEP branches already merged, run this in each repo's main checkout, on the trunk
+     or on this upgrade's branch, putting your trunk's name in place of `<trunk>`.
+     `git branch --merged` lists only the branches whose commits the trunk holds. Git still
+     refuses one a worktree has checked out, or whose remote branch lacks a commit; leave those
+     to the next check-in:
      ```bash
      for b in $(git branch --merged <trunk> --format='%(refname:short)' | grep '^step-'); do git branch -d "$b"; done
      ```

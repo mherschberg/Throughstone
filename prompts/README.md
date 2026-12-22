@@ -120,9 +120,8 @@ teammate will need later.
    are uncertain. When there are real alternatives, present appropriate options with pros
    and cons and let the user choose or adjust. Work the STEP on a branch named
    `step-NNNN-short-name` (the same name in every repo it touches). Working it in git worktrees,
-   so it can run beside other STEPs, is optional. If you do, put one worktree for each repo it
-   touches in `worktrees/step-NNNN/`, as `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*)
-   says.
+   so it can run beside other STEPs, is optional. If you do,
+   `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*) says where they go.
    If `Code/{{PROJECT}}-docs/overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line reads `on`,
    also judge whether this STEP changes what a user sees or does, and tell the user which way you
    went; they can overrule you. If it does, agree its **acceptance criteria** with them: numbered
@@ -198,23 +197,25 @@ teammate will need later.
    Conventions.)
    (STEP-1's review is the Cross-Cutting Review; a Check-in STEP is its own review.)
    Then merge the STEP's branch into the trunk in every repo it touched (by PR, if that is how
-   your project merges). Merge in the main checkout, checking out the trunk there first if the
-   STEP was worked in it; never check out the trunk inside a worktree. Then clear the STEP away
-   in each repo, forcing nothing:
+   your project merges). Merge in the main checkout (after a PR merge, pull the trunk there
+   instead), checking out the trunk there first if the STEP was worked in it; never check out
+   the trunk inside a worktree. Then clear the STEP away in each repo, forcing nothing:
    - **Its worktree, if it had one.** Run `git status --ignored` in it and ask the user about
      anything listed that can't be rebuilt, such as a `.env` or a local database, because removing
      a worktree deletes its ignored files without asking. Then, from the main checkout, run
      `git worktree remove` on it. Git refuses while the worktree holds uncommitted changes or
      untracked files: show those to the user, and never use `--force`. A worktree an agent tool
-     made for itself is left to that tool.
+     made for itself is left to that tool, and its branch with it: git deletes no branch that a
+     worktree still has checked out, even with `-D`.
    - **Its branch.** In the main checkout, on the trunk, run `git branch -d step-NNNN-short-name`.
      Git deletes it only when its commits are also on the remote branch it tracks or, if it
-     tracks none, on the trunk; so it refuses a local-only branch after a squash merge. If git
-     refuses, show the user what is on the branch, and delete it with `-D` only on their yes.
+     tracks none or that branch is gone, on the trunk; so after a squash merge it refuses a
+     branch that was never pushed or whose remote branch was deleted. If git refuses, show the
+     user what is on the branch, and delete it with `-D` only on their yes.
      Branches on the remote follow your host's own settings.
 
-   Then delete the empty `worktrees/step-NNNN/` folder. The main checkout is on the trunk, where
-   the next STEP starts. Then tell the user
+   Then delete the `worktrees/step-NNNN/` folder if one is left, now empty. The main checkout is
+   on the trunk, where the next STEP starts. Then tell the user
    the next action via the next-action resolver (`Code/{{PROJECT}}-docs/METHOD.md` §10) — and
    say so as well if a **Check-in STEP** is due, which is a proposal beside the next action
    rather than the next action itself (§10 rule 7).

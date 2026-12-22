@@ -80,10 +80,11 @@ any project built with it.
   names what is left in every registered repo: a worktree whose STEP is Done or Abandoned, one
   outside `worktrees/`, one whose folder is gone, and a merged STEP branch. `check.sh`,
   `status.sh` and `links.sh` now find the workspace when they run from a worktree of the docs
-  hub. The method also says to keep build output in ignored folders, share heavy dependencies
-  between copies, give each copy its own Compose name and ports, run one heavy job at a time, and
-  have run scripts stop what they start. An existing project gets it with the upgrade; worktrees
-  it already has stay where they are until their STEP closes.
+  hub that sits inside the workspace, and `links.sh` no longer fails on an agent tool's own
+  worktree inside the docs hub. The method also says to keep build output in ignored folders,
+  share heavy dependencies between copies, give each copy its own Compose name and ports, run one
+  heavy job at a time, and have run scripts stop what they start. An existing project gets it
+  with the upgrade; worktrees it already has stay where they are until their STEP closes.
 
 ## [2.1.0] - 2026-12-13
 
