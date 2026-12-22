@@ -3,10 +3,12 @@
 # links.sh — read-only stale-link checker for durable Throughstone documentation.
 #
 # Scope is intentionally narrow: root pointer/readme/artifact-tour files and durable docs-hub Markdown.
-# It skips prompts/, Upcoming Prompts/, templates/, inputs/, app repos, links outside the local
-# workspace, and all external URLs so the result stays useful as a cheap check-in/CI guard
-# instead of becoming a noisy site crawler. inputs/ holds imported documents, which are kept as
-# they arrived, so a broken link inside one is not something anyone may fix.
+# It skips prompts/, Upcoming Prompts/, templates/, inputs/, a tool's .claude/worktrees/, app
+# repos, links outside the local workspace, and all external URLs so the result stays useful as a
+# cheap check-in/CI guard instead of becoming a noisy site crawler. inputs/ holds imported
+# documents, which are kept as they arrived, so a broken link inside one is not something anyone
+# may fix. A tool's worktree inside the docs hub is a second copy of the hub, which its own run
+# checks.
 #
 # Usage:  from anywhere — Code/<project>-docs/scripts/links.sh
 # Exit:   non-zero if any scoped Markdown link fails, such as one to a missing local path or anchor.
@@ -77,7 +79,7 @@ def scoped_markdown_files():
         candidate = root / name
         if candidate.is_file():
             files.append(candidate)
-    skipped_dirs = (docs_dir / "templates", docs_dir / "inputs")
+    skipped_dirs = (docs_dir / "templates", docs_dir / "inputs", docs_dir / ".claude" / "worktrees")
     for candidate in sorted(docs_dir.rglob("*.md")):
         if not any(skipped in candidate.parents for skipped in skipped_dirs):
             files.append(candidate)
@@ -430,7 +432,7 @@ print(f"Throughstone links — {root}")
 print()
 print("Scope:")
 print("  root AGENTS.md / CLAUDE.md / README.md / ARTIFACT-TRAIL.md when present")
-print(f"  {rel(docs_dir)}/**/*.md except templates/ and inputs/")
+print(f"  {rel(docs_dir)}/**/*.md except templates/, inputs/ and .claude/worktrees/")
 print("  prompts/, Upcoming Prompts/, app repos, external URLs, and paths outside the workspace are skipped")
 print()
 

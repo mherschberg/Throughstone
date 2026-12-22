@@ -115,9 +115,13 @@ expect_not_in "$out" "no prompts/STEP-index.md" "check.sh from the worktree: the
 expect_in     "$(section "$out" 7)" "only the expected pointers" "check.sh from the worktree: worktrees/ at the root"
 expect_in     "$out" "worktrees/step-0002/$SLUG-docs/architecture/99-planted.md" "check.sh from the worktree: a finding names the copy it read"
 
-# status.sh prints advice to act on, so it names the main checkout's hub even from a worktree.
+# status.sh prints advice to act on, so it reads and names the main checkout's hub even from a
+# worktree whose own overview.md says something else.
 main_status="$(bash "$HUB/scripts/status.sh" 2>&1)"
+sed -i.bak 's/PROJECT-STATUS: not-started/PROJECT-STATUS: retcon/' "$WT/overview.md" && rm -f "$WT/overview.md.bak"
+grep -q 'PROJECT-STATUS: retcon' "$WT/overview.md" || bad "could not change the worktree copy's overview.md"
 wt_status="$(bash "$WT/scripts/status.sh" 2>&1)"
+g -C "$WT" checkout -q -- overview.md
 [ "$main_status" = "$wt_status" ] || {
   bad "status.sh from the worktree differs from the main checkout"
   diff <(printf '%s\n' "$main_status") <(printf '%s\n' "$wt_status") | sed 's/^/    | /' >&2
@@ -136,6 +140,7 @@ out="$(env -u CI bash "$TOOL/scripts/check.sh" 2>&1)"
 expect_line   "$out" "Throughstone check — $WS" "check.sh from a tool's worktree: the workspace root"
 expect_not_in "$out" "no prompts/STEP-index.md" "check.sh from a tool's worktree: the STEP index"
 [ "$(bash "$TOOL/scripts/status.sh" 2>&1)" = "$main_status" ] || bad "status.sh from a tool's worktree differs from the main checkout"
+expect_in "$(bash "$HUB/scripts/links.sh" 2>&1)" "0 fail(s)" "links.sh from the main checkout with a tool's worktree in the hub"
 
 # --- Check 7: worktrees/ is allowed at the root, and a stray entry is not ----------
 echo "Check 7 with worktrees/ and a stray entry at the root ..."
@@ -149,7 +154,8 @@ rmdir "$WS/stray-thing"
 echo "Check 11 with each kind of leftover planted ..."
 add_rows "$WS/prompts/STEP-index.md" "| STEP-2 | Two | | Done | x |
 | STEP-3 | Three | | In progress | x |
-| STEP-7 | Seven | | Abandoned | x |"
+| STEP-7 | Seven | | Abandoned | x |
+| STEP-9 | Nine | | Done | x |"
 # Outside the place: a worktree of the prompts repo inside Code/.
 g -C "$WS/prompts" worktree add -q "$WS/Code/elsewhere" -b step-0003-three || bad "could not add the outside worktree"
 # Gone: a worktree whose folder was deleted by hand.
@@ -165,6 +171,8 @@ g -C "$HUB" merge -q --no-ff step-0005-merged -m "merge step-0005" || bad "could
 g -C "$HUB" branch step-0006-open step-0005-merged
 g -C "$WT" checkout -q step-0006-open && echo b > "$WT/open.txt" && g -C "$WT" add open.txt \
   && g -C "$WT" commit -qm open && g -C "$WT" checkout -q step-0002-two
+# Pushed: the remote-tracking branch of the same name holds it, which is not a merge.
+g -C "$HUB" update-ref refs/remotes/origin/step-0006-open step-0006-open
 
 # A STEP worktree made inside a tool's worktree is still a STEP worktree, outside worktrees/.
 g -C "$WS/prompts" worktree add -q "$TOOL/nested-step" -b step-0009-nested || bad "could not add the nested worktree"
@@ -181,6 +189,7 @@ status=$?
 sec="$(section "$full" 11)"
 expect_in "$sec" "worktrees/step-0002/$SLUG-docs (step-0002-two): STEP-2 is Done" "check 11: a Done STEP's worktree"
 expect_in "$sec" "Code/elsewhere (step-0003-three): outside worktrees/" "check 11: a worktree outside worktrees/"
+expect_not_in "$sec" "STEP-3 is" "check 11: a running STEP's status is not a reason"
 expect_in "$sec" "worktrees/step-0007/$SLUG-docs (step-0007-dropped): STEP-7 is Abandoned" "check 11: an Abandoned STEP's worktree"
 expect_in "$sec" "worktrees/step-0004/$SLUG-docs (step-0004-four): its folder is gone" "check 11: a worktree whose folder is gone"
 merged_line="$(printf '%s\n' "$sec" | grep "Code/$SLUG-docs: step-" || true)"
@@ -190,12 +199,12 @@ expect_not_in "$merged_line" "step-0002-two" "check 11: a STEP branch a worktree
 tool_line="$(printf '%s\n' "$sec" | grep -F '[PASS] worktree(s) an agent tool' || true)"
 expect_in     "$tool_line" "[PASS]" "check 11: a tool's own worktree is named, not warned about"
 expect_in     "$tool_line" ".claude/worktrees/tool-x (tool-branch)" "check 11: a tool's own worktree is named"
-expect_not_in "$tool_line" "remove" "check 11: no one is told to remove a tool's own worktree"
 expect_in     "$tool_line" ".claude/worktrees/tool-gone (tool-gone-branch) (folder gone)" "check 11: a tool's worktree whose folder is gone is still the tool's"
 expect_not_in "$tool_line" "nested-step" "check 11: a STEP worktree inside a tool's worktree is not the tool's"
-expect_in     "$sec" "Code/$SLUG-docs/.claude/worktrees/tool-x/nested-step (step-0009-nested): outside worktrees/" "check 11: a STEP worktree inside a tool's worktree"
+expect_in     "$sec" "Code/$SLUG-docs/.claude/worktrees/tool-x/nested-step (step-0009-nested): outside worktrees/; STEP-9 is Done" "check 11: a STEP worktree inside a tool's worktree"
 close_list="$(printf '%s\n' "$sec" | awk '/to close out:/ { f = 1; next } f && /→ fix:/ { exit } f')"
 expect_not_in "$close_list" "tool-gone" "check 11: a tool's worktree whose folder is gone is not sent to close-out"
+expect_not_in "$close_list" "tool-x (tool-branch)" "check 11: a tool's own worktree is not sent to close-out"
 expect_not_in "$sec" "step-0008-wip" "check 11: a STEP branch only a detached HEAD holds"
 [ "$status" -eq 0 ] || bad "check.sh --check-in exited $status with only warnings to report"
 
@@ -239,8 +248,12 @@ add_rows "$MWT/prompts/STEP-index.md" "| STEP-2 | Two | | Bogus | x |"
 out="$(env -u CI bash "$MWT/Code/$SLUG-docs/scripts/check.sh" 2>&1)"
 expect_in     "$out" 'STEP-2 -> "Bogus"' "mono: check.sh in the worktree reads the branch's STEP index"
 expect_not_in "$(env -u CI bash "$MWS/Code/$SLUG-docs/scripts/check.sh" 2>&1)" "Bogus" "mono: the main checkout keeps its own STEP index"
-expect_not_in "$(section "$(env -u CI bash "$MWT/Code/$SLUG-docs/scripts/check.sh" --check-in 2>&1)" 11)" \
-  "outside worktrees/" "mono: the place is the main checkout's worktrees/, run from a worktree"
+g -C "$MWS" worktree add -q "$MWS/.claude/worktrees/tool-m" -b tool-m-branch || bad "could not add the mono tool worktree"
+sec="$(section "$(env -u CI bash "$MWT/Code/$SLUG-docs/scripts/check.sh" --check-in 2>&1)" 11)"
+expect_in "$sec" "no leftover STEP worktree or merged STEP branch in 1 repo(s)" "mono: a running STEP's worktree in the main checkout's worktrees/ is not named, run from that worktree"
+expect_in "$sec" "left to that tool: .claude/worktrees/tool-m (tool-m-branch)" "mono: a tool's own worktree at the root is named"
+expect_line "$(bash "$MWT/Code/$SLUG-docs/scripts/status.sh" 2>&1)" "Throughstone status — $MWT" "mono: status.sh in the worktree takes the worktree as the workspace"
+expect_line "$(bash "$MWT/Code/$SLUG-docs/scripts/links.sh" 2>&1)" "Throughstone links — $MWT" "mono: links.sh in the worktree takes the worktree as the workspace"
 
 if [ "$failures" -gt 0 ]; then
   echo "check-step-worktrees: $failures failure(s)"

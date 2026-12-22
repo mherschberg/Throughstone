@@ -746,8 +746,8 @@ if [ "$CHECK_IN" -eq 1 ]; then
       fi
     fi
     place="$ws_main/worktrees"
-    # STEP number and status for every STEP row the status check reads: a row at the left margin
-    # under a header row with a Status column.
+    # STEP number and status for every STEP row at the left margin under a header row with a
+    # Status column. The status check also reads an indented row; this does not.
     step_status=""
     if [ -f "$INDEX" ]; then
       step_status="$(awk -F'|' '
@@ -764,10 +764,9 @@ if [ "$CHECK_IN" -eq 1 ]; then
         }
       ' "$INDEX")"
     fi
-    # Every row's location:, comment lines skipped as check 10 skips them.
+    # Every row's location:.
     reg_locs="$(awk '
       function val(t) { sub(/^[^:]*:[[:space:]]*"?/, "", t); sub(/"?[[:space:]]*$/, "", t); return t }
-      /^[[:space:]]*#/ { next }
       /^[[:space:]]*location:/ { print val($0) }
     ' "$REPOS_REGISTRY")"
     wt_found=""
@@ -778,7 +777,6 @@ if [ "$CHECK_IN" -eq 1 ]; then
     while IFS= read -r loc; do
       [ -n "$loc" ] || continue
       dir="$ROOT/$loc"
-      [ -d "$dir" ] || continue
       # Only a row that is a repository of its own is asked. A mono row other than "." is a folder
       # inside the root repository, whose own row asks for it, and a folder that is not a checkout
       # would otherwise answer for whatever repository happens to contain the workspace.

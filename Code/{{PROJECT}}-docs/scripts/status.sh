@@ -33,8 +33,8 @@ ROOT="$(cd "$DOCS_DIR/../.." && pwd)"
 DOCS_REL="Code/$(basename "$DOCS_DIR")"
 # From a linked git worktree of a docs hub that is a repository of its own, the workspace is the
 # one above the hub's main checkout. check.sh finds the root the same way, and its comment says why.
-# The prefix stays the main checkout's hub: what this script prints is advice to act on, and the
-# per-machine steps it names, such as setup-workspace.sh, belong to the main checkout.
+# The hub read and named is the main checkout's: what this script prints is advice to act on, and
+# the per-machine steps it names, such as setup-workspace.sh, belong to the main checkout.
 if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]; then
   hub_git="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-dir)" && pwd -P; } 2>/dev/null )"
   hub_common="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
@@ -42,7 +42,7 @@ if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]
     main_root="$(cd "$(dirname "$hub_common")/../.." && pwd -P)"
     docs_phys="$(cd "$DOCS_DIR" && pwd -P)"
     case "$docs_phys" in
-      "$main_root"/*) ROOT="$main_root"; DOCS_REL="${hub_common%/.git}"; DOCS_REL="${DOCS_REL#"$main_root"/}" ;;
+      "$main_root"/*) ROOT="$main_root"; DOCS_DIR="${hub_common%/.git}"; DOCS_REL="${DOCS_DIR#"$main_root"/}" ;;
     esac
   fi
 fi
