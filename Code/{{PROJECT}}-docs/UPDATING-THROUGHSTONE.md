@@ -122,6 +122,10 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
      for b in $(git branch --merged <trunk> --format='%(refname:short)' | grep '^step-'); do git branch -d "$b"; done
      ```
 
+4. **This guide.** Take the new `UPDATING-THROUGHSTONE.md` too, filling in the `PROJECT` placeholder
+   as the 2.0 section's step 1 says. It holds the tags to make before and after an upgrade, and
+   what to do if you skip a later release.
+
 ### 2.1 migration
 
 This section says only what to do. What changed, and why, is in this release's section of
