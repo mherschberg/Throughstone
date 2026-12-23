@@ -269,6 +269,7 @@ your-project/                    ← workspace shell (per-machine, not a repo)
 ├── doctor.sh                    ← small wrapper that runs the status/check/links helpers
 ├── prompts/                     ← [repo] prompts/STEP-index.md roadmap + archived STEP plans/prompts
 ├── Upcoming Prompts/            ← scratch for the in-flight STEP (not a repo)
+├── worktrees/                   ← git worktrees for STEPs, if you use them (not a repo)
 └── Code/
     └── {{PROJECT}}-docs/         ← [repo] the docs hub — almost all durable content:
         ├── AGENTS.md            ← canonical agent context
@@ -527,9 +528,11 @@ Antigravity, or another tool. Throughstone is just files, prompts, scripts, and 
 your project folder. As long as your tool can read the workspace, edit files, and follow
 `AGENTS.md` or `CLAUDE.md`, it can participate.
 
-If your IDE has its own rule system, keep using it for local preferences. Treat Throughstone's
-docs as the project source of truth: the agent should read the canonical context, follow the
-STEP plan, and update the architecture docs and ADRs when decisions change.
+If your IDE has its own rule system, keep standing rules for your agents out of it, so that every
+tool can read them: the project's go in the docs hub's `rules.md`, and your own in your
+`.throughstone/local-user.md`. Treat Throughstone's docs as the project source of truth: the agent
+should read the canonical context, follow the STEP plan, and update the architecture docs and ADRs
+when decisions change.
 
 ### How is Throughstone different from other AI coding projects?
 

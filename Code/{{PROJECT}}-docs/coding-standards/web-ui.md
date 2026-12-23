@@ -21,9 +21,9 @@
 [MDN](https://developer.mozilla.org/) for HTML and CSS; and web.dev's
 [Core Web Vitals](https://web.dev/articles/vitals) for performance. Lint styles with
 **[Stylelint](https://stylelint.io/)**, lint JSX with
-**[eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y)** where React is
-used, and test with **[axe-core](https://github.com/dequelabs/axe-core)**. Pin them in CI so the
-standard is enforced, not just documented.
+**[eslint-plugin-jsx-a11y-x](https://github.com/eslint-community/eslint-plugin-jsx-a11y-x)** where
+React is used, and test with **[axe-core](https://github.com/dequelabs/axe-core)**. Pin them in CI
+so the standard is enforced, not just documented.
 
 ## Accessibility target
 - **WCAG 2.2 Level AA**, unless the UI / Design System architecture doc records another target.
@@ -220,10 +220,11 @@ standard is enforced, not just documented.
   plus `declaration-no-important`, `selector-max-id: 0`, and `max-nesting-depth: 3`. With
   Tailwind, let its at-rules (`@theme`, `@apply`, `@utility`, `@custom-variant`, `@source`)
   through `at-rule-no-unknown`'s `ignoreAtRules`. Let Prettier format CSS and HTML.
-- **JSX:** eslint-plugin-jsx-a11y's `recommended` config (`jsxA11y.flatConfigs.recommended`). For
-  other frameworks, use their equivalent — eslint-plugin-vuejs-accessibility for Vue,
-  angular-eslint's `templateAccessibility` config for Angular — and don't ignore Svelte's
-  built-in accessibility warnings.
+- **JSX:** eslint-plugin-jsx-a11y-x's `recommended` config (`jsxA11yX.configs.recommended`). It is
+  the ESLint community's fork of eslint-plugin-jsx-a11y, which doesn't support ESLint 10, the only
+  release line ESLint still supports. For other frameworks, use their equivalent —
+  eslint-plugin-vuejs-accessibility for Vue, angular-eslint's `templateAccessibility` config for
+  Angular — and don't ignore Svelte's built-in accessibility warnings.
 
 ## Testing
 - **Automated accessibility checks:** run axe-core in component tests and in end-to-end tests
