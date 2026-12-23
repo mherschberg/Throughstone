@@ -275,6 +275,8 @@ your-project/                    ← workspace shell (per-machine, not a repo)
         ├── METHOD.md            ← the methodology — read this
         ├── BOOTSTRAP-PROMPT.md  ← the kickoff prompt
         ├── overview.md          ← your project brief (the kickoff drafts it with you)
+        ├── rules.md             ← the project's standing rules, read every session
+        ├── notes.md             ← open work and notes that aren't a STEP, a rule or a risk
         ├── inputs/              ← documents you provide (specs, designs, research) — sessions read these
         ├── templates/           ← architecture docs, sessions, ADRs, STEP plans, READMEs
         ├── architecture/  adr/  coding-standards/  registries/  runbooks/
@@ -377,6 +379,8 @@ folder of the one repo. The core files include:
   architecture/design docs, UI mockups, research); the kickoff and architecture sessions read
   and build on them.
 - `METHOD.md` and `AGENTS.md` — the process and agent instructions.
+- `rules.md` — the project's standing rules, which every session reads and the check-in prunes.
+- `notes.md` — open work and notes that aren't a STEP, a rule or a risk.
 - `prompts/STEP-index.md` — the roadmap of planned work.
 - `architecture/` — living architecture documents.
 - `adr/` — architecture decision records.
@@ -492,10 +496,11 @@ the same source of truth.
 You can change it. For a one-off exception, tell the AI agent what you want to do differently
 for that task.
 
-For a lasting change, update the Throughstone process files: `METHOD.md`, the docs hub's
-`AGENTS.md`, templates, runbooks, coding standards, or related project docs. You can do this
-by hand or by telling the agent to modify those files. Once changed, future agents can read
-and follow the updated process from disk instead of relying on chat memory.
+A standing rule for your agents goes in the docs hub's `rules.md`. For a lasting change to the
+process itself, update the Throughstone process files: `METHOD.md`, the docs hub's `AGENTS.md`,
+templates, runbooks, coding standards, or related project docs. You can do this by hand or by
+telling the agent to modify those files. Once changed, future agents can read and follow the
+updated process from disk instead of relying on chat memory.
 
 That flexibility cuts both ways: changing the process can be useful, but it can also weaken
 the guardrails that make Throughstone valuable. Treat major process changes like project
