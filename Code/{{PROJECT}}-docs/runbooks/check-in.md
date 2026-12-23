@@ -25,8 +25,8 @@ It's easy to get so in the weeds that things get missed, like doc drift, securit
 regression testing, etc. The check-in STEP prevents too much debt from accumulating unnoticed.
 
 This is a **review + verification** STEP: it writes no new features — it fixes docs, files bugs,
-proves the tests pass, and may make a small corrective code or test fix to clear a failure it
-found.
+proves the tests pass, and may make a small corrective code or test fix to clear a failing test
+(N.7). Code that has drifted from a doc is filed, never fixed here.
 
 ## Comparing the docs and the code  *(substeps N.1–N.3)*
 
@@ -52,16 +52,25 @@ architecture doc vs. the terms the code now uses.
 
 ### N.1 — Code against still-correct docs  *(notes only)*
 
+**Do not read N.2's notes**, wherever they are, if that pass has already run.
+
 Start from the code. Find where it diverges from a decision the doc still gets *right*, and note
 each one in the report's *Code vs. still-correct docs* section. Such a finding becomes a bug or
 follow-up STEP in N.3, never a doc edit that blesses the drift.
 
 ### N.2 — Docs against code  *(notes only)*
 
+**Do not open the check-in report, and do not read N.1's notes, until your own notes are
+complete.** The report holds N.1's notes. Keep yours in a file of their own in the main checkout's
+`Upcoming Prompts/`, under the report's section names, and copy them into the report only when
+this pass is finished. Every "note … in the report's section" below means that file until then.
+
 **Start with the mechanical pass.** From the workspace root, run
 `Code/{{PROJECT}}-docs/scripts/check.sh --check-in` — it catches the *structural* drift this
-substep otherwise checks by hand, and its output names each check. Note every `[FAIL]` and
-`[WARN]` in the report's *Mechanical pass* section, registry ones included.
+substep otherwise checks by hand, and its output names each check. If the check-in is worked in a
+worktree, run that copy's own `scripts/check.sh --check-in` instead: the workspace root's reads
+the trunk's docs. Note every `[FAIL]` and `[WARN]` in the report's *Mechanical pass* section,
+registry ones included.
 
 Then start from the docs. Note each claim an architecture doc makes that the code no longer
 bears out (a stale doc) in the report's *Architecture docs vs. code* section, and any row of
@@ -97,7 +106,8 @@ never by editing either side by hand. An Architecture Overview with no Repos sec
 entry for no row at all, so every repo in the project goes back through the registration.
 
 - **Repo READMEs** — sweep each `registries/repos.yml` row present on this machine, and let its
-  README decide which case applies.
+  README decide which case applies. Leave out the docs hub's row and `prompts/`: their READMEs are
+  Throughstone's own, an upgrade replaces them, and they take no added section.
   **Stamped from `templates/repo-readme-template.md`** (`runbooks/register-repo.md` step 2 says
   how that is recognised) — review the whole file: the **Overview** still describes what the repo
   *is*, the **Setup / Running / Testing** steps still work from a clean checkout, and any
@@ -143,14 +153,14 @@ report's *Disagreements* section. Apply everything else, and fill in each findin
 - **A stale doc** → **fix the doc** and bump its Version Log (`METHOD.md` §6); if a real decision
   was made in code but never recorded, **write an ADR** (`templates/adr-template.md`) and update
   the doc to match.
-- **Code that drifted from a still-correct doc** → **don't "fix" the doc to bless the drift.**
-  File it as a bug / follow-up STEP.
+- **Code that drifted from a still-correct doc** → **don't "fix" the doc to bless the drift**, and
+  don't fix the code here either. File it as a bug / follow-up STEP, however small.
 - **A `check.sh` `[FAIL]`** gets fixed. A `[WARN]` gets a decision rather than a reflex fix.
 - **The repo registry, repo READMEs, interface contracts, docstrings, and STEP worktrees and
   branches** → as each area in N.2 says.
 
-Then re-run `check.sh --check-in`. A `[FAIL]` still there gets fixed, and a new `[WARN]` gets a
-decision. The remote check runs only once the `layout:` line is in.
+Then re-run `check.sh --check-in`, the copy N.2 ran. A `[FAIL]` still there gets fixed, and a new
+`[WARN]` gets a decision. The remote check runs only once the `layout:` line is in.
 
 ## N.4 — Conditional coverage and the security-review gate
 
@@ -210,7 +220,9 @@ whose severity is no longer acceptable.
   check-in, and flag any project rule added there, since it belongs in `rules.md`. Ask the user
   whether rules have piled up anywhere else, such as a tool's memory; if so, run
   `runbooks/gather-agent-rules.md`. List what fails in the check-in report with a recommendation;
-  change, move or remove a rule only on the user's yes.
+  change, move or remove a rule only on the user's yes. A rule you move keeps its date and whose
+  message it was where those are known; otherwise it gets today's date and "confirmed at
+  check-in".
 - **Coding standards** — ask the user whether any need a review, and review the ones they name
   against the current stack and code.
 - **Notes** — go through `notes.md` with the user: remove what's done or no longer wanted, and
@@ -224,10 +236,11 @@ whose severity is no longer acceptable.
   important outcome in the check-in report.
 - Any failure is a finding for this check-in — fix it here if small, or file it as a bug
   STEP if not.
-- Run any periodic audit or rotation the project's docs attach to the check-in, such as the
-  dependency audit (`runbooks/dependency-supply-chain.md` Parts 2–3) or the secrets rotation
-  (`runbooks/secrets-rotation.md` Part 1), and record each one's result in the report, or name it
-  as not run.
+- Ask the user which periodic audits or rotations to run with this check-in: the dependency audit
+  (`runbooks/dependency-supply-chain.md` Parts 2–3), the secrets rotation
+  (`runbooks/secrets-rotation.md` Part 1), and any the project's own docs add. Run the ones they
+  choose and record each one's result in the report; name the others as not run. What an audit
+  finds in code or CI is filed as a bug or follow-up STEP, not fixed here.
 
 ## N.8 — Close-out
 Fill in the report's Carry-Forward and Summary. Then apply any doc fixes still outstanding

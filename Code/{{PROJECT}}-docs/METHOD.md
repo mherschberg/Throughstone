@@ -472,7 +472,8 @@ lists them, and each is run by its own substep command like any other STEP's.
 **When the next one is due is recorded, not calculated.** `overview.md` carries
 `<!-- NEXT-CHECK-IN: … -->`, holding either a STEP number (`STEP-45`) or a date (`2026-11-15`).
 `scripts/status.sh` reports it as due once that point is reached, and keeps saying so until
-someone moves it. Whoever schedules a check-in writes the line — the planning session as it lays
+someone moves it. A STEP number means *due once the project gets to that STEP*: for a check-in
+right after STEP-10, write `STEP-11`. It need not be the number of a check-in's own row. Whoever schedules a check-in writes the line — the planning session as it lays
 out a phase, the check-in itself as it closes, or the user at any time. **The user answers in
 whatever terms suit them** (*"in about three STEPs"*, *"after the launch"*, *"remind me in
 November"*); the agent turns that into a STEP number or a date and writes it. A missing or
@@ -727,7 +728,7 @@ branch, is just as valid.
   (`runbooks/collaboration.md` §2), `prompts/STEP-index.md` is edited and branches are merged
   there, since git checks a branch out in only one place at a time. `./doctor.sh` at the
   workspace root reads the main checkouts: run `./doctor.sh status` there, and to check a
-  docs-hub worktree run that copy's own `scripts/doctor.sh check`.
+  docs-hub worktree run that copy's own `scripts/doctor.sh check` and `scripts/doctor.sh links`.
 - **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
   `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
   `Upcoming Prompts/` and no root `.throughstone/`.

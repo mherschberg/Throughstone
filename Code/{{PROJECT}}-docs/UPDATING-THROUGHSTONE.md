@@ -77,15 +77,18 @@ not fail the check.
 This section says only what to do. What changed, and why, is in this release's section of
 Throughstone's `CHANGELOG.md`. It starts from 2.1.
 
+In every file you copy or merge in from the scaffold, fill in the placeholders setup filled in
+when your project was made: `PROJECT`, `PROJECT_DESCRIPTION` and `TRUNK_BRANCH`, each written in
+double braces, become your project's slug, its one-line description and its trunk branch. Your
+current copies show the values. `./doctor.sh check` doesn't catch one left in.
+
 1. **Where agent rules and notes live.** To give your agents' standing rules a home that every
    session reads and the check-in prunes, and loose work and notes a home of their own:
-   - Copy `rules.md` and `notes.md` from the scaffold into your docs hub, and fill in the `PROJECT`
-     placeholder in each, as the 2.0 section's step 1 says.
+   - Copy `rules.md` and `notes.md` from the scaffold into your docs hub.
    - Pull these as one review-required group: `AGENTS.md`, `METHOD.md`, `BOOTSTRAP-PROMPT.md`,
-     `ONBOARDING.md`, `README.md`, `runbooks/README.md`, `runbooks/check-in.md`,
-     `runbooks/gather-agent-rules.md` and `templates/reports/check-in-report-template.md`. If you
-     are adopting an existing codebase and haven't landed the baseline, take `RETCON-PROMPT.md`
-     too.
+     `ONBOARDING.md`, `README.md`, `RETCON-PROMPT.md`, `runbooks/README.md`,
+     `runbooks/check-in.md`, `runbooks/gather-agent-rules.md` and
+     `templates/reports/check-in-report-template.md`.
    - Then have your agent follow `runbooks/gather-agent-rules.md` once. It asks where your agents'
      rules live today, sorts what it finds, and moves only what you confirm. Until you run it,
      rules your agents keep elsewhere still work, but no check-in sees them.
@@ -93,26 +96,28 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
 2. **The check-in runs one substep at a time.** It now has eight substeps, each started by its own
    substep command, in place of two run together by *"run the check-in"*:
    - If a Check-in STEP is `In progress`, finish it before you upgrade: its PLAN names the old two
-     substeps, which this release's runbook no longer has.
+     substeps, which this release's runbook no longer has. Any other STEP in progress doesn't
+     block the upgrade: ask the user whether it waits, and leave its PLAN and prompts as they are.
    - Step 1 already pulls `runbooks/check-in.md`, `runbooks/README.md`, `METHOD.md`, `AGENTS.md`
      and the check-in report template. Pull `scripts/status.sh`, `prompts/README.md`,
-     `templates/step-plan-template.md` and `templates/planning-session.md` in the same
-     review-required group.
+     `runbooks/register-repo.md`, `templates/step-plan-template.md` and
+     `templates/planning-session.md` in the same review-required group.
    - If a Check-in STEP is `Planned` and its PLAN is already written in `Upcoming Prompts/`,
      rewrite its substep table from the list at the top of the new `runbooks/check-in.md`.
-   - Pull `runbooks/splitting-repos.md` too: a split is now run substep by substep the same way.
+   - Pull `runbooks/splitting-repos.md` too: splitting a code repo in two is now run substep by
+     substep the same way.
 
 3. **STEP worktrees.** To give STEP worktrees one place and have each STEP's close-out clear them:
-   - Pull `scripts/check.sh`, `scripts/status.sh` and `scripts/links.sh`, and copy the new
-     `templates/worktrees-readme.md`, filling in the `PROJECT` placeholder as the 2.0 section's
-     step 1 says.
+   - Pull `scripts/check.sh`, `scripts/status.sh`, `scripts/links.sh` and
+     `scripts/setup-workspace.sh`, and copy the new `templates/worktrees-readme.md`.
    - Pull these as one review-required group: `METHOD.md`, `AGENTS.md`,
      `runbooks/collaboration.md`, `runbooks/check-in.md`, `coding-standards/shell.md` if you kept
      it, and `prompts/README.md`. Steps 1 and 2 already pull some of them; take this step's
-     changes in the same review. Fill in the placeholders as the 2.0 section's step 1 says:
-     `runbooks/collaboration.md` holds `TRUNK_BRANCH` as well as `PROJECT`.
+     changes in the same review.
    - Leave the worktrees you already have where they are. Each goes when its STEP closes, and
-     `check.sh --check-in` names any left behind, wherever it sits.
+     `check.sh --check-in` names any left behind, wherever it sits. One whose STEP is already
+     `Done` can go now, as the new `prompts/README.md` recipe step 7 says, or wait for the next
+     check-in.
    - To clear STEP branches already merged, run this in each repo's main checkout, on the trunk
      or on this upgrade's branch, putting your trunk's name in place of `<trunk>`.
      `git branch --merged` lists only the branches whose commits the trunk holds. Git still
@@ -122,9 +127,8 @@ Throughstone's `CHANGELOG.md`. It starts from 2.1.
      for b in $(git branch --merged <trunk> --format='%(refname:short)' | grep '^step-'); do git branch -d "$b"; done
      ```
 
-4. **This guide.** Take the new `UPDATING-THROUGHSTONE.md` too, filling in the `PROJECT` placeholder
-   as the 2.0 section's step 1 says. It holds the tags to make before and after an upgrade, and
-   what to do if you skip a later release.
+4. **This guide.** Take the new `UPDATING-THROUGHSTONE.md` too. It holds the tags to make before
+   and after an upgrade, and what to do if you skip a later release.
 
 ### 2.1 migration
 
@@ -1076,8 +1080,9 @@ Only apply when all of these are true:
   result
 - all files in the required update group are included
 
-Tag first: before the upgrade branch is created, tag the trunk branch in each affected repo, with
-the release you are upgrading to and today's date, and push the tag when you push the branch:
+Reserve, tag, then branch. If §7 makes the upgrade a STEP, reserve its number on the trunk first.
+Then, before the upgrade branch is created, tag the trunk branch in each affected repo, with the
+release you are upgrading to and today's date, and push the tag when you push the branch:
 
 ```bash
 git tag -a pre-upgrade-Throughstone-<release>-<YYYY-MM-DD> -m "Before the Throughstone <release> upgrade" <trunk>
