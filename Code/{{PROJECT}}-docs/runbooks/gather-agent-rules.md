@@ -23,16 +23,18 @@ charge of every move: nothing is moved, rewritten or removed without the user's 
      agent drew for itself is an agent note, even when it reads like a rule.
    - **Work and notes to keep** → `notes.md`: open work, supporting material, or a scratch idea
      the user wants kept.
-   - **Agent note** → stays where it is, out of both rule files.
+   - **Agent note** → stays where it is, out of both rule files. One written into `AGENTS.md`,
+     `METHOD.md` or `prompts/README.md` does not stay: an upgrade replaces those files. Offer to
+     move it to `notes.md` or drop it, and remove a heading the move leaves empty.
    - **Stale** → drop, but first take out any line that still applies and sort it on its own.
 
    Merge duplicates by topic, check whether the target file already holds the rule, and flag
    expired windows.
 3. **The user confirms the sort group by group,** and can move any single entry. Show each rule
    in the wording it will have: what it covers, what it doesn't, and why.
-4. **Write what the user confirmed.** A rule gets today's date, "confirmed at upgrade" or
-   "confirmed at adoption" as its source, and "until changed" unless the user names an end;
-   don't make up the original dates. Add the work and notes to keep to `notes.md`, dated the
-   same way.
+4. **Write what the user confirmed.** A rule keeps its date and whose message it was where its
+   entry gives them. Where it doesn't, the rule gets today's date and "confirmed at upgrade" or
+   "confirmed at adoption" as its source: don't make up an original date. It holds "until changed"
+   unless the user names an end. Add the work and notes to keep to `notes.md`, dated the same way.
 5. **Offer to remove the moved entries from where they came from.** Do it only on a yes: a tool's
    memory and an adopted repo's own files are not this project's to clean up unasked.

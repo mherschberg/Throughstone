@@ -31,9 +31,14 @@ any project built with it.
   where the two disagree. The check-in report follows the substeps, with new sections for the
   `check.sh --check-in` results, the repo registry and those disagreements, and `./doctor.sh
   status` gives a check-in the same advice as any other STEP. The runbook also drops text that
-  repeated `check.sh`'s messages and the security-review triggers. A repository split, whose
-  runbook also said to run it whole with *"run the split"*, is now run substep by substep too. An
-  existing project gets it with the upgrade; finish a check-in that's under way first.
+  repeated `check.sh`'s messages and the security-review triggers. Code a check-in finds has
+  drifted from a doc is now always filed as a bug or follow-up STEP; the only code a check-in
+  changes is a small fix to clear a failing test. It asks which periodic audits to run instead of
+  choosing, and it no longer adds a `## Role in <project>` section to the docs hub's README or
+  `prompts/README.md`, which are Throughstone's own files. Splitting one code repo in two, whose
+  runbook also said to run it whole with *"run the split"*, is now run substep by substep too;
+  converting a mono-repo-for-now project still runs in one chat, stopping where the runbook marks.
+  An existing project gets it with the upgrade; finish a check-in that's under way first.
 - **An upgrade is tagged before and after.** `UPDATING-THROUGHSTONE.md` now has the agent tag the
   trunk branch of each repo an upgrade touches, before the upgrade branch is created
   (`pre-upgrade-Throughstone-<release>-<YYYY-MM-DD>`) and again once the upgrade has merged

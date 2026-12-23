@@ -14,7 +14,7 @@
 
 | Reviewed | Finding | Action |
 |----------|---------|--------|
-| {{docs/repos}} | {{none / summary}} | {{bug STEP filed / fixed here}} |
+| {{docs/repos}} | {{none / summary}} | {{bug STEP filed}} |
 
 ### Mechanical pass
 
@@ -114,7 +114,7 @@
 
 | Audit or rotation | Runbook | Result | Action |
 |-------------------|---------|--------|--------|
-| {{dependency audit / secrets rotation / none attached}} | {{runbooks/...}} | {{clean / findings / not run: why}} | {{patched / risks.yml row / follow-up STEP / none}} |
+| {{dependency audit / secrets rotation / none chosen}} | {{runbooks/...}} | {{clean / findings / not run: why}} | {{risks.yml row / follow-up STEP / none}} |
 
 ## Carry-Forward
 
