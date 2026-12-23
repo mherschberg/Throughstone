@@ -61,9 +61,10 @@ follow-up STEP in N.3, never a doc edit that blesses the drift.
 ### N.2 — Docs against code  *(notes only)*
 
 **Do not open the check-in report, and do not read N.1's notes, until your own notes are
-complete.** The report holds N.1's notes. Keep yours in a file of their own in the main checkout's
-`Upcoming Prompts/`, under the report's section names, and copy them into the report only when
-this pass is finished. Every "note … in the report's section" below means that file until then.
+complete.** The report holds N.1's notes. Keep yours in a file of their own in
+`Upcoming Prompts/`, under the report's section names. When this pass is finished, copy them into
+the report and delete the file. Every "note … in the report's section" below means that file
+until then.
 
 **Start with the mechanical pass.** From the workspace root, run
 `Code/{{PROJECT}}-docs/scripts/check.sh --check-in` — it catches the *structural* drift this
