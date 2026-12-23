@@ -473,8 +473,9 @@ lists them, and each is run by its own substep command like any other STEP's.
 `<!-- NEXT-CHECK-IN: … -->`, holding either a STEP number (`STEP-45`) or a date (`2026-11-15`).
 `scripts/status.sh` reports it as due once that point is reached, and keeps saying so until
 someone moves it. A STEP number means *due once the project gets to that STEP*: for a check-in
-right after STEP-10, write `STEP-11`. It need not be the number of a check-in's own row. Whoever schedules a check-in writes the line — the planning session as it lays
-out a phase, the check-in itself as it closes, or the user at any time. **The user answers in
+right after STEP-10, write `STEP-11`. It need not be the number of a check-in's own row. Whoever
+schedules a check-in writes the line — the planning session as it lays out a phase, the check-in
+itself as it closes, or the user at any time. **The user answers in
 whatever terms suit them** (*"in about three STEPs"*, *"after the launch"*, *"remind me in
 November"*); the agent turns that into a STEP number or a date and writes it. A missing or
 unreadable value reads as *none scheduled*, which is the nudge to set one. Nothing validates the
