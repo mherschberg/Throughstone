@@ -9,6 +9,8 @@ any project built with it.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-24
+
 This release is about what agents leave behind: rules scattered through tools' memories, worktrees
 and branches nobody clears away, and check-ins too long to follow. Agents' standing rules now have a
 home that every session reads and the check-in prunes. A check-in runs one substep at a time. STEPs
@@ -1466,7 +1468,8 @@ software **architecture-first** with an AI coding agent.
   mono-repo-for-now layouts; license selection and stamping.
 - **Brand assets** and the throughstone.org documentation site.
 
-[Unreleased]: https://github.com/mherschberg/Throughstone/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/mherschberg/Throughstone/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/mherschberg/Throughstone/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/mherschberg/Throughstone/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mherschberg/Throughstone/compare/v1.7.1...v2.0.0
 [1.7.1]: https://github.com/mherschberg/Throughstone/compare/v1.7.0...v1.7.1
