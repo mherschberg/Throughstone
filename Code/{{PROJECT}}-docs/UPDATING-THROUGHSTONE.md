@@ -77,6 +77,45 @@ not fail the check.
 This section says only what to do. What changed, and why, is in this release's section of
 Throughstone's `CHANGELOG.md`. It starts from 2.1.
 
+**Staying on 2.1 is fine.** This release fixes the problems below. If you stay, hand the list to
+your agent and ask it to keep an eye out for them:
+
+- **While you adopt a codebase, a decision about another team's code can be recorded as settled
+  without that team.** Look for an ADR marked `Accepted` about a part you said someone else owns.
+  Unless its owner agreed to it, set it to `Proposed` and name the owner in its Context as the one
+  who accepts it.
+- **Finished STEPs leave their git worktrees and branches behind.** A STEP's close-out merges its
+  branch but never deletes the branch or removes a worktree made for it, so both pile up, build
+  output included. In each repo, run `git worktree list` and `git branch --merged <trunk>`, with
+  your trunk's name in place of `<trunk>`. For each STEP that is `Done`, run `git worktree remove`
+  on its worktree, then `git branch -d` on its branch. Don't force either: git refuses when work
+  could be lost. Removing a worktree also deletes its ignored files without asking, so first save
+  any you need, such as a `.env`.
+- **In a multi-repo project, the helper scripts can misread the project when run from a git
+  worktree of the docs hub.** `status.sh` says there is no roadmap and to restore or clone
+  `prompts/`, and `check.sh` skips its STEP checks and still says OK. The first line of the output
+  names a folder that isn't your workspace. Ignore that advice, and run `./doctor.sh` from the
+  workspace root instead.
+- **`./doctor.sh links` fails on a worktree an agent tool keeps inside the docs hub.** The failures
+  name paths under `.claude/worktrees/`. Nothing is wrong with your docs: ignore those lines, or
+  have the tool remove the worktree once its work is merged.
+- **`./doctor.sh links` fails on a docs page that has a footnote.** It reads the first word of a
+  footnote such as `[^1]: Some text.` as a link, and reports `links to missing file: Some`. Ignore
+  that line, or move the footnote's text into the page.
+- **In a multi-repo project, a check-in can add a `## Role in <project>` section to the docs hub's
+  `README.md` or to `prompts/README.md`.** Both are Throughstone's own files and need no such
+  section. Look for that heading in each, and delete the section.
+- **The web UI standard names a lint plugin that holds a React project on ESLint 9, which reached
+  end of life on 6 August 2026.** Look for `eslint-plugin-jsx-a11y` in a `package.json`: it doesn't
+  support ESLint 10, so installing the two together gives you ESLint 9. Move to ESLint 10 with
+  `eslint-plugin-jsx-a11y-x`, the ESLint community's fork of that plugin. In your ESLint config,
+  change the import, change `jsx-a11y` to `jsx-a11y-x` in rule names and under `settings`, and
+  change `flatConfigs` to `configs`. Change both mentions in your `coding-standards/web-ui.md` too.
+
+If you upgrade, nothing in your project needs migrating, but a check-in that's under way has to
+finish first (step 2). Take steps 1 to 4 together, because their files point at each other. Step 5
+is separate: take it for the coding standards you kept.
+
 In every file you copy or merge in from the scaffold, fill in the placeholders setup filled in
 when your project was made: `PROJECT`, `PROJECT_DESCRIPTION` and `TRUNK_BRANCH`, each written in
 double braces, become your project's slug, its one-line description and its trunk branch. Your
@@ -88,7 +127,8 @@ current copies show the values. `./doctor.sh check` doesn't catch one left in.
    - Pull these as one review-required group: `AGENTS.md`, `METHOD.md`, `BOOTSTRAP-PROMPT.md`,
      `ONBOARDING.md`, `README.md`, `RETCON-PROMPT.md`, `runbooks/README.md`,
      `runbooks/check-in.md`, `runbooks/gather-agent-rules.md` and
-     `templates/reports/check-in-report-template.md`.
+     `templates/reports/check-in-report-template.md`. `METHOD.md` then gives the method version
+     as 1.3.
    - Then have your agent follow `runbooks/gather-agent-rules.md` once. It asks where your agents'
      rules live today, sorts what it finds, and moves only what you confirm. Until you run it,
      rules your agents keep elsewhere still work, but no check-in sees them.
@@ -100,8 +140,8 @@ current copies show the values. `./doctor.sh check` doesn't catch one left in.
      block the upgrade: ask the user whether it waits, and leave its PLAN and prompts as they are.
    - Step 1 already pulls `runbooks/check-in.md`, `runbooks/README.md`, `METHOD.md`, `AGENTS.md`
      and the check-in report template. Pull `scripts/status.sh`, `prompts/README.md`,
-     `runbooks/register-repo.md`, `templates/step-plan-template.md` and
-     `templates/planning-session.md` in the same review-required group.
+     `runbooks/register-repo.md`, `templates/step-plan-template.md`, `templates/planning-session.md`
+     and `templates/overview-template.md` in the same review-required group.
    - If a Check-in STEP is `Planned` and its PLAN is already written in `Upcoming Prompts/`,
      rewrite its substep table from the list at the top of the new `runbooks/check-in.md`.
    - Pull `runbooks/splitting-repos.md` too: splitting a code repo in two is now run substep by
@@ -129,6 +169,13 @@ current copies show the values. `./doctor.sh check` doesn't catch one left in.
 
 4. **This guide.** Take the new `UPDATING-THROUGHSTONE.md` too. It holds the tags to make before
    and after an upgrade, and what to do if you skip a later release.
+
+5. **Changes to the coding standards you kept.** For the new JSX accessibility plugin in
+   `web-ui.md`, UI tests in Swift Testing in `swift.md`, the published GraphQL over HTTP
+   specification in `graphql.md`, and JUnit 6 in `java.md`, merge the scaffold's change into each of
+   those files you kept rather than copying it over, since your copy may hold your own edits. If
+   your project lints JSX with `eslint-plugin-jsx-a11y`, the list above says how to move it to the
+   new plugin. A project on JUnit 5 can stay there: say so in your `java.md`.
 
 ### 2.1 migration
 

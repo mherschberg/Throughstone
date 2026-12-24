@@ -171,9 +171,9 @@ Pin both in CI so the standard is enforced, not just documented.
   for queries only — never mutations. `GET` makes queries cacheable, but long documents overflow
   the URL, so send a document's hash instead: trusted documents, or APQ for a public API.
 - Clients send `Accept: application/graphql-response+json`. A response whose `data` isn't null
-  gets a `2xx`, even with errors; a request that fails before execution gets a `4xx` — the draft
-  below uses `400` for a parse error and `422` for a validation error. Follow the
-  [GraphQL over HTTP](https://graphql.github.io/graphql-over-http/draft/) draft for the rest.
+  gets a `2xx`, even with errors; a request that fails before execution gets a `4xx` — `400` for a
+  parse error and `422` for a validation error. Follow the
+  [GraphQL over HTTP](https://http-spec.graphql.org/) specification for the rest.
 
 ## Consuming a GraphQL API
 - Name every operation (`query OrderSummary`), select only the fields you use, and share

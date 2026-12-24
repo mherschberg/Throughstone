@@ -184,8 +184,9 @@ enforced, not just documented.
 - Pick one framework for unit and integration tests and record it: **Swift Testing**
   (`import Testing`: `@Test` functions, `#expect` for checks, and `#require` for conditions the
   rest of the test depends on) or **XCTest** (`XCTestCase` subclasses and `XCTAssert`
-  functions). UI tests (`XCUIApplication`) and performance tests (`measure`) use XCTest either
-  way, as Apple advises. Don't mix the two frameworks' APIs in one test.
+  functions). UI tests (`XCUIApplication`) can use either from Xcode 27.3 on, and need XCTest
+  before that; performance tests (`measure`) use XCTest either way. Don't mix the two frameworks'
+  APIs in one test.
 - A test target per module (`Tests/<Target>Tests/`), mirroring the source layout. One behavior
   per test, named for it (`@Test("Rejects an expired token")` in Swift Testing,
   `testRejectsAnExpiredToken()` in XCTest). In Swift Testing, any type holding tests is a suite
