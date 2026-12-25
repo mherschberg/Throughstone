@@ -16,7 +16,7 @@
 <!-- Start from the main docs this substep depends on, then follow the indexes to find
      anything else relevant — don't try to read everything. The indexes point the way:
        - root .throughstone/local-user.md — experience level (how much technical
-                                      background you can assume) and communication style
+                                      background you can assume) and elaboration
                                       (how much reasoning comes with a decision); if
                                       missing, or either value isn't one of the listed
                                       answers, ask the two local-profile questions from

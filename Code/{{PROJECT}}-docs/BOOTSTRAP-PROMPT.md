@@ -42,7 +42,7 @@ build on them instead of re-deriving what the user already knows. See
 The user may be a less-experienced developer. **Guide, don't assume.** Recommend sensible
 defaults, explain tradeoffs in plain language, and ask before moving on. Stage 0 records two
 independent dials — how much technical background you can assume (Experience level) and how much
-reasoning comes with a decision (Communication style). Calibrate every stage to both (see
+reasoning comes with a decision (Elaboration). Calibrate every stage to both (see
 `METHOD.md` §4, "Calibrating to the user's experience level").
 
 ### Stage 0 — Interview  ▸ checkpoint
@@ -57,12 +57,12 @@ reasoning comes with a decision (Communication style). Calibrate every stage to 
 The two are independent — don't infer one from the other.
 
 Create or update root `.throughstone/local-user.md` with those two answers under
-**Experience level** and **Communication style**. This file is **personal, per-machine local
+**Experience level** and **Elaboration**. This file is **personal, per-machine local
 state**, not a project fact and not something to commit; each additional contributor creates
 their own copy during onboarding. The user can edit it later or override it in chat for a
 single session. Override precedence is: explicit chat instruction for this session, then
 `.throughstone/local-user.md`, then ask and write the profile. Treat a file whose Experience level
-or Communication style is missing or not among the listed answers exactly as you would a missing
+or Elaboration is missing or not among the listed answers exactly as you would a missing
 one.
 
 Use this shape, copying under each value the paragraph
@@ -73,7 +73,7 @@ Use this shape, copying under each value the paragraph
 
 Experience level: {{1 | 2 | 3}} - {{label}}
   {{the paragraph for that level, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
-Communication style: {{Terse | Normal | Explanatory}}
+Elaboration: {{Terse | Normal | Explanatory}}
   {{the paragraph for that style, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
 Commits: {{After each substep | At the end of the STEP}}
 ```
@@ -87,7 +87,7 @@ section at the end (`AGENTS.md`, Ground rules).
 These two dials **calibrate the rest of the interview and every later architecture session for
 this user**, and they move independently. The experience level decides how much you may assume
 the user knows: at Level 1 name the concept in non-technical terms, at Level 2 use the real
-terms and gloss each option inline, at Level 3 use them bare. The communication style decides how much reasoning comes with
+terms and gloss each option inline, at Level 3 use them bare. The elaboration setting decides how much reasoning comes with
 each decision. Lead with a recommended default at every level. Treat any sign of confusion or request
 to clarify — however worded — as a cue, and answer in kind: a *"what do you mean?"* asks for
 plainer vocabulary, a *"why does that matter?"* asks for more reasoning. **When you write the
@@ -195,8 +195,8 @@ STEP also ends by naming it. So *"what do I do next?"* is always answerable from
 - **No application code during the architecture STEP.** Output is Markdown docs + ADRs.
 - **One decision/question cluster at a time.** Don't dump a wall of questions.
 - **Calibrate to the local user profile** (Stage 0; root `.throughstone/local-user.md`). Read
-  both values: **Experience level** sets how much technical background you can assume, **Communication
-  style** sets how much reasoning comes with a decision. Treat any sign of confusion or
+  both values: **Experience level** sets how much technical background you can assume, **Elaboration**
+  sets how much reasoning comes with a decision. Treat any sign of confusion or
   request to clarify — however worded — as a cue, and answer in kind; tell the user up front
   they can ask.
 - **Record decisions.** Significant choices become ADRs

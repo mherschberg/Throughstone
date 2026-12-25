@@ -295,7 +295,7 @@ flow (§6). The transition is mostly mechanical:
    separate question, answered by the architecture rather than by the size of the team — see
    `runbooks/splitting-repos.md`.
 2. **Have each contributor create their local profile** (`.throughstone/local-user.md`) during
-   onboarding. This records their own Experience level and Communication style; do not copy
+   onboarding. This records their own Experience level and Elaboration; do not copy
    the original solo maintainer's preferences into project docs.
 3. **Record the ADR authority rule** in `adr/README.md` (§6) — decide once who can Accept a
    decision. Agents read that line to know the coordination layer is on (`AGENTS.md`), so

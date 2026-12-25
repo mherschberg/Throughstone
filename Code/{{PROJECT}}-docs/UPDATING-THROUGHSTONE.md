@@ -103,6 +103,16 @@ their files point at each other.
    `AGENTS.md` says, and writes the file fresh. A release that later rewords a ladder leaves the
    saved paragraphs as they were; update them from `CALIBRATION.md` when you notice the change.
 
+2. **The second profile setting is called `Elaboration`.** It was `Communication style`, and it
+   still means how much reasoning comes with a decision: `Terse`, `Normal` or `Explanatory`. Step
+   1 already pulls five of the files that name it; pull `ONBOARDING.md`, `RETCON-PROMPT.md`,
+   `prompts/README.md`, `runbooks/collaboration.md`, `templates/planning-session.md`,
+   `templates/step-plan-template.md`, `templates/substep-prompt-template.md`,
+   `templates/retcon-step-1-plan-stub.md` and every `templates/architecture-sessions/*.md` in
+   the same review-required group. On each contributor's machine the profile still says
+   `Communication style:`; the agent that adds the paragraphs (step 1) changes that word to
+   `Elaboration`, keeps the value, changes nothing else, and says so in the same line.
+
 ### 2.2 migration
 
 This section says only what to do. What changed, and why, is in this release's section of

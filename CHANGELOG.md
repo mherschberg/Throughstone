@@ -15,6 +15,10 @@ any project built with it.
   the profile's shape and the worked examples move from `METHOD.md` §4 to `CALIBRATION.md`,
   read when the two questions are asked; §4 keeps the two rules that bind every conversation,
   on answering a push-back and on treating the level as advisory.
+- **The second profile setting is called `Elaboration`.** It governs how much reasoning comes
+  with a decision, Terse, Normal or Explanatory, and "style" said manner where the setting
+  means amount. The values and the kickoff's question are unchanged; a profile that still says
+  `Communication style:` is renamed by the next agent to read it.
 
 ## [2.2.0] - 2026-12-24
 

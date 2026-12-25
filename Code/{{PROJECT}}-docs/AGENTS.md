@@ -179,11 +179,12 @@ is itself a repo, so this rule does not apply there.
 ## Ground rules
 - **Calibrate to the local user profile.** Before asking user-facing questions or
   explaining a decision, read root `.throughstone/local-user.md` and use its recorded
-  **Experience level** (how much technical background you can assume) and **Communication style**
+  **Experience level** (how much technical background you can assume) and **Elaboration**
   (how much reasoning comes with a decision) as the communication baseline. Each value has a
   paragraph under it saying what it means. If one is missing, add the paragraph
-  `Code/{{PROJECT}}-docs/CALIBRATION.md` gives for that value, change nothing else in the file,
-  and tell the user in one line that you did. This file
+  `Code/{{PROJECT}}-docs/CALIBRATION.md` gives for that value; a line that says `Communication
+  style` is this setting under its old name, so change the word to `Elaboration` and keep the
+  value. Change nothing else in the file, and tell the user in one line what you did. This file
   is personal local state; don't duplicate its values into STEP plans or prompts. If the file is
   missing or either value isn't one of the listed answers, ask the two local-profile questions
   from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, write it, and continue. An explicit chat instruction overrides the profile for the current

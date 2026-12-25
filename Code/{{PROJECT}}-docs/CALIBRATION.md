@@ -5,7 +5,7 @@ labels and the file shape. The answers set two **independent** dials:
 
 - **Experience level** — **1**, **2**, or **3**. This governs **how much technical background
   you can assume** — which terms, concepts and options need explaining — and nothing else.
-- **Communication style** — **Terse**, **Normal**, or **Explanatory**. This governs **how much
+- **Elaboration** — **Terse**, **Normal**, or **Explanatory**. This governs **how much
   reasoning comes with a decision**, and nothing else.
 
 Never infer one from the other. *Level 3 + Explanatory* — an expert who wants the reasoning
@@ -35,7 +35,7 @@ things they can judge — cost, time, what their users will see, what breaks if 
 rather than in mechanisms. An everyday comparison is fine; code, configuration and tool names
 are not, unless the user brings them up first. They still make the call, in their own terms:
 plain words are not a reason to decide for them. Whether you also say why the choice matters
-is the **Communication style** setting, not this one.
+is the **Elaboration** setting, not this one.
 
 **Level 2** — the concept is known; the options may not be. Use the real terms, and gloss each
 option in a clause the first time it comes up; after that, use it bare. Don't explain the
@@ -59,7 +59,7 @@ another. When a user is plainly out of their depth on one topic, explain that on
 
 > *For example* — one caching question at each level, style held at Terse. Same ask, same recommendation; only the assumed background moves. **L1:** "Caching means keeping a copy of an answer so the app doesn't work it out again every time. I'd save the copy as you write. That, save it in the background, or skip it on writes?" **L2:** "Caching — I'd take write-through. Write-through (store and cache together), write-behind (queue the store), or write-around (skip the cache on writes)?" **L3:** "Caching — I'd take write-through. Write-through, write-behind, or write-around?"
 
-**Communication style — how much reasoning comes with a decision:**
+**Elaboration — how much reasoning comes with a decision:**
 
 **Terse** — a sentence, sometimes a fragment: the recommendation and the question. No reasoning
 unless asked; where a choice has a cost that isn't obvious, one clause names it. Still lead
@@ -99,7 +99,9 @@ the user is not asked the same question repeatedly. Override precedence is:
 
 **Writing the profile.** The profile's shape is `BOOTSTRAP-PROMPT.md` Stage 0's. Under each value
 line goes that value's paragraph from this file, indented two spaces, so every later conversation
-reads what the value means along with the value.
+reads what the value means along with the value. A profile written before this release names
+the setting `Communication style`; it is the same setting: change the word to `Elaboration` and
+keep the value.
 
 **Worked examples** — all of these are illustrations, not text to reuse. Each set renders the
 *same* canonical question against one dial: the ask, the recommendation and the reasoning stay

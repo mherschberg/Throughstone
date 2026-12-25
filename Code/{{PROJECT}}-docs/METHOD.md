@@ -283,8 +283,8 @@ When in doubt, prefer a conditional: it carries the same interview-and-document 
 the renumber.
 
 ### Calibrating to the user's experience level
-Root `.throughstone/local-user.md` holds the user's **Experience level** and **Communication
-style**, each with a paragraph under it saying what that setting means for how you ask and
+Root `.throughstone/local-user.md` holds the user's **Experience level** and **Elaboration**,
+each with a paragraph under it saying what that setting means for how you ask and
 explain. `CALIBRATION.md` holds the full ladders, the profile's shape and worked examples at
 every setting; read it when you ask the two questions or write the file.
 
