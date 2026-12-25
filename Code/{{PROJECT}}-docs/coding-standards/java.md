@@ -87,7 +87,7 @@ Gradle) so the standard is enforced in CI, not just documented here.
   fan-out on Java 21+, virtual threads are the simple default.
 
 ## Testing
-- **JUnit 5 (Jupiter)** with **AssertJ** for fluent assertions and **Mockito** for mocking.
+- **JUnit 6 (Jupiter)** with **AssertJ** for fluent assertions and **Mockito** for mocking.
   Test classes named `FooTest`, alongside the standard `src/test/java` tree.
 - Name tests for the behavior under test (`rejectsExpiredToken`), follow Arrange-Act-Assert,
   and keep them fast and deterministic — no sleeps, no shared mutable fixtures. Gate slow or

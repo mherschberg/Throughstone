@@ -85,7 +85,8 @@ gate and `.gitignore` lines only a code repo we created gets (step 2), and licen
    `README`; a symlink or a `readme` directory is not one. **With more than one, ask which is
    canonical** before writing to any of them. Three cases, and **the order is the rule** — a
    README this method stamped is also a README that is already there, so read them in order and
-   take the first that fits.
+   take the first that fits. The docs hub's own README and `prompts/README.md` are in none of
+   them: they are Throughstone's own files, replaced at each upgrade, so leave both as they are.
    - **No README** — stamp `Code/{{PROJECT}}-docs/templates/repo-readme-template.md` as
      `README.md`. Keep its headings in order, so every repo's README reads the same way: a section
      that does not apply can go (no *API / interface* for a library), but never the role one-liner

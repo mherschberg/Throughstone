@@ -3,10 +3,12 @@
 # links.sh — read-only stale-link checker for durable Throughstone documentation.
 #
 # Scope is intentionally narrow: root pointer/readme/artifact-tour files and durable docs-hub Markdown.
-# It skips prompts/, Upcoming Prompts/, templates/, inputs/, app repos, links outside the local
-# workspace, and all external URLs so the result stays useful as a cheap check-in/CI guard
-# instead of becoming a noisy site crawler. inputs/ holds imported documents, which are kept as
-# they arrived, so a broken link inside one is not something anyone may fix.
+# It skips prompts/, Upcoming Prompts/, templates/, inputs/, a tool's .claude/worktrees/, app
+# repos, links outside the local workspace, and all external URLs so the result stays useful as a
+# cheap check-in/CI guard instead of becoming a noisy site crawler. inputs/ holds imported
+# documents, which are kept as they arrived, so a broken link inside one is not something anyone
+# may fix. A tool's worktree inside the docs hub is a second copy of the hub, which its own run
+# checks.
 #
 # Usage:  from anywhere — Code/<project>-docs/scripts/links.sh
 # Exit:   non-zero if any scoped Markdown link fails, such as one to a missing local path or anchor.
@@ -24,6 +26,19 @@ fi
 
 DOCS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$(cd "$DOCS_DIR/../.." && pwd)"
+# From a linked git worktree of a docs hub that is a repository of its own, the workspace is the
+# one above the hub's main checkout. check.sh finds the root the same way, and its comment says why.
+if [ -z "$(git -C "$DOCS_DIR" rev-parse --show-prefix 2>/dev/null || echo no)" ]; then
+  hub_git="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-dir)" && pwd -P; } 2>/dev/null )"
+  hub_common="$( { cd "$DOCS_DIR" && cd "$(git rev-parse --git-common-dir)" && pwd -P; } 2>/dev/null )"
+  if [ -n "$hub_common" ] && [ "$hub_git" != "$hub_common" ] && [ "$(basename "$hub_common")" = ".git" ]; then
+    main_root="$(cd "$(dirname "$hub_common")/../.." && pwd -P)"
+    docs_phys="$(cd "$DOCS_DIR" && pwd -P)"
+    case "$docs_phys" in
+      "$main_root"/*) ROOT="$main_root" ;;
+    esac
+  fi
+fi
 
 if ! command -v python3 >/dev/null 2>&1; then
   echo "links.sh: python3 is required to parse Markdown links" >&2
@@ -64,7 +79,7 @@ def scoped_markdown_files():
         candidate = root / name
         if candidate.is_file():
             files.append(candidate)
-    skipped_dirs = (docs_dir / "templates", docs_dir / "inputs")
+    skipped_dirs = (docs_dir / "templates", docs_dir / "inputs", docs_dir / ".claude" / "worktrees")
     for candidate in sorted(docs_dir.rglob("*.md")):
         if not any(skipped in candidate.parents for skipped in skipped_dirs):
             files.append(candidate)
@@ -227,12 +242,18 @@ def extract_inline_links(line):
     return links
 
 
+# A reference-link definition: `[label]: destination`. A label starting with ^ is a footnote
+# (`[^1]: Some text.`), whose text is prose, not a destination; links inside it are still checked
+# as inline links.
+REFERENCE_DEFINITION_RE = re.compile(r"^\s{0,3}\[(?!\^)([^\]]+)\]:\s*(.+?)\s*$")
+
+
 # extract_reference_definition LINE — return the destination from a Markdown reference definition.
 def extract_reference_definition(line):
-    match = re.match(r"^\s{0,3}\[[^\]]+\]:\s*(.+?)\s*$", line)
+    match = REFERENCE_DEFINITION_RE.match(line)
     if not match:
         return None
-    return parse_destination(match.group(1))
+    return parse_destination(match.group(2))
 
 
 # reference_label TEXT — normalize a Markdown reference-link label for lookup.
@@ -244,7 +265,7 @@ def reference_label(text):
 def reference_definitions(path):
     definitions = {}
     for _, line in iter_content_lines(path):
-        match = re.match(r"^\s{0,3}\[([^\]]+)\]:\s*(.+?)\s*$", line)
+        match = REFERENCE_DEFINITION_RE.match(line)
         if match:
             definitions[reference_label(match.group(1))] = parse_destination(match.group(2))
     return definitions
@@ -411,7 +432,7 @@ print(f"Throughstone links — {root}")
 print()
 print("Scope:")
 print("  root AGENTS.md / CLAUDE.md / README.md / ARTIFACT-TRAIL.md when present")
-print(f"  {rel(docs_dir)}/**/*.md except templates/ and inputs/")
+print(f"  {rel(docs_dir)}/**/*.md except templates/, inputs/ and .claude/worktrees/")
 print("  prompts/, Upcoming Prompts/, app repos, external URLs, and paths outside the workspace are skipped")
 print()
 

@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 #
-# Regression coverage for the scripts/check.sh checks that read a project's documents and
-# templates: check 4 (architecture docs carry Version / Status / Version Log), check 5 (the ADR
-# registry and the ADR files agree, both ways), check 6 (no personal preferences left in
-# overview.md) and check 8 (session templates, their headings and the STEP-index seed agree).
+# Regression coverage for the findings of the scripts/check.sh checks that read a project's
+# documents and templates: checks 1 and 2 (no STEP or ADR number used twice), check 3's rule that
+# only a substep may be N/A, check 4 (architecture docs carry Version / Status / Version Log),
+# check 5 (the ADR registry and the ADR files agree, both ways), check 6 (no personal preferences
+# left in overview.md), check 8 (session templates, their headings and the STEP-index seed agree)
+# and check 9 (each conditional-session template carries the cues review tooling reads). What the
+# same checks do when there is nothing to read is tests/check-nothing-to-inspect.sh's.
 #
 # The doctor runs in every generated project's CI, so a check that stops reporting lets every
 # project pass over the files it was meant to catch. Each case breaks one thing in a copy of a
@@ -99,21 +102,86 @@ edit() {
   return 0
 }
 
+STEPDUP="Duplicate STEP numbers"
+ADRDUP="Duplicate ADR numbers"
+STATUSES="Statuses valid"
 ARCH="Architecture docs carry"
 ADR="ADR registry matches ADR files"
 LEGACY="Legacy local user profile fields"
 NUMBERING="Architecture-session template numbering"
+CONDITIONAL="Conditional-session template contract"
 
 base="$(bootstrap)" || exit 1
+sessions_rel="$DOCS/templates/architecture-sessions"
 
 # --- 1. A fresh project -----------------------------------------------------------
 # Every later case expects its section's PASS line to be gone, so first show each one is printed.
+# Check 9 passes with no conditional template at all, so its count is what shows it read the ones
+# the template ships: a glob that stopped matching them would still print a PASS.
+conds=("$base/$sessions_rel"/conditional-*.md)
+conditionals=${#conds[@]}
+[ -e "${conds[0]}" ] || conditionals=0
+[ "$conditionals" -gt 0 ] || bad "fixture: the template ships no conditional-*.md session template, so check 9 has nothing to read"
 doctor "$base"
-look "$ARCH";      expect "[PASS] no architecture docs yet (nothing to check)" "fresh project"
-look "$ADR";       expect "[PASS] registry and files agree (0 ADR(s))" "fresh project"
-look "$LEGACY";    expect "[PASS] $DOCS/overview.md has no legacy local user preference sections" "fresh project"
-look "$NUMBERING"; expect "[PASS] numbered architecture sessions match headings and STEP-index seed" "fresh project"
+look "$ARCH";        expect "[PASS] no architecture docs yet (nothing to check)" "fresh project"
+look "$ADR";         expect "[PASS] registry and files agree (0 ADR(s))" "fresh project"
+look "$LEGACY";      expect "[PASS] $DOCS/overview.md has no legacy local user preference sections" "fresh project"
+look "$NUMBERING";   expect "[PASS] numbered architecture sessions match headings and STEP-index seed" "fresh project"
+look "$CONDITIONAL"; expect "[PASS] all $conditionals conditional template(s) expose" "fresh project"
 status_is 0 "fresh project"
+
+# --- 1a. A STEP number used twice (check 1) -------------------------------------------
+# STEP-1 is copied onto the next line, and a STEP-10 row follows. Each finding names the number
+# and exactly the lines that carry it, so STEP-10 must neither be called a duplicate nor be listed
+# among STEP-1's lines, and the next free number is counted from the highest, not the duplicate.
+c="$(fixture step-dup)"
+idx="$c/prompts/STEP-index.md"
+edit "$idx" 'if (/^\| STEP-1 \|/) { my $t = $_; $t =~ s/^\| STEP-1 /| STEP-10 /; $_ = $_ . $_ . $t }' \
+  "copying the STEP-1 row and adding a STEP-10 row"
+lines="$(grep -nE '^\| STEP-1 \|' "$idx" | cut -d: -f1 | paste -sd, -)"
+doctor "$c"
+look "$STEPDUP"
+expect "[FAIL] duplicate STEP number(s): STEP-1 " "a STEP number used twice"
+expect "STEP-1 appears on line(s): $lines"$'\n' "a STEP number used twice names both its lines"
+refute "STEP-10 appears" "STEP-10 is not a duplicate of STEP-1"
+expect "renumber the duplicate (the one reserved later) to STEP-11" "next free STEP number"
+refute "[PASS]" "a STEP number used twice"
+status_is 1 "a STEP number used twice"
+
+# --- 1b. An ADR number used twice (check 2) -------------------------------------------
+# ADR-0008 is the highest row. Its leading zeros are stripped before the next number is counted,
+# because bash reads 0008 as a malformed octal number; the hint is zero-padded back to four digits.
+c="$(fixture adr-dup)"
+adrs="$c/$DOCS/adr/README.md"
+printf '| ADR-0001 | A decision | Accepted | 2026-01-15 |\n| ADR-0001 | The same number | Accepted | 2026-01-16 |\n| ADR-0008 | A later decision | Accepted | 2026-01-17 |\n' >> "$adrs"
+lines="$(grep -nE '^\| ADR-0001 \|' "$adrs" | cut -d: -f1 | paste -sd, -)"
+doctor "$c"
+look "$ADRDUP"
+expect "[FAIL] duplicate ADR number(s): ADR-0001 " "an ADR number used twice"
+expect "ADR-0001 appears on line(s): $lines"$'\n' "an ADR number used twice names both its lines"
+refute "ADR-0008 appears" "ADR-0008 is not a duplicate"
+expect "renumber the later duplicate to ADR-0009" "next free ADR number"
+refute "[PASS]" "an ADR number used twice"
+status_is 1 "an ADR number used twice"
+
+# --- 1c. N/A is for substeps only (check 3) -------------------------------------------
+# A substep can be structurally inapplicable; a STEP cannot, and status.sh reads no N/A STEP.
+c="$(fixture na-step)"
+edit "$c/prompts/STEP-index.md" 's/^(\| STEP-1 \| Architecture \| \| )Planned/${1}N\/A/' "setting STEP-1 to N/A"
+doctor "$c"
+look "$STATUSES"
+expect "[FAIL] invalid status value(s):" "a STEP marked N/A"
+expect 'STEP-1 -> "N/A" (only substeps may use N/A)' "a STEP marked N/A"
+refute "[PASS]" "a STEP marked N/A"
+status_is 1 "a STEP marked N/A"
+
+c="$(fixture na-substep)"
+edit "$c/prompts/STEP-index.md" 's/^(\| 1\.3 \| [^|]*\| )Planned/${1}N\/A/' "setting substep 1.3 to N/A"
+doctor "$c"
+look "$STATUSES"
+expect "[PASS] all statuses valid" "a substep marked N/A"
+refute "[FAIL]" "a substep marked N/A"
+status_is 0 "a substep marked N/A"
 
 # --- 2. Architecture docs (check 4) ------------------------------------------------
 # Docs written from the template pass. Each doc is judged on its own, so a doc missing fields is
@@ -229,6 +297,110 @@ expect "[FAIL] $DOCS/templates/architecture-sessions/02-phasing-roadmap.md headi
   "a seed row relabelled"
 refute "[PASS]" "a seed row relabelled"
 status_is 1 "a seed row relabelled"
+
+# A seed row whose session template is gone: the generated roadmap would list a session nobody can
+# run by file.
+c="$(fixture seed-no-template)"
+rm "$c/$sessions_rel/02-phasing-roadmap.md"
+doctor "$c"
+look "$NUMBERING"
+expect "[FAIL] $DOCS/templates/step-index-seed.md has 1.2 ('Phasing & Roadmap') but no matching numbered session template" \
+  "a seed row whose template was deleted"
+refute "[PASS]" "a seed row whose template was deleted"
+status_is 1 "a seed row whose template was deleted"
+
+# A heading that lost its session number.
+c="$(fixture heading-no-session)"
+edit "$c/$sessions_rel/02-phasing-roadmap.md" 's/ \(Session 1\.2\)// if $. == 1' "dropping the 1.2 heading's session number"
+doctor "$c"
+look "$NUMBERING"
+expect "[FAIL] $sessions_rel/02-phasing-roadmap.md has no heading with '(Session 1.N)'" "a heading with no session number"
+refute "[PASS]" "a heading with no session number"
+status_is 1 "a heading with no session number"
+
+# A numbered session that no longer says which architecture doc it writes.
+c="$(fixture no-write-line)"
+edit "$c/$sessions_rel/03-architecture-overview.md" '$_ = "" if /^Write `architecture\/03-/' "deleting the 03 Write line"
+doctor "$c"
+look "$NUMBERING"
+expect "[FAIL] $sessions_rel/03-architecture-overview.md has no line starting with Write \`architecture/03-…\`" \
+  "a session with no Write line"
+refute "[PASS]" "a session with no Write line"
+status_is 1 "a session with no Write line"
+
+# A seed row whose output points at another session's doc, and a Cross-Cutting Review row that
+# points at an architecture doc instead of its review doc.
+c="$(fixture seed-output)"
+edit "$c/$DOCS/templates/step-index-seed.md" 's/^(\| 1\.4 \| .*\| )`architecture\/04-…`/${1}`architecture\/05-…`/' \
+  "pointing the 1.4 seed row at architecture/05"
+edit "$c/$DOCS/templates/step-index-seed.md" 's/^(\| 1\.14 \| .*\| )review doc( \|)/${1}`architecture\/14-…`$2/' \
+  "pointing the Cross-Cutting Review seed row at an architecture doc"
+doctor "$c"
+look "$NUMBERING"
+expect "[FAIL] $sessions_rel/04-data-model.md seed row output ('\`architecture/05-…\`') does not point at architecture/04-…" \
+  "a seed row pointing at another session's doc"
+expect "[FAIL] $sessions_rel/14-cross-cutting-review.md seed row output ('\`architecture/14-…\`') should be 'review doc'" \
+  "a Cross-Cutting Review seed row pointing at an architecture doc"
+refute "[PASS]" "seed rows with the wrong output"
+status_is 1 "seed rows with the wrong output"
+
+# With no seed, or no numbered session, there is nothing to compare: a warning, which leaves the
+# exit code alone, and no PASS for a comparison that was not made.
+c="$(fixture no-seed)"
+rm "$c/$DOCS/templates/step-index-seed.md"
+doctor "$c"
+look "$NUMBERING"
+expect "[WARN] no $DOCS/templates/step-index-seed.md found — skipping numbering check" "no STEP-index seed"
+refute "[PASS]" "no STEP-index seed"
+status_is 0 "no STEP-index seed"
+
+c="$(fixture no-numbered-sessions)"
+rm "$c/$sessions_rel"/[0-9][0-9]-*.md
+doctor "$c"
+look "$NUMBERING"
+expect "[WARN] no numbered architecture-session templates found — skipping numbering check" "no numbered session template"
+refute "[PASS]" "no numbered session template"
+status_is 0 "no numbered session template"
+
+# --- 6. Conditional-session templates (check 9) --------------------------------------
+# Review tooling reads each conditional template for nine textual cues. Each case removes every
+# line carrying one cue from one template and expects the template to be named with that cue. The
+# patterns mirror check 9's own greps; the count below keeps this list in step with check 9, so a
+# cue added there is not left untested here.
+cues="heading|^# .*Conditional Session
+applicability|\Q> **Conditional.**\E
+invocation|(?i)Run it by name
+Output|^## Output\s*$
+Next|^## Next\s*$
+late-follow-up-mode|(?i)follow-up STEP
+active-PLAN-read|(?i)active (STEP |follow-up )?PLAN
+architecture-index-update|\Qarchitecture/README.md\E
+active-substep-update|(?i)mark (this|the active) substep done"
+in_check="$(awk '/^# --- 9\./ { f = 1 } /^# --- 10\./ { f = 0 } f && /\|\| missing="\$missing /' \
+  "$ROOT/Code/{{PROJECT}}-docs/scripts/check.sh" | grep -c .)"
+listed="$(printf '%s\n' "$cues" | grep -c .)"
+[ "$in_check" -eq "$listed" ] || bad "check 9 tests $in_check cue(s) and this file covers $listed — add the new cue's case here"
+
+c="$(fixture conditional-cues)"
+cond="$(basename "${conds[0]}")"
+cp "$c/$sessions_rel/$cond" "$TMP_ROOT/conditional.orig"
+while IFS='|' read -r cue pattern; do
+  cp "$TMP_ROOT/conditional.orig" "$c/$sessions_rel/$cond"
+  edit "$c/$sessions_rel/$cond" "\$_ = \"\" if m{$pattern}" "deleting the $cue cue from $cond"
+  doctor "$c"
+  look "$CONDITIONAL"
+  finding="$(printf '%s\n' "$SEC" | grep -F "[FAIL] $sessions_rel/$cond missing:")"
+  case "$finding " in
+    *" $cue "*) ;;
+    *) bad "conditional template without its $cue cue — expected \"$cond\" to be named missing: $cue, got: ${finding:-nothing}" ;;
+  esac
+  refute "[PASS]" "conditional template without its $cue cue"
+  status_is 1 "conditional template without its $cue cue"
+done <<< "$cues"
+cp "$TMP_ROOT/conditional.orig" "$c/$sessions_rel/$cond"
+doctor "$c"
+look "$CONDITIONAL"
+expect "[PASS] all $conditionals conditional template(s) expose" "conditional template restored"
 
 if [ "$failures" -gt 0 ]; then
   printf 'check-docs-and-templates.sh: %d failure(s)\n' "$failures" >&2

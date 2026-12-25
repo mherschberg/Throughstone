@@ -75,7 +75,9 @@ Stage 0 and record the answers in the shape it gives. Stage 0 owns the question 
 answer labels, the file shape and the override precedence — don't restate them here.
 
 Each contributor keeps their own profile. Never inherit another person's values from project
-docs.
+docs. The same file holds your personal rules for agents, in a `## Rules` section added when you
+approve the first one; the project's rules, which everyone follows, are in
+`Code/<project>-docs/rules.md`.
 
 ## 4. Read the project state
 

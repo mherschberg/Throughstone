@@ -7,6 +7,7 @@ Trigger phrases:
 - "check for Throughstone updates"
 - "update the scaffold"
 - "compare this project to the latest Throughstone template"
+- "what should we watch for if we don't upgrade?"
 
 This is **scaffold/method maintenance**, not a created-project runbook. Runbooks cover the
 project you are building; this file covers the Throughstone machinery copied into that
@@ -21,7 +22,8 @@ multiple repos, turn it into a tracked STEP before applying it, once the kickoff
 - **Project state is protected.** Never automatically update architecture docs, ADRs,
   project overview, STEP history, application code, or stamped/generated repo files.
 - **Make rollback boring.** Apply updates only when every affected repo has a clean working
-  tree and index, use the branch required by this guide, and keep the report with the change.
+  tree and index, tag each repo before and after the upgrade (§6), use the branch required by
+  this guide, and keep the report with the change.
 
 ## 2. File Buckets
 
@@ -31,7 +33,7 @@ multiple repos, turn it into a tracked STEP before applying it, once the kickoff
 | **Process docs** | `METHOD.md`, `AGENTS.md`, `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `runbooks/*.md`, `coding-standards/*.md` | Review required. Changes may alter how contributors or agents work. Apply as a coherent group when files reference each other. |
 | **Templates for future use** | `templates/*.md`, `templates/architecture-sessions/*.md`, `templates/ci/*.yml`, `templates/ci/gitlab/*.yml` | Future-only by default. Updating them affects newly generated docs/sessions/repos; it does not rewrite existing generated outputs. |
 | **Stamped/generated files** | a repo `README.md` Throughstone stamped, the `## Role in <project>` section it adds to a README the repo already had, `LICENSE-THROUGHSTONE`, copied CI workflows, `.env.example`, STEP plans | Project-owned after creation. Never auto-update; provide advisory diffs only if explicitly requested. |
-| **Project state** | `overview.md`, `architecture/`, `adr/`, `prompts/STEP-index.md`, `prompts/<phase>/`, application code repos | Never auto-update from upstream Throughstone. Changes happen through the normal method: sessions, ADRs, STEPs, and check-ins. |
+| **Project state** | `overview.md`, `rules.md`, `notes.md`, `architecture/`, `adr/`, `prompts/STEP-index.md`, `prompts/<phase>/`, application code repos | Never auto-update from upstream Throughstone. Changes happen through the normal method: sessions, ADRs, STEPs, and check-ins. |
 
 `prompts/README.md` is the exception inside `prompts/`: it is scaffold/process guidance for
 future STEP authoring, not project history. Review it like other process docs. The STEP index,
@@ -69,6 +71,111 @@ During an update, treat those old `overview.md` sections as legacy project-state
 
 `scripts/check.sh` warns when it sees these legacy sections. The warning is advisory and does
 not fail the check.
+
+### 2.2 migration
+
+This section says only what to do. What changed, and why, is in this release's section of
+Throughstone's `CHANGELOG.md`. It starts from 2.1.
+
+**Staying on 2.1 is fine.** This release fixes the problems below. If you stay, hand the list to
+your agent and ask it to keep an eye out for them:
+
+- **While you adopt a codebase, a decision about another team's code can be recorded as settled
+  without that team.** Look for an ADR marked `Accepted` about a part you said someone else owns.
+  Unless its owner agreed to it, set it to `Proposed` and name the owner in its Context as the one
+  who accepts it.
+- **Finished STEPs leave their git worktrees and branches behind.** A STEP's close-out merges its
+  branch but never deletes the branch or removes a worktree made for it, so both pile up, build
+  output included. In each repo, run `git worktree list` and `git branch --merged <trunk>`, with
+  your trunk's name in place of `<trunk>`. For each STEP that is `Done`, run `git worktree remove`
+  on its worktree, then `git branch -d` on its branch. Don't force either: git refuses when work
+  could be lost. Removing a worktree also deletes its ignored files without asking, so first save
+  any you need, such as a `.env`.
+- **In a multi-repo project, the helper scripts can misread the project when run from a git
+  worktree of the docs hub.** `status.sh` says there is no roadmap and to restore or clone
+  `prompts/`, and `check.sh` skips its STEP checks and still says OK. The first line of the output
+  names a folder that isn't your workspace. Ignore that advice, and run `./doctor.sh` from the
+  workspace root instead.
+- **`./doctor.sh links` fails on a worktree an agent tool keeps inside the docs hub.** The failures
+  name paths under `.claude/worktrees/`. Nothing is wrong with your docs: ignore those lines, or
+  have the tool remove the worktree once its work is merged.
+- **`./doctor.sh links` fails on a docs page that has a footnote.** It reads the first word of a
+  footnote such as `[^1]: Some text.` as a link, and reports `links to missing file: Some`. Ignore
+  that line, or move the footnote's text into the page.
+- **In a multi-repo project, a check-in can add a `## Role in <project>` section to the docs hub's
+  `README.md` or to `prompts/README.md`.** Both are Throughstone's own files and need no such
+  section. Look for that heading in each, and delete the section.
+- **The web UI standard names a lint plugin that holds a React project on ESLint 9, which reached
+  end of life on 6 August 2026.** Look for `eslint-plugin-jsx-a11y` in a `package.json`: it doesn't
+  support ESLint 10, so installing the two together gives you ESLint 9. Move to ESLint 10 with
+  `eslint-plugin-jsx-a11y-x`, the ESLint community's fork of that plugin. In your ESLint config,
+  change the import, change `jsx-a11y` to `jsx-a11y-x` in rule names and under `settings`, and
+  change `flatConfigs` to `configs`. Change both mentions in your `coding-standards/web-ui.md` too.
+
+If you upgrade, nothing in your project needs migrating, but a check-in that's under way has to
+finish first (step 2). Take steps 1 to 4 together, because their files point at each other. Step 5
+is separate: take it for the coding standards you kept.
+
+In every file you copy or merge in from the scaffold, fill in the placeholders setup filled in
+when your project was made: `PROJECT`, `PROJECT_DESCRIPTION` and `TRUNK_BRANCH`, each written in
+double braces, become your project's slug, its one-line description and its trunk branch. Your
+current copies show the values. `./doctor.sh check` doesn't catch one left in.
+
+1. **Where agent rules and notes live.** To give your agents' standing rules a home that every
+   session reads and the check-in prunes, and loose work and notes a home of their own:
+   - Copy `rules.md` and `notes.md` from the scaffold into your docs hub.
+   - Pull these as one review-required group: `AGENTS.md`, `METHOD.md`, `BOOTSTRAP-PROMPT.md`,
+     `ONBOARDING.md`, `README.md`, `RETCON-PROMPT.md`, `runbooks/README.md`,
+     `runbooks/check-in.md`, `runbooks/gather-agent-rules.md` and
+     `templates/reports/check-in-report-template.md`. `METHOD.md` then gives the method version
+     as 1.3.
+   - Then have your agent follow `runbooks/gather-agent-rules.md` once. It asks where your agents'
+     rules live today, sorts what it finds, and moves only what you confirm. Until you run it,
+     rules your agents keep elsewhere still work, but no check-in sees them.
+
+2. **The check-in runs one substep at a time.** It now has eight substeps, each started by its own
+   substep command, in place of two run together by *"run the check-in"*:
+   - If a Check-in STEP is `In progress`, finish it before you upgrade: its PLAN names the old two
+     substeps, which this release's runbook no longer has. Any other STEP in progress doesn't
+     block the upgrade: ask the user whether it waits, and leave its PLAN and prompts as they are.
+   - Step 1 already pulls `runbooks/check-in.md`, `runbooks/README.md`, `METHOD.md`, `AGENTS.md`
+     and the check-in report template. Pull `scripts/status.sh`, `prompts/README.md`,
+     `runbooks/register-repo.md`, `templates/step-plan-template.md`, `templates/planning-session.md`
+     and `templates/overview-template.md` in the same review-required group.
+   - If a Check-in STEP is `Planned` and its PLAN is already written in `Upcoming Prompts/`,
+     rewrite its substep table from the list at the top of the new `runbooks/check-in.md`.
+   - Pull `runbooks/splitting-repos.md` too: splitting a code repo in two is now run substep by
+     substep the same way.
+
+3. **STEP worktrees.** To give STEP worktrees one place and have each STEP's close-out clear them:
+   - Pull `scripts/check.sh`, `scripts/status.sh`, `scripts/links.sh` and
+     `scripts/setup-workspace.sh`, and copy the new `templates/worktrees-readme.md`.
+   - Pull these as one review-required group: `METHOD.md`, `AGENTS.md`,
+     `runbooks/collaboration.md`, `runbooks/check-in.md`, `coding-standards/shell.md` if you kept
+     it, and `prompts/README.md`. Steps 1 and 2 already pull some of them; take this step's
+     changes in the same review.
+   - Leave the worktrees you already have where they are. Each goes when its STEP closes, and
+     `check.sh --check-in` names any left behind, wherever it sits. One whose STEP is already
+     `Done` can go now, as the new `prompts/README.md` recipe step 7 says, or wait for the next
+     check-in.
+   - To clear STEP branches already merged, run this in each repo's main checkout, on the trunk
+     or on this upgrade's branch, putting your trunk's name in place of `<trunk>`.
+     `git branch --merged` lists only the branches whose commits the trunk holds. Git still
+     refuses one a worktree has checked out, or whose remote branch lacks a commit; leave those
+     to the next check-in:
+     ```bash
+     for b in $(git branch --merged <trunk> --format='%(refname:short)' | grep '^step-'); do git branch -d "$b"; done
+     ```
+
+4. **This guide.** Take the new `UPDATING-THROUGHSTONE.md` too. It holds the tags to make before
+   and after an upgrade, and what to do if you skip a later release.
+
+5. **Changes to the coding standards you kept.** For the new JSX accessibility plugin in
+   `web-ui.md`, UI tests in Swift Testing in `swift.md`, the published GraphQL over HTTP
+   specification in `graphql.md`, and JUnit 6 in `java.md`, merge the scaffold's change into each of
+   those files you kept rather than copying it over, since your copy may hold your own edits. If
+   your project lints JSX with `eslint-plugin-jsx-a11y`, the list above says how to move it to the
+   new plugin. A project on JUnit 5 can stay there: say so in your `java.md`.
 
 ### 2.1 migration
 
@@ -946,6 +1053,18 @@ Throughstone ships no updater tool, so an update is done by hand:
    implication/risk, recommendation, and whether it needs a tracked STEP.
 6. Apply only the reviewed changes the user explicitly approves, following the apply and STEP
    rules in §6 and §7, then run `./doctor.sh check`.
+7. If the user decides not to upgrade, offer to go through what the newer releases fix. Read
+   `https://github.com/mherschberg/Throughstone/blob/main/KNOWN-ISSUES.md`. It links each
+   release's list of the problems it fixed in the release before it. Read every list newer than
+   this project's release, newest first. This project's release is in its newest
+   `post-upgrade-Throughstone-` tag; with no such tag, it is the newest `### X migration` heading
+   in this file; if neither settles it, ask the user. If the lists are long, say so and ask
+   whether to upgrade instead. For each item, use its "how to tell" to check whether it has
+   happened here, and offer its fix if it has. An item about how agents behave can't be fixed
+   once: ask, item by item, whether to keep watching for it, and add each one the user wants to
+   `overview.md` under `## Watch for (staying on <release>)`, with this line under the heading:
+   "Watch for these quietly; raise one only when you see it happen." To stop watching for one,
+   delete its line; delete the heading when none is left.
 
 ## 4. Compare Model
 
@@ -1008,6 +1127,17 @@ Only apply when all of these are true:
   result
 - all files in the required update group are included
 
+Reserve, tag, then branch. If §7 makes the upgrade a STEP, reserve its number on the trunk first.
+Then, before the upgrade branch is created, tag the trunk branch in each affected repo, with the
+release you are upgrading to and today's date, and push the tag when you push the branch:
+
+```bash
+git tag -a pre-upgrade-Throughstone-<release>-<YYYY-MM-DD> -m "Before the Throughstone <release> upgrade" <trunk>
+```
+
+For example, `pre-upgrade-Throughstone-2.2-2026-12-15`. If a tag of that name already exists, ask
+the user what to do. Never move or replace an upgrade tag.
+
 Branch rule:
 
 - If the update meets the STEP threshold in §7, reserve a STEP and use the normal
@@ -1020,6 +1150,17 @@ After apply:
 1. Run the docs hub checks (`./doctor.sh check`).
 2. Preserve the update report in the branch or commit message.
 3. Tell the user what changed, what was skipped, and which manual review items remain.
+4. Once the upgrade has merged, tag the trunk branch in each affected repo the same way, dated the
+   day of the merge, and push the tag. If the user merges it, give them the commands.
+
+   ```bash
+   git tag -a post-upgrade-Throughstone-<release>-<YYYY-MM-DD> -m "After the Throughstone <release> upgrade" <trunk>
+   ```
+
+   The newest `post-upgrade-Throughstone-` tag says which release the project is on, and comparing
+   it with its `pre-upgrade-` tag shows what the upgrade changed.
+5. If `overview.md` has a `## Watch for (staying on …)` section, delete each item that a release
+   up to the one you upgraded to fixes, and the heading when none is left.
 
 ## 7. When To Make It A STEP
 
@@ -1038,5 +1179,5 @@ whatever the update touches. Use §6's scaffold-update branch and add no row to
 adds the STEPs after it.
 
 The STEP's PLAN can be thin: point to this guide, list the update groups under review, and
-define done as "report reviewed, selected updates applied, checks passed, and skipped/protected
-files recorded."
+define done as "report reviewed, selected updates applied, checks passed, skipped/protected files
+recorded, and the post-upgrade tags made."

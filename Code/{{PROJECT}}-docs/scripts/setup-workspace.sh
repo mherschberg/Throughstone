@@ -272,7 +272,7 @@ else
         # nothing but .git is what a failed clone leaves, and deleting it is safe. One with files
         # in it is somebody's work — an uncommitted `git init` over real content is a shape
         # init.sh itself refuses to destroy — so it is named and left for them to decide about.
-        if [ -z "$(ls -A "$loc" | grep -v '^\.git$')" ]; then
+        if [ -z "$(find "$loc" -mindepth 1 -maxdepth 1 ! -name .git -print -quit)" ]; then
           echo "           A clone leaves this when the remote has no commit on the branch its"
           echo "           HEAD names: fix that remote, delete $loc, and re-run this script."
         else

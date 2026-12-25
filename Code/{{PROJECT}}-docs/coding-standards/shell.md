@@ -61,8 +61,10 @@ read, and maintain. This is a guideline to weigh, not a hard gate.
 - Send **all error and diagnostic messages to STDERR** (`echo "..." >&2`); keep STDOUT for real
   output. Return meaningful **exit codes** (`0` success, non-zero failure).
 - Use a **`trap … EXIT`** to clean up temp files and resources even on failure
-  (`trap 'rm -f "${tmpfile}"' EXIT`). Check return values — `if cmd; then …` or `$?` — and inspect
-  individual stages of a pipeline via the **`PIPESTATUS`** array.
+  (`trap 'rm -f "${tmpfile}"' EXIT`). A script that starts something stops it the same way: a
+  Compose stack with its volumes (`docker compose down -v`), a container, a local cluster, a
+  simulator or emulator it booted, a scratch clone. Check return values — `if cmd; then …` or
+  `$?` — and inspect individual stages of a pipeline via the **`PIPESTATUS`** array.
 
 ## Testing
 - Every script passes ShellCheck and shfmt in CI.

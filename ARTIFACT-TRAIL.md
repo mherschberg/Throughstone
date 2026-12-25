@@ -13,6 +13,8 @@ shape is stable.
 |----------|----------------|-------------------|
 | Project brief | `Code/<project>-docs/overview.md` | The seed: users, scope, constraints, and risks. |
 | Local user profile | `.throughstone/local-user.md` | Per-machine settings for the active contributor: experience level sets the background assumed, communication style sets how much reasoning comes with a decision. |
+| Project rules | `Code/<project>-docs/rules.md` | The project's standing rules for agents and people, read every session and pruned at each check-in. |
+| Project notes | `Code/<project>-docs/notes.md` | Open work and notes that aren't a STEP, a rule or a risk. |
 | STEP roadmap | `prompts/STEP-index.md` | The project plan: every STEP, status, owner, and one-line scope. |
 | Architecture docs | `Code/<project>-docs/architecture/NN-*.md` | Current design: the system as it is supposed to work now. |
 | ADRs | `Code/<project>-docs/adr/ADR-NNNN-*.md` | Decision history: why important choices were made. |

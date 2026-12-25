@@ -3,7 +3,7 @@
 # init.sh — one-time bootstrap wizard.
 #
 # Turns this downloaded template into your project: detaches it from the template's git
-# origin, renames the {{PROJECT}} placeholder everywhere but init.sh, and sets up your repo(s).
+# origin, fills the {{PROJECT}} placeholder in the template's own files, and sets up your repo(s).
 # Run it once, from the workspace root, right after downloading.
 #
 # Flow:
@@ -312,7 +312,7 @@ choose_license_interactively() {
 # Bootstrap creates brand-new repos after deleting template history, so author identity must be
 # valid before any destructive work begins.
 preflight_git_commit() {
-  local tmp out status
+  local tmp out
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/throughstone-git-preflight.XXXXXX")"
 
   if out="$(
@@ -328,7 +328,6 @@ preflight_git_commit() {
     return 0
   fi
 
-  status=$?
   rm -rf "$tmp"
   echo "init.sh: Git is installed, but it cannot create commits with your current configuration." >&2
   [ -n "$out" ] && printf '%s\n\n' "$out" >&2
@@ -346,7 +345,7 @@ Then rerun:
 For more help, see Git's first-time setup guide:
   https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup
 EOF
-  exit "$status"
+  exit 1
 }
 
 # usage — document the automation surface. Flags override env vars; --non-interactive converts
@@ -498,7 +497,7 @@ command -v python3 >/dev/null 2>&1 || echo "Note: 'python3' not found — './doc
 # Every top-level entry Throughstone ships, pipe-delimited so entries with spaces stay intact. The
 # mono layout's stray-file warning in section 1 reads it too.
 # tests/init-fresh-template-guard.sh derives this from the template and fails if it drifts.
-TEMPLATE_ROOT_ENTRIES='|.github|.gitignore|AGENTS.md|ARTIFACT-TRAIL.md|CHANGELOG.md|CLAUDE.md|CODE_OF_CONDUCT.md|CONTRIBUTING.md|Code|LICENSE|README.md|SECURITY.md|TRADEMARK.md|Upcoming Prompts|brand|docs|doctor.sh|init.sh|prompts|tests|'
+TEMPLATE_ROOT_ENTRIES='|.github|.gitignore|AGENTS.md|ARTIFACT-TRAIL.md|CHANGELOG.md|CLAUDE.md|CODE_OF_CONDUCT.md|CONTRIBUTING.md|Code|KNOWN-ISSUES.md|LICENSE|README.md|SECURITY.md|TRADEMARK.md|Upcoming Prompts|brand|docs|doctor.sh|init.sh|prompts|tests|'
 
 # Every file Throughstone ships in the four folders section 2 deletes whole, .github/, tests/,
 # brand/ and docs/, one path per line. Check 6 reads it.
@@ -575,10 +574,12 @@ tests/check-docs-and-templates.sh
 tests/check-nothing-to-inspect.sh
 tests/check-repo-registry.sh
 tests/check-root-hygiene.sh
+tests/check-step-worktrees.sh
 tests/coding-standards-lists.sh
 tests/doc-contract.sh
 tests/doctor-dispatcher.sh
 tests/fixtures/gh-stub.sh
+tests/github-ci-starter.sh
 tests/gitlab-ci-starter.sh
 tests/init-adr-authority.sh
 tests/init-closing-report.sh
@@ -589,6 +590,7 @@ tests/init-mono-origin-reuse.sh
 tests/init-pre-boundary-checks.sh
 tests/init-retcon-mode.sh
 tests/init-trunk-branch.sh
+tests/known-issues-links.sh
 tests/links.sh
 tests/method-check-workflow.sh
 tests/registry-reader-parity.sh
@@ -693,6 +695,45 @@ fi
 #    AGENTS.md and doctor.sh point at a docs hub that does not exist, and the run exits 0.
 if [ ! -e "$ROOT/README.md" ] && [ ! -e "$ROOT/.github" ]; then
   refuse_not_fresh "Setup has already run here and stopped partway: README.md and .github/ are gone, but the template marker is not."
+fi
+
+# 8. Setup writes files the template does not ship: LICENSE, LICENSING.md, .gitignore and
+#    LICENSE-THROUGHSTONE in the repositories, the license posture in the docs hub, and an adopted
+#    codebase's STEP-1 PLAN and scratch README in Upcoming Prompts/. One already here is the user's,
+#    and writing over it would lose it without a word, so the run stops and names every one. Which
+#    of them a run writes depends on answers not yet given, so all are checked here, before the
+#    first question, and fixing what the stop names never means answering the questions twice. The
+#    user decides: move a file out to keep it, delete it to let setup write its own.
+SETUP_WRITES=(
+  LICENSING.md LICENSE-THROUGHSTONE
+  prompts/LICENSE prompts/LICENSING.md prompts/.gitignore prompts/LICENSE-THROUGHSTONE
+  "Code/{{PROJECT}}-docs/LICENSE" "Code/{{PROJECT}}-docs/LICENSING.md"
+  "Code/{{PROJECT}}-docs/.gitignore" "Code/{{PROJECT}}-docs/.throughstone/project-license"
+  "Upcoming Prompts/retcon/README.md"
+)
+EXISTING_WRITES=()
+for path in "${SETUP_WRITES[@]}" "Upcoming Prompts/"*-STEP-1-PLAN.md; do
+  if [ -e "$ROOT/$path" ] || [ -L "$ROOT/$path" ]; then EXISTING_WRITES+=("$path"); fi
+done
+if [ "${#EXISTING_WRITES[@]}" -gt 0 ]; then
+  {
+    echo
+    echo "************"
+    echo "*  NOTICE  *"
+    echo "************"
+    echo
+    echo "init.sh: setup stopped: it would replace files that are already here."
+    echo
+    printf '    %s\n' "${EXISTING_WRITES[@]}"
+    echo
+    echo "  Setup writes its own version of each of these. The template does not ship them, so they"
+    echo "  are yours, and setup will not replace them unless you say so. Nothing has been changed."
+    echo "  You can:"
+    echo "    - keep yours: move them out of this folder and run ./init.sh again. After setup, copy"
+    echo "      yours back over the new ones and commit them."
+    echo "    - let setup replace them: delete them and run ./init.sh again."
+  } >&2
+  exit 2
 fi
 
 say "Throughstone — setup"
@@ -1413,15 +1454,15 @@ rm -rf "$ROOT/.git"
 # it — that job belongs to Code/<project>-docs/LICENSE-THROUGHSTONE, which ships as
 # its own file and opens by saying what it does and does not cover. Drop the root LICENSE here.
 rm -f "$ROOT/LICENSE"
-# README/CHANGELOG/ARTIFACT-TRAIL are Throughstone-template files: the front door, release
-# history, and public explanation of the scaffold's output. After bootstrap they are stale
-# project content, and in multi-repo mode they would be stray files at the non-repo workspace
-# root. Drop them; generated-project context starts in the docs hub. Mono-repo projects can add
-# their own versions later.
+# README/CHANGELOG/KNOWN-ISSUES/ARTIFACT-TRAIL are Throughstone-template files: the front door,
+# release history, what older releases should watch for, and public explanation of the scaffold's
+# output. After bootstrap they are stale project content, and in multi-repo mode they would be
+# stray files at the non-repo workspace root. Drop them; generated-project context starts in the
+# docs hub. Mono-repo projects can add their own versions later.
 # The root .gitignore is the template maintainer's own. In multi-repo mode it belongs to no
 # repository, yet a search that honours ignore files, run from the workspace root, applies it to
 # every repo below. A mono root gets its own from write_gitignore.
-rm -f "$ROOT/README.md" "$ROOT/CHANGELOG.md" "$ROOT/ARTIFACT-TRAIL.md" "$ROOT/.gitignore"
+rm -f "$ROOT/README.md" "$ROOT/CHANGELOG.md" "$ROOT/KNOWN-ISSUES.md" "$ROOT/ARTIFACT-TRAIL.md" "$ROOT/.gitignore"
 # Community/health files describe the Throughstone template itself: contribution policy,
 # security contact, code of conduct, and trademark posture. Carrying them forward would leak the
 # template maintainer's contacts and assert Throughstone governance inside the user's project.
@@ -1441,12 +1482,24 @@ rm -rf "$ROOT/brand" "$ROOT/docs"
 # --- 3. Replace the {{PROJECT}} token + description -------------------------
 say "Renaming {{PROJECT}} -> ${SLUG} ..."
 # Replace placeholder contents before repo initialization, so no generated file holds an
-# unresolved scaffold token. Skip init.sh, here and in the two passes below: it is the generator,
-# not a generated file, and the copy a project keeps is the one the template shipped.
-grep -rlF '{{PROJECT}}' . --exclude-dir=.git 2>/dev/null | while read -r f; do
-  [ "$f" = ./init.sh ] && continue
-  SLUG="$SLUG" perl -pi -e 's/\Q{{PROJECT}}\E/$ENV{SLUG}/g' "$f"
-done
+# unresolved scaffold token.
+# fill_placeholder TOKEN VALUE - write VALUE for TOKEN in the template's own files that carry
+# placeholders: the root pointers, doctor.sh, the docs hub and prompts/. Only there, because the
+# rest of the folder can hold a file of the user's with the same text, and setup leaves it alone.
+# init.sh is not among them: it is the generator, not a generated file, and the copy a project
+# keeps is the one the template shipped. The hub is under its template name until the first pass
+# has run and under the slug after.
+fill_placeholder() {
+  local hub="Code/${SLUG}-docs" path f
+  [ -d "$hub" ] || hub="Code/{{PROJECT}}-docs"
+  for path in AGENTS.md CLAUDE.md doctor.sh "$hub" prompts; do
+    [ -e "$path" ] || continue
+    grep -rlF -- "$1" "$path" || true
+  done | while IFS= read -r f; do
+    TOKEN="$1" VALUE="$2" perl -pi -e 's/\Q$ENV{TOKEN}\E/$ENV{VALUE}/g' "$f"
+  done
+}
+fill_placeholder '{{PROJECT}}' "$SLUG"
 # Rename the docs hub before filling descriptions so later scans walk the generated path.
 [ -d "Code/{{PROJECT}}-docs" ] && mv "Code/{{PROJECT}}-docs" "Code/${SLUG}-docs"
 
@@ -1464,20 +1517,14 @@ mkdir -p "$ROOT/.throughstone"
 # even when proprietary projects intentionally have no project LICENSE.
 printf '%s\n' "$PROJECT_LICENSE_ID" > "$DOCS/.throughstone/project-license"
 
-# description: fill {{PROJECT_DESCRIPTION}} everywhere but init.sh (AGENTS.md + every
-# architecture/planning-session "About" blurb) so no literal placeholder is left dangling.
+# description: fill {{PROJECT_DESCRIPTION}} (AGENTS.md + every architecture/planning-session
+# "About" blurb) so no literal placeholder is left dangling.
 # The one-liner is just a seed — the kickoff can later expand any of these from overview.md.
-grep -rlF '{{PROJECT_DESCRIPTION}}' . --exclude-dir=.git 2>/dev/null | while read -r f; do
-  [ "$f" = ./init.sh ] && continue
-  DESC="$DESC" perl -pi -e 's/\Q{{PROJECT_DESCRIPTION}}\E/$ENV{DESC}/g' "$f"
-done
+fill_placeholder '{{PROJECT_DESCRIPTION}}' "$DESC"
 # Fill generated collaboration docs, and the method-check workflow's push filter, with the
 # actual initialized trunk branch. The scaffold keeps the placeholder only where
 # generated-project text should name the branch.
-grep -rlF '{{TRUNK_BRANCH}}' . --exclude-dir=.git 2>/dev/null | while read -r f; do
-  [ "$f" = ./init.sh ] && continue
-  TRUNK_BRANCH="$TRUNK_BRANCH" perl -pi -e 's/\Q{{TRUNK_BRANCH}}\E/$ENV{TRUNK_BRANCH}/g' "$f"
-done
+fill_placeholder '{{TRUNK_BRANCH}}' "$TRUNK_BRANCH"
 
 # The scaffold notice ships in the docs hub as Code/<project>-docs/LICENSE-THROUGHSTONE, so it is
 # already in place. Open-source project licenses are stamped separately into each repo in step 6;

@@ -4,9 +4,10 @@
 #
 # `layout:`, `- name:`, `location:` and `remote:` are read by the same pair of awk sub() calls,
 # written out several times across two files: scripts/check.sh keeps them in a `val()` function
-# per awk program that reads the registry — the declared layout, the check-in's fields, and the
-# workspace-root locations check 7 allows — and scripts/setup-workspace.sh has them inline, for
-# the location it clones into, the remote it clones from, and the layout it refuses to run under.
+# per awk program that reads the registry — the declared layout, the check-in's fields, the
+# workspace-root locations check 7 allows, and the repos check 11 asks — and
+# scripts/setup-workspace.sh has them inline, for the location it clones into, the remote it
+# clones from, and the layout it refuses to run under.
 # Nothing connects the copies. Teach check.sh to strip a single quote and leave setup-workspace.sh
 # alone, and the check-in reads `location: 'Code/api'` as Code/api while the clone loop still
 # clones it into a directory whose name starts with a quote.
@@ -67,13 +68,13 @@ add_reader() {
 
 # --- 1. Extract the expressions from the scripts --------------------------------
 # The guards on check.sh read content, never line numbers: it has to hold at least as many lines
-# that strip a key: prefix as it has awk programs that read the registry, three, and every such
+# that strip a key: prefix as it has awk programs that read the registry, four, and every such
 # line has to open a val() function, the one shape the extraction below runs.
 check_hits="$(copies "$CHECK" | awk 'END { print NR }')"
 setup_hits="$(copies "$SETUP" | awk 'END { print NR }')"
 check_vals="$(copies "$CHECK" | grep -cF 'function val(')"
-[ "$check_hits" -ge 3 ] \
-  || bad "check.sh has $check_hits line(s) stripping a key: prefix, fewer than its three awk programs that read the registry — check how the others now read their fields"
+[ "$check_hits" -ge 4 ] \
+  || bad "check.sh has $check_hits line(s) stripping a key: prefix, fewer than its four awk programs that read the registry — check how the others now read their fields"
 [ "$check_vals" = "$check_hits" ] \
   || bad "check.sh has $check_hits line(s) stripping a key: prefix and $check_vals of them sit in a val() function, which is the only shape this file knows how to run — teach the extraction below the shape the rest have, or keep every strip on one line with a val() header"
 [ "$setup_hits" -ge 3 ] \

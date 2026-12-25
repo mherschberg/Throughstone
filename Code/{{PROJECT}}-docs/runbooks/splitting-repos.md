@@ -3,13 +3,15 @@
 > **How to run:** Two cases behind one procedure. Answer the three questions in **Before you
 > start**, then go to your case — you don't pick which, it falls out of the first answer, and a
 > mono-repo-for-now project that wants one repo out runs Case 2 first and then Case 1.
-> Tell your agent *"run the split"* and it follows this file.
+> Run Case 1 like any STEP: *"run substep N.1"*, then the next, from the breakpoints under
+> *Substeps* below. Run Case 2 in one chat, from its first step to its last, stopping at each
+> **Stop**.
 > - **Case 1 — Splitting a code repo in two.** The ordinary one: a repo grew two things that
 >   should ship separately. Any number of times.
 > - **Case 2 — Converting mono-repo-for-now to multi-repo.** At most once per project, and only
 >   if you started mono (`METHOD.md` §7). The workspace root stops being a repo.
 >
-> **Do the whole split on one machine, in one go.** It turns on local state no repo carries — the
+> **Do the whole split on one machine, without handing it off partway.** It turns on local state no repo carries — the
 > build directory, the files you carry across by hand, the mapping you wrote down — so a
 > half-finished one does not hand off.
 >
@@ -94,7 +96,11 @@ The usual breakpoints:
 - *Case 2, typically four:* **N.1** pre-flight and backup (steps 1–3) · **N.2** build the new repos
   beside (steps 5–7) · **N.3** assemble and verify the workspace (steps 8–10) · **N.4** swap and
   retire (steps 11–12). Steps 4 and 13 are the STEP's own bookkeeping rather than work inside it,
-  which is also why they are the pair a project skips together.
+  which is also why they are the pair a project skips together. **These four are a record, not
+  commands:** the STEP's number is reserved part-way (step 4) and its PLAN is written last (step
+  13), so no substep command exists to wait for. If step 4 sets the row `In progress`,
+  `./doctor.sh status` points at a PLAN in `Upcoming Prompts/` until step 13 writes it: carry on
+  in the same chat.
 
 A split that extracts several repos at once, or that stops at a boundary these don't anticipate,
 names its own. The point of naming them is that the PLAN should show where a half-finished split

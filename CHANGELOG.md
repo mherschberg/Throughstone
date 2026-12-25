@@ -9,6 +9,136 @@ any project built with it.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-24
+
+This release is about what agents leave behind: rules scattered through tools' memories, worktrees
+and branches nobody clears away, and check-ins too long to follow. Agents' standing rules now have a
+home that every session reads and the check-in prunes. A check-in runs one substep at a time. STEPs
+worked side by side in git worktrees keep them in one place, and a STEP's close-out clears them
+away. Four coding standards catch up with the tools they name. Have a 2.1 project? Staying is fine:
+the 2.2 section of `UPDATING-THROUGHSTONE.md` opens with the problems in 2.1 to watch for, and if
+you upgrade, nothing in your project needs migrating. `METHOD.md` gives the method version as 1.3,
+up from 1.2.
+
+### Agents' rules and notes
+
+- **New:** agents' rules get a home, and the check-in prunes them. A standing rule from the user used
+  to end up wherever an agent wrote it, usually in the tool's own memory: on one machine, for one
+  tool, outside git, where no check-in looks, so rules piled up and rarely retired. Now the
+  project's rules live in the docs hub's `rules.md`, which every session reads, and each person's
+  in a `## Rules` section of their `.throughstone/local-user.md`; where they conflict, the project
+  rule wins. An agent turns a comment such as *"don't do that"* into a standing rule only after
+  rewriting it as the rule the user meant and getting the user's approval of the wording and of
+  which file it goes in. Open work and notes that aren't a STEP, a rule or a risk go in a new
+  `notes.md`. The check-in now also reviews the project's runbooks, every rule in both rule
+  files, `notes.md`, and any coding standards the user names. The new
+  `runbooks/gather-agent-rules.md` moves rules kept elsewhere into these files, with the user
+  confirming each group: an upgrade runs it once, and adopting a codebase offers it for the
+  adopted code's agent-instruction files. *(Upgrade step 1.)*
+
+### Check-ins and repo splits
+
+- **Changed:** the check-in runs one substep at a time. A check-in used to be the one STEP run whole:
+  *"run the check-in"* ran its review of the docs and its test run in one go. Now it has eight
+  substeps, each started with *"run substep N.M"* like any other STEP's, so you can stop between
+  them. Comparing the code against the docs and the docs against the code are now two substeps
+  that only take notes, each in a fresh chat without reading the other's findings, so one
+  direction's answers don't steer the other. A third substep applies the fixes and asks you to rule
+  where the two disagree. The check-in report follows the substeps, with new sections for the
+  `check.sh --check-in` results, the repo registry and those disagreements, and `./doctor.sh
+  status` gives a check-in the same advice as any other STEP. The runbook also drops text that
+  repeated `check.sh`'s messages and the security-review triggers. Code a check-in finds has
+  drifted from a doc is now always filed as a bug or follow-up STEP; the only code a check-in
+  changes is a small fix to clear a failing test. It asks which periodic audits to run instead of
+  choosing, and it no longer adds a `## Role in <project>` section to the docs hub's README or
+  `prompts/README.md`, which are Throughstone's own files. Finish a check-in that's under way before
+  you upgrade. *(Upgrade step 2.)*
+- **Changed:** splitting one code repo in two, whose runbook also said to run it whole with *"run the
+  split"*, is now run substep by substep too; converting a mono-repo-for-now project still runs in
+  one chat, stopping where the runbook marks. *(Upgrade step 2.)*
+- **Changed:** the check-in report's Drift section is easier to read. Its one table, a row per area
+  reviewed, grew too wide and long to scan, so each area is now a heading of its own with a small
+  table under it. *(Upgrade step 1.)*
+
+### STEP worktrees
+
+- **New:** STEP worktrees get one place, and a STEP's close-out clears them away. Agents often run
+  STEPs side by side in git worktrees, but the method named no place for them and its close-out
+  never removed them, so worktrees, merged STEP branches and their build output piled up on the
+  user's disk. Now a STEP worked in worktrees keeps them in `worktrees/step-NNNN/` at the workspace
+  root, a folder that is never committed, and its close-out removes each worktree and deletes the
+  merged branch, forcing neither: whatever git refuses goes to the user. `check.sh --check-in`
+  names what is left in every registered repo: a worktree whose STEP is Done or Abandoned, one
+  outside `worktrees/`, one whose folder is gone, and a merged STEP branch. The method also says to
+  keep build output in ignored folders, share heavy dependencies between copies, give each copy its
+  own Compose name and ports, run one heavy job at a time, and have run scripts stop what they
+  start. In an existing project, worktrees it already has stay where they are until their STEP
+  closes. *(Upgrade step 3.)*
+- **Fixed:** the helper scripts work from a worktree of the docs hub. `check.sh`, `status.sh` and
+  `links.sh` now find the workspace when they run from a worktree of the docs hub that sits inside
+  the workspace, and `links.sh` no longer fails on an agent tool's own worktree inside the docs hub.
+  *(Upgrade step 3.)*
+
+### Adopting a codebase
+
+- **Fixed:** adoption leaves another team's decisions to that team. When you adopt a codebase and say
+  someone else owns part of it, a decision about how that part should work from now on is written
+  as a **Proposed** ADR naming its owner, who accepts it, even if you ask for it to be set now.
+  Before, it landed **Accepted** on your word alone, so it read as settled to any agent working in
+  that code. An existing project needs this only if it is still adopting. *(Upgrade step 1.)*
+
+### Coding standards
+
+- **Changed:** the web UI standard lints JSX with eslint-plugin-jsx-a11y-x.
+  `coding-standards/web-ui.md` now names this fork, kept by the ESLint community, instead of
+  eslint-plugin-jsx-a11y, which doesn't support ESLint 10. ESLint 9 reached end of life on
+  6 August 2026. *(Upgrade step 5.)*
+- **Changed:** the Swift standard allows UI tests in Swift Testing. From Xcode 27.3, UI tests can use
+  Swift Testing or XCTest; performance tests still use XCTest. *(Upgrade step 5.)*
+- **Changed:** the GraphQL standard follows the published GraphQL over HTTP specification instead of
+  its draft. The status codes it gives are the same. *(Upgrade step 5.)*
+- **Changed:** the Java standard names JUnit 6 instead of JUnit 5. *(Upgrade step 5.)*
+
+### Checks
+
+- **Fixed:** `links.sh` accepts footnotes. A footnote definition such as `[^1]: Some text.` looks
+  like a reference-link definition, and `links.sh` read its first word as a link to a missing file,
+  so `./doctor.sh links` failed on any docs-hub page that used a footnote. A footnote's text is now
+  read as prose, and a link inside it is still checked. *(Upgrade step 3.)*
+
+### Setup
+
+- **Fixed:** `init.sh` no longer writes over files of yours. Setup used to replace, without a word,
+  any `LICENSE`, `LICENSING.md`, `.gitignore` or `LICENSE-THROUGHSTONE` already in `prompts/`, the
+  docs hub or (mono-repo) the workspace root, and any STEP-1 PLAN or retcon scratch README already in
+  `Upcoming Prompts/`. Now it stops before the first question, names every such file, and changes
+  nothing: move them out and run it again to keep yours, or delete them and run it again to let
+  setup write its own. `--dry-run` stops the same way. Setup also fills `{{PROJECT}}`,
+  `{{PROJECT_DESCRIPTION}}` and `{{TRUNK_BRANCH}}` only in the template's own files (`AGENTS.md`,
+  `CLAUDE.md`, `doctor.sh`, the docs hub and `prompts/`), not in other files that happen to
+  contain them, such as your own code templates in `Code/`.
+- **Fixed:** `init.sh` exits 1 when Git can't make commits. Setup checks first that Git has your name
+  and email, and stops before the first question when it doesn't. Since 1.5 it printed how to set
+  them and then exited 0, so a script or agent running setup took the stop for a success. Nothing to
+  do in an existing project: setup runs once.
+
+### Upgrading
+
+- **New:** an upgrade is tagged before and after. `UPDATING-THROUGHSTONE.md` now has the agent tag
+  the trunk branch of each repo an upgrade touches, before the upgrade branch is created
+  (`pre-upgrade-Throughstone-<release>-<YYYY-MM-DD>`) and again once the upgrade has merged
+  (`post-upgrade-Throughstone-<release>-<YYYY-MM-DD>`), and push both tags. The pair shows what
+  the upgrade changed, and the newest `post-upgrade-` tag says which release the project is on.
+  *(Upgrade step 4.)*
+- **New:** if you stay on an older release, the upgrade guide now goes through what newer releases
+  fix. When you decide not to upgrade, the agent reads `KNOWN-ISSUES.md` on GitHub, which links each
+  newer release's list of problems to watch for, checks which have happened in your project, and
+  offers the fixes. With your OK, item by item, it notes the ones about how agents behave in
+  `overview.md` and watches for them quietly from then on; delete a line to stop.
+  *(Upgrade step 4.)*
+- **Changed:** `METHOD.md` gives the method version as 1.3, up from 1.2, for the rules, check-in and
+  worktree changes above. *(Upgrade step 1.)*
+
 ## [2.1.0] - 2026-12-13
 
 A smaller release than 2.0, mostly about how a STEP is planned and checked, and about coding
@@ -1338,7 +1468,8 @@ software **architecture-first** with an AI coding agent.
   mono-repo-for-now layouts; license selection and stamping.
 - **Brand assets** and the throughstone.org documentation site.
 
-[Unreleased]: https://github.com/mherschberg/Throughstone/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/mherschberg/Throughstone/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/mherschberg/Throughstone/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/mherschberg/Throughstone/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mherschberg/Throughstone/compare/v1.7.1...v2.0.0
 [1.7.1]: https://github.com/mherschberg/Throughstone/compare/v1.7.0...v1.7.1

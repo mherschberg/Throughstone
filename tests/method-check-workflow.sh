@@ -12,11 +12,12 @@
 # The step runs the doctor from one of two places, and this test covers both. In a docs hub that
 # is its own repository, as in multi-repo CI, the step runs scripts/check.sh at the root. Under a
 # mono project's workspace root it runs Code/<project>-docs/scripts/check.sh, even when the root
-# has a scripts/check.sh of its own.
+# has a scripts/check.sh of its own. With no check.sh in either place, the step fails with its own
+# message and runs nothing else.
 #
 # Nothing here parses YAML, so the step is lifted out of the workflow as text. A wrong lift cannot
-# pass: an empty one is reported, and every run must print the doctor's own RESULT line, so a step
-# that never reaches the doctor fails its case.
+# pass: an empty one is reported, and every run with a doctor must print the doctor's own RESULT
+# line, so a step that never reaches the doctor fails its case.
 
 set -uo pipefail
 export LC_ALL=C
@@ -124,6 +125,11 @@ own_check() {
   printf '#!/usr/bin/env bash\necho "project check: ok"\n' > "$1/../../scripts/check.sh"
 }
 
+# no_doctor HUB — take the docs hub's scripts/check.sh away. The repository has no other.
+no_doctor() {
+  rm "$1/scripts/check.sh"
+}
+
 # gate LABEL REPO HUB [BREAK] — clone REPO in place of the job's checkout step, run BREAK on the
 # docs hub inside the clone (HUB is its path there), then run the doctor step from the clone's
 # root. PLATFORM picks the step: github, or gitlab, which first places the hub's GitLab job at the
@@ -166,6 +172,15 @@ outcome() {
   esac
 }
 
+# no_doctor_outcome LABEL — the step must fail, and print its own message and nothing else: a
+# step that went on to run a check.sh that is not there would print the shell's error too.
+no_doctor_outcome() {
+  local label="$1"
+  [ "$GATE_STATUS" -ne 0 ] || bad "$label — expected the step to fail, got exit 0"
+  [ "$GATE_OUT" = "No Throughstone check.sh found." ] \
+    || { bad "$label — expected only 'No Throughstone check.sh found.', got:"; printf '%s\n' "$GATE_OUT" | tail -5 >&2; }
+}
+
 multi="$(bootstrap multi)" || exit 1
 mono="$(bootstrap mono)"   || exit 1
 
@@ -185,6 +200,12 @@ for PLATFORM in github gitlab; do
     && outcome "$PLATFORM: mono workspace root, doctor failing" fail
   gate "$PLATFORM-mono-own-check" "$mono" "Code/$SLUG-docs" own_check \
     && outcome "$PLATFORM: mono workspace root, own scripts/check.sh, doctor failing" fail
+
+  # No check.sh in either place the step looks.
+  gate "$PLATFORM-hub-no-doctor" "$multi/Code/$SLUG-docs" . no_doctor \
+    && no_doctor_outcome "$PLATFORM: hub repository, no check.sh"
+  gate "$PLATFORM-mono-no-doctor" "$mono" "Code/$SLUG-docs" no_doctor \
+    && no_doctor_outcome "$PLATFORM: mono workspace root, no check.sh"
 done
 
 if [ "$failures" -ne 0 ]; then

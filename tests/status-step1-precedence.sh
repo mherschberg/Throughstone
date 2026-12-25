@@ -2,7 +2,9 @@
 #
 # Regression coverage for the STEP-1 row's authority over its own substeps in status.sh, for who
 # owns the STEP-1 close-out in a team, for how the resolver reads an Abandoned or zero-padded
-# substep, and for how it reports a substep status it does not recognize.
+# substep, and for how it reports a substep status it does not recognize. It also covers how the
+# index parser drops comments, which open substep comes first when rows are out of order, and how
+# an open lettered conditional substep is named.
 #
 # METHOD.md §10 resolves the next action top-down and the first matching rule wins, with the
 # index authoritative for which STEP is next. The substep rules sit near the top of that walk,
@@ -81,8 +83,10 @@ write_index \
 '| STEP-1 | Architecture | | Done | | Fixture |' \
 "$open_substeps"
 output="$(run_status)"
+assert_contains "$output" 'Architecture (STEP-1) complete ('
 assert_contains "$output" 'implementation not yet outlined.'
 assert_contains "$output" 'run the planning session'
+assert_absent "$output" 'STEP-1 done; implementation not yet outlined.'
 assert_absent "$output" "$reminder"
 assert_absent "$output" 'Run STEP-1.7'
 assert_absent "$output" 'Architecture (STEP-1) in progress'
@@ -274,5 +278,112 @@ write_index \
 output="$(run_status 2>&1)"
 assert_contains "$output" 'Run STEP-1.08: API Design.'
 assert_absent "$output" 'value too great for base'
+
+# STEP-1 Done with no substep row at all has its own wording. The case at the top of this file
+# reaches the arm beside it, whose line ends with the same words, so each asserts the part only
+# it prints.
+write_index \
+'| STEP-1 | Architecture | | Done | | Fixture |' \
+''
+output="$(run_status)"
+assert_contains "$output" 'STEP-1 done; implementation not yet outlined.'
+assert_contains "$output" 'run the planning session'
+assert_absent "$output" 'Architecture (STEP-1) complete ('
+
+# The parser strips comments rather than skipping lines that hold them. A row carrying a note
+# stays a row: here the STEP in flight, the highest row, carries one, and the row above it
+# carries two, which must both close on their own line and leave the next row readable.
+write_index \
+'| STEP-1 | Architecture | | Done | | Fixture |
+| STEP-2 | Payments | | Planned | | <!-- after the audit --> see <!-- and the review --> |
+| STEP-3 | Build | | In progress | | <!-- waiting on design --> |' \
+"$final_substeps"
+output="$(run_status)"
+assert_contains "$output" 'Building — STEP-3 (Build) is In progress.'
+
+# Control: the same index without the notes resolves the same way, so the notes are all the case
+# above adds.
+write_index \
+'| STEP-1 | Architecture | | Done | | Fixture |
+| STEP-2 | Payments | | Planned | | see |
+| STEP-3 | Build | | In progress | | Fixture |' \
+"$final_substeps"
+assert_contains "$(run_status)" 'Building — STEP-3 (Build) is In progress.'
+
+# Rows wholly inside a comment block are examples, not work: an In-progress STEP and an open
+# substep written there are not read, and the answer is the uncommented rows'.
+write_index \
+'| STEP-1 | Architecture | | Done | | Fixture |
+<!--
+| STEP-3 | Example in flight | | In progress | | Fixture |
+-->
+| STEP-2 | Ordinary implementation | | Planned | | Fixture |' \
+"$final_substeps"
+output="$(run_status)"
+assert_contains "$output" 'next up is STEP-2 (Ordinary implementation).'
+
+write_index \
+'| STEP-1 | Architecture | | In progress | | Fixture |' \
+"$final_substeps
+<!-- example rows:
+| 1.9 | Example session | Planned | architecture/09-example.md |
+-->"
+assert_contains "$(run_status)" 'all 2 substeps are final, but the STEP-1 row is still "In progress".'
+
+# Control: uncommented, the same substep row is the next action.
+write_index \
+'| STEP-1 | Architecture | | In progress | | Fixture |' \
+"$final_substeps
+| 1.9 | Example session | Planned | architecture/09-example.md |"
+assert_contains "$(run_status)" 'Run STEP-1.9: Example session.'
+
+# The lowest open substep is the lowest by number, whatever order the rows are in. Descending rows:
+write_index \
+'| STEP-1 | Architecture | | In progress | | Fixture |' \
+'| 1.8 | API Design | Planned | architecture/08-api-design.md |
+| 1.7 | Data Model | Planned | architecture/07-data-model.md |
+| 1.1 | System Overview | Done | architecture/01-system-overview.md |'
+assert_contains "$(run_status)" 'Run STEP-1.7: Data Model.'
+
+# Numbers, not text: 1.6 comes before 1.14, though "1.14" sorts first as a string.
+write_index \
+'| STEP-1 | Architecture | | In progress | | Fixture |' \
+'| 1.14 | Cross-Cutting Review | Planned | architecture/14-cross-cutting-review.md |
+| 1.6 | Security | Planned | architecture/06-security.md |'
+assert_contains "$(run_status)" 'Run STEP-1.6: Security.'
+
+# A lettered conditional sorts after its base number and before the next one. Rows listed against
+# that order: 1.6 first while it is open, then 1.6a once 1.6 is Done, ahead of 1.7.
+lettered_rows() {
+  printf '| 1.7 | Data Model | Planned | architecture/07-data-model.md |\n'
+  printf '| 1.6a | Identity & Auth | Planned | architecture/06a-identity-auth.md |\n'
+  printf '| 1.6 | Security | %s | architecture/06-security.md |\n' "$1"
+}
+write_index '| STEP-1 | Architecture | | In progress | | Fixture |' "$(lettered_rows Planned)"
+assert_contains "$(run_status)" 'Run STEP-1.6: Security.'
+write_index '| STEP-1 | Architecture | | In progress | | Fixture |' "$(lettered_rows Done)"
+assert_contains "$(run_status)" 'Run STEP-1.6a: Identity & Auth — invoke it BY NAME'
+
+# An open lettered substep is invoked by name, and the example names the session its Session label
+# starts with. A label that starts with none of them gets the generic example, including the two
+# whose first word only begins like one: "Authoring" is not auth, and desktop publishing is not a
+# desktop app.
+lettered_example() {
+  write_index \
+'| STEP-1 | Architecture | | In progress | | Fixture |' \
+"| 1.6 | Security | Done | architecture/06-security.md |
+| 1.6a | $1 | Planned | architecture/06a-conditional.md |"
+  assert_contains "$(run_status)" "Run STEP-1.6a: $1 — invoke it BY NAME (e.g. \"$2\"), not by number."
+}
+lettered_example 'Identity & Auth'                     'run the identity-auth session'
+lettered_example 'Auth providers'                      'run the identity-auth session'
+lettered_example 'Native app shell'                    'run the native-app session'
+lettered_example 'Mobile app'                          'run the native-app session'
+lettered_example 'Desktop app'                         'run the native-app session'
+lettered_example 'Privacy & consent'                   'run the privacy session'
+lettered_example 'Data governance'                     'run the privacy session'
+lettered_example 'Payments'                            'run the conditional session by name'
+lettered_example 'Authoring conventions & style guide' 'run the conditional session by name'
+lettered_example 'Desktop publishing pipeline'         'run the conditional session by name'
 
 echo "status.sh STEP-1 row precedence: PASS"

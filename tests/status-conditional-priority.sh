@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Regression coverage for conditional-session priority in status.sh, for the per-title arms that
-# answer for whichever STEP is In progress, and for naming that STEP's owner.
+# answer for whichever STEP is In progress, and for naming that STEP's owner. Also for the answer
+# when no arm applies, and for an option passed to a script that takes none.
 
 set -euo pipefail
 export LC_ALL=C
@@ -104,38 +105,13 @@ output="$(run_status "$index")"
 assert_contains "$output" \
   'identify its lowest open substep'
 
-# A Check-in STEP is the one STEP invoked whole (METHOD.md §10 rule 6): its two substeps are fixed
-# and runbooks/check-in.md is their prompt, so nobody ever authors substep prompts for it. Without
-# an arm of its own it takes the generic guidance and is told to wait for a command that will never
-# be written, which is why both halves are asserted — the command it must wait for, and the one it
-# must not be sent after.
+# A Check-in STEP is run substep by substep like any other (runbooks/check-in.md), so it gets the
+# ordinary substep guidance.
 write_index "$index" \
 '| STEP-1 | Architecture | | Done | | Fixture |
 | STEP-20 | Check-in: phase 1 | | In progress | | Fixture |'
-output="$(run_status "$index")"
-assert_contains "$output" \
-  'wait for "run the check-in"'
-assert_absent "$output" \
-  'identify its lowest open substep'
-
-# The scope after the title is optional (METHOD.md §5), so the bare row resolves the same way.
-write_index "$index" \
-'| STEP-1 | Architecture | | Done | | Fixture |
-| STEP-20 | Check-in | | In progress | | Fixture |'
 assert_contains "$(run_status "$index")" \
-  'wait for "run the check-in"'
-
-# The same rule the conditional arm keeps, for the same reason: the match is the documented row
-# title, not the word. A project whose product is checking people in has STEPs of its own, and
-# sending that feature work into the doc-drift runbook is worse than the generic answer.
-write_index "$index" \
-'| STEP-1 | Architecture | | Done | | Fixture |
-| STEP-20 | Check-in flow | | In progress | | Fixture |'
-output="$(run_status "$index")"
-assert_contains "$output" \
   'identify its lowest open substep'
-assert_absent "$output" \
-  'run the check-in'
 
 # With no conditional follow-up in the index, the resolver should select ordinary planned work.
 write_index "$index" \
@@ -167,5 +143,38 @@ write_index "$index" \
 | STEP-2 | Payments | | In progress | | Fixture |'
 output="$(run_status "$index")"
 assert_absent "$output" 'owned by'
+
+# A STEP whose status no arm reads leaves the resolver with no answer, and it says so rather than
+# guessing. This pins the fallback's wording only: which statuses ought to reach it is not asked
+# here.
+write_index "$index" \
+'| STEP-1 | Architecture | | Done | | Fixture |
+| STEP-2 | Ordinary implementation | | Blocked | | Fixture |'
+output="$(run_status "$index")"
+assert_contains "$output" 'Indeterminate from the index alone.'
+assert_contains "$output" 'resolve by hand via the next-action resolver in'
+assert_contains "$output" 'METHOD.md §10.'
+
+# Control: the same STEP Planned has an answer.
+write_index "$index" \
+'| STEP-1 | Architecture | | Done | | Fixture |
+| STEP-2 | Ordinary implementation | | Planned | | Fixture |'
+assert_absent "$(run_status "$index")" 'Indeterminate'
+
+# status.sh takes no options, so one passed is a usage error on stderr, exit 2, and no report.
+set +e
+unknown_err="$(THROUGHSTONE_STEP_INDEX="$index" "$STATUS" --verbose 2>&1 >/dev/null)"
+unknown_out="$(THROUGHSTONE_STEP_INDEX="$index" "$STATUS" --verbose 2>/dev/null)"
+unknown_status=$?
+set -e
+[ "$unknown_status" -eq 2 ] || {
+  printf 'FAIL: expected status.sh --verbose to exit 2, got %s\n' "$unknown_status" >&2
+  exit 1
+}
+assert_contains "$unknown_err" 'status.sh: unknown option: --verbose'
+[ -z "$unknown_out" ] || {
+  printf 'FAIL: expected status.sh --verbose to print nothing on stdout, got:\n%s\n' "$unknown_out" >&2
+  exit 1
+}
 
 echo "status.sh conditional priority + In-progress arms: PASS"

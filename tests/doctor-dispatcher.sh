@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Regression coverage for the root doctor.sh wrapper and the docs-hub dispatcher it execs.
+# Regression coverage for the root doctor.sh wrapper and the docs-hub dispatcher it execs, and for
+# what each prints when what it runs is missing.
 
 set -euo pipefail
 export LC_ALL=C
@@ -131,5 +132,60 @@ set -e
   exit 1
 }
 assert_contains "$help_extra_output" "doctor.sh: unknown command: extra"
+
+# -h is the short form of --help: the same text, exit 0.
+set +e
+short_help_output="$("$ROOT/doctor.sh" -h 2>&1)"
+short_help_status=$?
+set -e
+[ "$short_help_status" -eq 0 ] && [ "$short_help_output" = "$help_output" ] || {
+  printf 'FAIL: expected doctor.sh -h to print the --help text and exit 0, got %s:\n%s\n' \
+    "$short_help_status" "$short_help_output" >&2
+  exit 1
+}
+
+# expect_missing LABEL EXPECTED CMD... — CMD exits 1 and names what it could not run on stderr,
+# and runs nothing in its place.
+expect_missing() {
+  local label="$1" expected="$2" err out status
+  shift 2
+  set +e
+  err="$("$@" 2>&1 >/dev/null)"
+  out="$("$@" 2>/dev/null)"
+  status=$?
+  set -e
+  [ "$status" -eq 1 ] || {
+    printf 'FAIL: expected %s to exit 1, got %s\n' "$label" "$status" >&2
+    exit 1
+  }
+  assert_contains "$err" "$expected"
+  [ -z "$out" ] || {
+    printf 'FAIL: expected %s to print nothing on stdout, got:\n%s\n' "$label" "$out" >&2
+    exit 1
+  }
+}
+
+# Every command above reached its helper, so these are their controls: the same fixture with one
+# helper gone, and one no longer executable. The dispatcher names the helper it could not run.
+fixture_abs="$(cd "$fixture" && pwd)"
+rm "$fixture/Code/acme-docs/scripts/links.sh"
+expect_missing "doctor.sh links with links.sh gone" \
+  "doctor.sh: helper is missing or not executable: $fixture_abs/Code/acme-docs/scripts/links.sh" \
+  "$fixture/doctor.sh" links
+chmod -x "$fixture/Code/acme-docs/scripts/status.sh"
+expect_missing "doctor.sh status with status.sh not executable" \
+  "doctor.sh: helper is missing or not executable: $fixture_abs/Code/acme-docs/scripts/status.sh" \
+  "$fixture/doctor.sh" status
+
+# One level up, the same for both root wrappers: the one init.sh stamps and the one
+# setup-workspace.sh writes. Each names the dispatcher it could not run.
+chmod -x "$fixture/Code/acme-docs/scripts/doctor.sh"
+expect_missing "the root doctor.sh with the dispatcher not executable" \
+  "doctor.sh: dispatcher is missing or not executable: $fixture_abs/Code/acme-docs/scripts/doctor.sh" \
+  "$fixture/doctor.sh" help
+rm "$setup_fixture/Code/acme-docs/scripts/doctor.sh"
+expect_missing "the setup-workspace.sh wrapper with the dispatcher gone" \
+  "doctor.sh: dispatcher is missing or not executable: $setup_fixture_abs/Code/acme-docs/scripts/doctor.sh" \
+  "$setup_fixture/doctor.sh" status
 
 echo "doctor.sh dispatcher: PASS"

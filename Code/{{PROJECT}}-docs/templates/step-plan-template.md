@@ -52,11 +52,11 @@
      For later STEPs, the Status column above is where each substep's status lives, and each
      substep gets a prompt authored from templates/substep-prompt-template.md unless the STEP is
      thin (step 5 of the recipe in prompts/README.md says which). A Check-in STEP is
-     thin: no prompts are authored — its two substeps are doc-drift/conditional-coverage
-     reconciliation (N.1) and the full test run (N.2) defined in runbooks/check-in.md; this
-     PLAN just points there. A late conditional-session follow-up STEP is also thin: its
-     one substep points directly to the applicable conditional-*.md template and records the
-     exact by-name invocation plus the assigned output-doc number; title its index row
+     thin: no prompts are authored — its eight substeps are listed in runbooks/check-in.md;
+     copy them into the table above, and this PLAN just points there. A late conditional-session
+     follow-up STEP is also thin: its one substep points directly to the applicable
+     conditional-*.md template and records the exact by-name invocation plus the assigned
+     output-doc number; title its index row
      "Conditional session: <topic>" so the resolver prioritizes it. An Incident STEP is also
      thin: no prompts are authored — its substeps are
      RCA (N.1), find similar (N.2), and fix/harden (N.3) defined in

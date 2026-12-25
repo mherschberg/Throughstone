@@ -96,7 +96,7 @@ production software, get review from an experienced engineer.
 > things from scratch is exactly what this is built to do.
 >
 > Already have an AI agent open on your computer? You can let it drive the setup, too — just
-> tell it: *"Read https://github.com/mherschberg/Throughstone/blob/v2.1.0/README.md and walk
+> tell it: *"Read https://github.com/mherschberg/Throughstone/blob/v2.2.0/README.md and walk
 > me through getting started, one step at a time."* It can explain each command and, with
 > your go-ahead, run them for you.
 
@@ -114,10 +114,10 @@ production software, get review from an experienced engineer.
    name you want the project to have (e.g. `acme` or `MyCoolMobileApp`, not `Throughstone`). Two ways:
    - **Clone the latest release** into a project-named folder (e.g. `acme`):
      ```bash
-     git clone --branch v2.1.0 https://github.com/mherschberg/Throughstone.git acme
+     git clone --branch v2.2.0 https://github.com/mherschberg/Throughstone.git acme
      cd acme
      ```
-     `--branch` takes a tag here, so this pins the **2.1 release**. Without the flag you get
+     `--branch` takes a tag here, so this pins the **2.2 release**. Without the flag you get
      `main`, which holds the latest release: Throughstone is built on other branches and
      reaches `main` only when a release ships. Releases are listed under
      [Releases](https://github.com/mherschberg/Throughstone/releases). Git will note a
@@ -269,12 +269,15 @@ your-project/                    ← workspace shell (per-machine, not a repo)
 ├── doctor.sh                    ← small wrapper that runs the status/check/links helpers
 ├── prompts/                     ← [repo] prompts/STEP-index.md roadmap + archived STEP plans/prompts
 ├── Upcoming Prompts/            ← scratch for the in-flight STEP (not a repo)
+├── worktrees/                   ← git worktrees for STEPs, if you use them (not a repo)
 └── Code/
     └── {{PROJECT}}-docs/         ← [repo] the docs hub — almost all durable content:
         ├── AGENTS.md            ← canonical agent context
         ├── METHOD.md            ← the methodology — read this
         ├── BOOTSTRAP-PROMPT.md  ← the kickoff prompt
         ├── overview.md          ← your project brief (the kickoff drafts it with you)
+        ├── rules.md             ← the project's standing rules, read every session
+        ├── notes.md             ← open work and notes that aren't a STEP, a rule or a risk
         ├── inputs/              ← documents you provide (specs, designs, research) — sessions read these
         ├── templates/           ← architecture docs, sessions, ADRs, STEP plans, READMEs
         ├── architecture/  adr/  coding-standards/  registries/  runbooks/
@@ -377,6 +380,8 @@ folder of the one repo. The core files include:
   architecture/design docs, UI mockups, research); the kickoff and architecture sessions read
   and build on them.
 - `METHOD.md` and `AGENTS.md` — the process and agent instructions.
+- `rules.md` — the project's standing rules, which every session reads and the check-in prunes.
+- `notes.md` — open work and notes that aren't a STEP, a rule or a risk.
 - `prompts/STEP-index.md` — the roadmap of planned work.
 - `architecture/` — living architecture documents.
 - `adr/` — architecture decision records.
@@ -492,10 +497,11 @@ the same source of truth.
 You can change it. For a one-off exception, tell the AI agent what you want to do differently
 for that task.
 
-For a lasting change, update the Throughstone process files: `METHOD.md`, the docs hub's
-`AGENTS.md`, templates, runbooks, coding standards, or related project docs. You can do this
-by hand or by telling the agent to modify those files. Once changed, future agents can read
-and follow the updated process from disk instead of relying on chat memory.
+A standing rule for your agents goes in the docs hub's `rules.md`. For a lasting change to the
+process itself, update the Throughstone process files: `METHOD.md`, the docs hub's `AGENTS.md`,
+templates, runbooks, coding standards, or related project docs. You can do this by hand or by
+telling the agent to modify those files. Once changed, future agents can read and follow the
+updated process from disk instead of relying on chat memory.
 
 That flexibility cuts both ways: changing the process can be useful, but it can also weaken
 the guardrails that make Throughstone valuable. Treat major process changes like project
@@ -522,9 +528,11 @@ Antigravity, or another tool. Throughstone is just files, prompts, scripts, and 
 your project folder. As long as your tool can read the workspace, edit files, and follow
 `AGENTS.md` or `CLAUDE.md`, it can participate.
 
-If your IDE has its own rule system, keep using it for local preferences. Treat Throughstone's
-docs as the project source of truth: the agent should read the canonical context, follow the
-STEP plan, and update the architecture docs and ADRs when decisions change.
+If your IDE has its own rule system, keep standing rules for your agents out of it, so that every
+tool can read them: the project's go in the docs hub's `rules.md`, and your own in your
+`.throughstone/local-user.md`. Treat Throughstone's docs as the project source of truth: the agent
+should read the canonical context, follow the STEP plan, and update the architecture docs and ADRs
+when decisions change.
 
 ### How is Throughstone different from other AI coding projects?
 

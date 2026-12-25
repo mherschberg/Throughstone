@@ -10,7 +10,7 @@
 # behind is one a contributor can use — the two Markdown pointers naming the docs hub the run
 # itself reported and carrying the text init.sh leaves at a project root, and a doctor.sh that
 # reaches the dispatcher inside it. Presence alone would not show that, because three zero-byte
-# files satisfy it. Parts 0 and 4 test other properties, and each says which.
+# files satisfy it. Parts 0, 4 and 5 test other properties, and each says which.
 #
 # Several of the cases in Parts 1 to 3 also check where a clone is allowed to land. A registered
 # location is always a path relative to the workspace root, and one that breaks that shape is
@@ -356,7 +356,7 @@ assert_no_placeholders() {
   ( cd "$work" && grep -rlF '{{' . --exclude-dir=.git 2>/dev/null ) \
     | sed -e 's|^\./||' -e "s|^Code/$slug-docs/|Code/DOCS/|" | sort > "$actual"
   diff -u "$RETAINED_PLACEHOLDERS" "$actual" \
-    || bad "$slug: the files still holding a {{ token have drifted (- expected, + found)"
+    || bad "$slug: the files still holding a {{ token have drifted (- expected, + found); a file meant to keep one goes in RETAINED_PLACEHOLDERS in this test"
 
   # A content grep never looks at a path, so the find below does. The docs hub ships as the
   # literal directory Code/{{PROJECT}}-docs and step 3 renames it; a generated path that still
@@ -530,6 +530,19 @@ run_setup "$tw"
 assert_assembled "no registries/" "$tw"
 assert_out "no registries/" "skipping clone step"
 
+# The docs hub's path is worked out with python3 when it is there. Without it the run falls back
+# to Code/ plus the hub's folder name, and still assembles the workspace. The stand-in on PATH
+# fails the way a missing interpreter does.
+echo "A machine where python3 does not run ..."
+tw="$(teammate nopython "$MULTI_DOCS")"
+nopy="$TMP_ROOT/no-python"
+mkdir -p "$nopy"
+printf '#!/bin/sh\nexit 127\n' > "$nopy/python3"
+chmod +x "$nopy/python3"
+PATH="$nopy:$PATH" run_setup "$tw"
+assert_assembled "no python3" "$tw"
+assert_out "no python3" "Docs hub:       $(hub_of "$tw")"
+
 # --- Part 2. A clone only ever lands at a path relative to the workspace root ---------------
 
 echo "An absolute location left over from the first developer's machine ..."
@@ -618,6 +631,97 @@ assert_assembled "dotdot location" "$tw"
 assert_out "dotdot location" "a location must be a path relative to the workspace root"
 assert_out "dotdot location" "did not arrive"
 assert_not_cloned "dotdot location" "$escaped"
+
+# `..` anywhere as a whole path segment is the same escape, not only at the start: on its own, in
+# the middle, and at the end. Each is skipped by name, and the count of repos that did not arrive
+# is exact, since the count is what tells a contributor how much of the summary to read. Only the
+# middle one would land in a folder of its own outside the workspace, so it is the one whose
+# folder is checked; for all three, the skip line naming the location shows the guard answered.
+echo "A location with .. alone, in the middle, or at the end ..."
+tw="$(teammate dotdotsegments "$MULTI_DOCS")"
+midescaped="$TMP_ROOT/tw-mid-escaped"
+rm -rf "$midescaped"
+add_row "$tw" <<EOF
+
+  - name: "parent"
+    location: ".."
+    type: service
+    added_as: adopted
+    remote: "$REACHABLE"
+    description: "The folder above the workspace."
+
+  - name: "middle"
+    location: "Code/../../tw-mid-escaped/"
+    type: service
+    added_as: adopted
+    remote: "$REACHABLE"
+    description: "A path that climbs out partway through."
+
+  - name: "trailing"
+    location: "Code/multi-api/.."
+    type: service
+    added_as: adopted
+    remote: "$REACHABLE"
+    description: "A path that ends by climbing back out."
+EOF
+run_setup "$tw"
+assert_assembled "dotdot segments" "$tw"
+assert_out "dotdot segments" "skipped: .. — a location must be a path relative to the workspace root"
+assert_out "dotdot segments" "skipped: Code/../../tw-mid-escaped/ — a location must be a path relative"
+assert_out "dotdot segments" "skipped: Code/multi-api/.. — a location must be a path relative"
+assert_out "dotdot segments" "3 repo(s) above did not arrive"
+assert_not_out "dotdot segments" "cloning $REACHABLE"
+assert_not_cloned "dotdot segments" "$midescaped"
+
+# Control: a name that only contains two dots is an ordinary location, and is cloned.
+echo "A location whose name contains two dots ..."
+tw="$(teammate dotsinname "$MULTI_DOCS")"
+add_row "$tw" <<EOF
+
+  - name: "dots"
+    location: "Code/multi..api/"
+    type: service
+    added_as: created
+    remote: "$REACHABLE"
+    description: "Two dots inside a name, not a path segment."
+EOF
+run_setup "$tw"
+assert_assembled "dots in a name" "$tw"
+assert_cloned "dots in a name" "$tw/Code/multi..api"
+assert_not_out "dots in a name" "did not arrive"
+
+# Each row's location and remote are its own. The walk clears both at every `- name:` line, so a
+# row with no remote does not borrow the remote of the row above it, and a row with no location
+# does not borrow the location of the row above it. Either would clone into Code/local-only/.
+echo "Rows that leave out a remote or a location ..."
+tw="$(teammate rowreset "$MULTI_DOCS")"
+add_row "$tw" <<EOF
+
+  - name: "multi-api"
+    location: "Code/multi-api/"
+    type: service
+    added_as: created
+    remote: "$REACHABLE"
+    description: "A row with both."
+
+  - name: "local-only"
+    location: "Code/local-only/"
+    type: library
+    added_as: created
+    description: "A row with a location and no remote."
+
+  - name: "remote-only"
+    type: library
+    added_as: created
+    remote: "$REACHABLE"
+    description: "A row with a remote and no location."
+EOF
+run_setup "$tw"
+assert_assembled "row reset" "$tw"
+assert_cloned "row reset" "$tw/Code/multi-api"
+assert_not_cloned "row reset" "$tw/Code/local-only"
+assert_not_out "row reset" "-> Code/local-only/"
+assert_not_out "row reset" "did not arrive"
 
 # The escape hatch for a repo that genuinely cannot move: it stays where it is and a symlink at
 # a workspace-relative location points at it, so the row is the same on every machine. Two
@@ -789,6 +893,10 @@ assert_assembled "happy path" "$tw"
 assert_cloned "happy path" "$tw/Code/multi-api"
 assert_cloned "space in location" "$tw/Code/multi web"
 assert_not_out "happy path" "did not arrive"
+# The two per-machine folders the run also makes at the root.
+for d in .claude .throughstone; do
+  [ -d "$tw/$d" ] || bad "happy path: the workspace has no $d/"
+done
 
 run_setup "$tw"
 assert_assembled "re-run" "$tw"
@@ -926,6 +1034,21 @@ for f in CLAUDE.md AGENTS.md doctor.sh; do
   [ -e "$tw/$f" ] && bad "an unreadable declaration — $f was written after the run said nothing had been"
 done
 
+# A `layout:` line with no value is a declaration too, and an unreadable one: it stops the run the
+# same way. Only a registry with no layout: line at all goes ahead without saying multi.
+echo "A layout: line with no value ..."
+tw="$(teammate emptylayout "$MONO_DOCS")"
+perl -pi -e 's/^layout: mono$/layout:/' "$(registry_of "$tw")"
+grep -q '^layout:$' "$(registry_of "$tw")" \
+  || bad "fixture: the declaration was not emptied, so this case proves nothing"
+run_setup "$tw"
+assert_out "an empty declaration" 'declares a layout this script cannot read: "".'
+assert_out "an empty declaration" "Nothing has been written"
+[ "$SETUP_STATUS" -eq 1 ] || bad "an empty declaration — expected exit 1, got $SETUP_STATUS"
+for f in CLAUDE.md AGENTS.md doctor.sh .claude .throughstone; do
+  [ -e "$tw/$f" ] && bad "an empty declaration — $f was written after the run said nothing had been"
+done
+
 # A registry the script cannot open stops it the same way, before anything is written: it cannot
 # tell what the file declares, and in a mono project the root files it would replace are committed.
 # Step 0's read skips a file it cannot open, which would count as declaring nothing. The registry
@@ -972,6 +1095,27 @@ run_setup "$tw"
 assert_assembled "a multi declaration over the same rows" "$tw"
 assert_not_out "a multi declaration over the same rows" "declares layout: mono"
 assert_out "a multi declaration over the same rows" "warning: could not clone"
+
+# --- Part 5. An option ------------------------------------------------------------------------
+# The script takes none, so one passed is a usage error before anything is written: exit 2, the
+# message on stderr, and none of the files a run would have made. The same workspace with no
+# option is the control.
+echo "An option passed to a script that takes none ..."
+tw="$(teammate option "$MULTI_DOCS")"
+option_err="$(cd "$tw" && "$(setup_of "$tw")" --force 2>&1 >/dev/null)"
+option_out="$(cd "$tw" && "$(setup_of "$tw")" --force 2>/dev/null)"
+option_status=$?
+[ "$option_status" -eq 2 ] || bad "an option — expected exit 2, got $option_status"
+case "$option_err" in
+  *"setup-workspace.sh: unknown option: --force"*) ;;
+  *) bad "an option — stderr does not name it: $option_err" ;;
+esac
+[ -z "$option_out" ] || bad "an option — expected nothing on stdout, got: $option_out"
+for f in CLAUDE.md AGENTS.md doctor.sh .claude .throughstone; do
+  [ -e "$tw/$f" ] && bad "an option — $f was written by a run that should not have started"
+done
+run_setup "$tw"
+assert_assembled "the same workspace without the option" "$tw"
 
 if [ "$failures" -eq 0 ]; then
   printf 'PASS: setup-workspace.sh assembles the workspace, or stops before writing anything, in every case\n'

@@ -78,6 +78,9 @@ Commits: {{After each substep | At the end of the STEP}}
 Don't ask about **Commits** here. The first substep to finish asks it and adds the line
 (`Code/{{PROJECT}}-docs/templates/substep-prompt-template.md`, "Next").
 
+The file has no **Rules** section yet. The first personal rule the user approves adds a `## Rules`
+section at the end (`AGENTS.md`, Ground rules).
+
 These two dials **calibrate the rest of the interview and every later architecture session for
 this user**, and they move independently. The experience level decides how much you may assume
 the user knows: at Level 1 name the concept in non-technical terms, at Level 2 use the real

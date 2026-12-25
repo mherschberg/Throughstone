@@ -101,9 +101,9 @@ teammate will need later.
 > For thin STEPs (step 5 below says which), write the thin PLAN and record the runbook/session
 > substeps instead of authoring normal substep prompts; still stop for approval before running
 > the runbook or session.
-> Substep execution requires an explicit substep command such as **"run substep 6.1"** — or, for
-> a Check-in STEP, *"run the check-in"* (`Code/{{PROJECT}}-docs/METHOD.md` §10 rule 6).
-> Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much
+> Substep execution requires an explicit substep command such as **"run substep 6.1"**.
+> Read both values in root `.throughstone/local-user.md` (the main checkout's, when you work in a
+> worktree): **Experience level** sets how much
 > technical background you can assume, **Communication style** sets how much reasoning comes
 > with a decision. If the file is missing or either value isn't one of the listed answers,
 > ask the two local-profile
@@ -119,7 +119,9 @@ teammate will need later.
    Ask clarifying questions where the planned work, dependencies, repo ownership, or order
    are uncertain. When there are real alternatives, present appropriate options with pros
    and cons and let the user choose or adjust. Work the STEP on a branch named
-   `step-NNNN-short-name` (the same name in every repo it touches).
+   `step-NNNN-short-name` (the same name in every repo it touches). Working it in git worktrees,
+   so it can run beside other STEPs, is optional. If you do,
+   `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*) says where they go.
    If `Code/{{PROJECT}}-docs/overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line reads `on`,
    also judge whether this STEP changes what a user sees or does, and tell the user which way you
    went; they can overrule you. If it does, agree its **acceptance criteria** with them: numbered
@@ -151,7 +153,7 @@ teammate will need later.
    families, rather than a list to keep up to date:
    - **Runbook-driven.** `Code/{{PROJECT}}-docs/runbooks/README.md` marks which runbooks are
      STEP-shaped — that list is the one to check. The runbook defines the substeps, including
-     how many: the check-in has exactly two, a repository split has as many as that split's
+     how many: the check-in has eight, a repository split has as many as that split's
      shape needs.
    - **Session-driven**, where the substeps are architecture sessions in
      `Code/{{PROJECT}}-docs/templates/architecture-sessions/`. The architecture STEP-1 is the
@@ -195,7 +197,25 @@ teammate will need later.
    Conventions.)
    (STEP-1's review is the Cross-Cutting Review; a Check-in STEP is its own review.)
    Then merge the STEP's branch into the trunk in every repo it touched (by PR, if that is how
-   your project merges) and check out the trunk, where the next STEP starts. Then tell the user
+   your project merges). Merge in the main checkout (after a PR merge, pull the trunk there
+   instead), checking out the trunk there first if the STEP was worked in it; never check out
+   the trunk inside a worktree. Then clear the STEP away in each repo, forcing nothing:
+   - **Its worktree, if it had one.** Run `git status --ignored` in it and ask the user about
+     anything listed that can't be rebuilt, such as a `.env` or a local database, because removing
+     a worktree deletes its ignored files without asking. Then, from the main checkout, run
+     `git worktree remove` on it. Git refuses while the worktree holds uncommitted changes or
+     untracked files: show those to the user, and never use `--force`. A worktree an agent tool
+     made for itself is left to that tool, and its branch with it: git deletes no branch that a
+     worktree still has checked out, even with `-D`.
+   - **Its branch.** In the main checkout, on the trunk, run `git branch -d step-NNNN-short-name`.
+     Git deletes it only when its commits are also on the remote branch it tracks or, if it
+     tracks none or that branch is gone, on the trunk; so after a squash merge it refuses a
+     branch that was never pushed or whose remote branch was deleted. If git refuses, show the
+     user what is on the branch, and delete it with `-D` only on their yes.
+     Branches on the remote follow your host's own settings.
+
+   Then delete the `worktrees/step-NNNN/` folder if one is left, now empty. The main checkout is
+   on the trunk, where the next STEP starts. Then tell the user
    the next action via the next-action resolver (`Code/{{PROJECT}}-docs/METHOD.md` §10) — and
    say so as well if a **Check-in STEP** is due, which is a proposal beside the next action
    rather than the next action itself (§10 rule 7).

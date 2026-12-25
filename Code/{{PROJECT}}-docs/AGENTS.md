@@ -138,8 +138,7 @@ an equally specific substep command).
 For an `In progress` implementation STEP — in a team, the one the user says is theirs — open its
 PLAN in `Upcoming Prompts/`, identify the lowest open substep, and wait for the user's explicit
 substep command unless the current message already names that substep. Never run multiple substeps
-from a whole-STEP command. A Check-in STEP is the one exception: wait for *"run the check-in"*,
-which runs both its substeps end to end (`Code/{{PROJECT}}-docs/METHOD.md` §10 rule 6).
+from a whole-STEP command.
 
 ## Repos & workspace layout
 The `layout:` line in `Code/{{PROJECT}}-docs/registries/repos.yml` says which layout this
@@ -170,8 +169,9 @@ It covers later contributor onboarding; initial project bootstrap still starts f
 
 **Workspace-root hygiene (multi-repo):** the workspace root should contain only per-machine
 pointers and config (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.throughstone/`), the root helper
-(`doctor.sh`), the repo folders (`Code/*`, `prompts/`), and the `Upcoming Prompts/` working
-folder (scratch for the in-flight STEP). If you create
+(`doctor.sh`), the repo folders (`Code/*`, `prompts/`), the `Upcoming Prompts/` working
+folder (scratch for the in-flight STEP), and `worktrees/`, where STEPs worked in git worktrees
+keep them (`Code/{{PROJECT}}-docs/METHOD.md` §7). If you create
 or find any *other* file at the workspace root, **ask whether it belongs in a repo** —
 durable content almost always belongs in `Code/{{PROJECT}}-docs/`. In mono-repo-for-now the root
 is itself a repo, so this rule does not apply there.
@@ -185,6 +185,19 @@ is itself a repo, so this rule does not apply there.
   missing or either value isn't one of the listed answers, ask the two local-profile questions
   from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, write it, and continue. An explicit chat instruction overrides the profile for the current
   session only; edit `.throughstone/local-user.md` to change future defaults.
+- **Follow the project's rules.** At the start of every session, read
+  `Code/{{PROJECT}}-docs/rules.md` and the rules section of root `.throughstone/local-user.md`, and
+  follow both. Where they conflict, the project rule wins: follow it and tell the user.
+- **A standing rule needs the user's approval of its wording.** When a correction or comment from
+  the user might apply beyond the moment (*"don't do that"*), ask whether it should be a standing
+  rule. Propose it rewritten as the rule they meant (what it covers, what it doesn't, and why),
+  and where it goes: `Code/{{PROJECT}}-docs/rules.md` for everyone on the project, or the rules
+  section of `.throughstone/local-user.md` for them alone. Write it only once they approve, with
+  the date, their message as the source, and "until changed" unless they name an end. Your own
+  observations are notes, not rules: propose one the same way, or leave it out.
+- **Keep loose work and notes in `Code/{{PROJECT}}-docs/notes.md`.** Work or notes the user wants
+  kept that aren't a STEP, a rule or a risk go there. Read it when it's relevant, not at every
+  session start.
 - **Use judgment before creating a STEP.** For tiny, well-understood changes that do not affect
   architecture, public contracts, data model, security posture, deployment behavior, multiple
   repos, or accepted risk/debt, keep the record in the issue/PR/commit trail instead of adding

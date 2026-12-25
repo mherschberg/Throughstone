@@ -1,6 +1,6 @@
 # The Method
 
-**Method version: 1.2** — the core method is stable; expect continued refinement, especially in the collaboration and scaffold-update layers.
+**Method version: 1.3** — the core method is stable; expect continued refinement, especially in the collaboration and scaffold-update layers.
 
 > Built with **Throughstone** — this file and the other scaffold files (`templates/`,
 > `runbooks/`, `scripts/`) are © 2026 Mark A. Herschberg under BSD-3-Clause; the full text is
@@ -85,6 +85,11 @@ mono-repo-for-now it is a folder inside the root repo (§7).
 - **ADRs** capture a decision at the moment it's made — context, the choice, alternatives
   rejected, consequences. You don't edit an ADR's decision later; you write a new ADR that
   supersedes it, or append a dated amendment. There's an index at `adr/README.md`.
+
+Two short files in the hub hold what agents follow and what the project wants kept:
+`rules.md`, the project's standing rules, which every session reads, and `notes.md`, open work and
+notes that aren't a STEP, a rule or a risk. Each person's own rules live in the rules section of
+their root `.throughstone/local-user.md`.
 
 Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
 `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
@@ -425,7 +430,7 @@ one into the other.
 - **`Upcoming Prompts/` is a workspace folder, not generally a repo** — it's scratch space
   for the STEP in flight, un-versioned until the STEP completes and is moved into
   `prompts/`. (You *can* make it a repo if you want in-flight work versioned; most don't.)
-  It's the one allowed working folder at the workspace root (see §7 hygiene).
+  It's an allowed working folder at the workspace root (see §7 hygiene).
 
 ### Authoring and revising a STEP
 A STEP's **PLAN and all its substep prompts are written together in a single chat** — that
@@ -438,7 +443,7 @@ Authoring a STEP is a planning action, not execution approval. If the user's com
 whole implementation STEP (`run STEP N`, `start STEP N`, `kick off STEP N`, or similar),
 write or revise the PLAN and any substep prompts, present them, and wait. Actual work begins
 only after an explicit substep command (or, for a thin conditional follow-up STEP, an explicit
-by-name conditional-session invocation; for a Check-in STEP, *"run the check-in"*, §10 rule 6).
+by-name conditional-session invocation).
 
 Treat STEP planning as an interactive discussion, not a silent document-generation task.
 Before writing the PLAN, confirm the scope with the user and ask for clarification when
@@ -461,13 +466,16 @@ re-evaluate every available conditional architecture session, review the accepte
 `registries/risks.yml`, and **run every test suite**. The implementation planning session
 interleaves these when it outlines a phase, placing each at a sensible breakpoint (after a
 capability lands, not mid-feature). Title its index row `Check-in` — a scope may follow
-(`Check-in: phase 1`) — so the roadmap reads clearly and `status.sh` knows it is a check-in.
+(`Check-in: phase 1`) — so the roadmap reads clearly. Its substeps are fixed: the runbook
+lists them, and each is run by its own substep command like any other STEP's.
 
 **When the next one is due is recorded, not calculated.** `overview.md` carries
 `<!-- NEXT-CHECK-IN: … -->`, holding either a STEP number (`STEP-45`) or a date (`2026-11-15`).
 `scripts/status.sh` reports it as due once that point is reached, and keeps saying so until
-someone moves it. Whoever schedules a check-in writes the line — the planning session as it lays
-out a phase, the check-in itself as it closes, or the user at any time. **The user answers in
+someone moves it. A STEP number means *due once the project gets to that STEP*: for a check-in
+right after STEP-10, write `STEP-11`. It need not be the number of a check-in's own row. Whoever
+schedules a check-in writes the line — the planning session as it lays out a phase, the check-in
+itself as it closes, or the user at any time. **The user answers in
 whatever terms suit them** (*"in about three STEPs"*, *"after the launch"*, *"remind me in
 November"*); the agent turns that into a STEP number or a date and writes it. A missing or
 unreadable value reads as *none scheduled*, which is the nudge to set one. Nothing validates the
@@ -618,10 +626,11 @@ versioned (the root is not a repo). `Code/{{PROJECT}}-docs/scripts/setup-workspa
 pointers and `doctor.sh` on each developer's machine, and each developer sets up their own
 profile (`ONBOARDING.md` §3).
 
-**Workspace-root hygiene:** besides the per-machine files above, the repo folders, and
-the `Upcoming Prompts/` working folder, no other file should sit at the workspace root (the
-one-time `init.sh` may linger there until you delete it post-bootstrap — that's expected). If
-any *other* file appears, ask whether it belongs in a repo (usually the docs hub) and move it.
+**Workspace-root hygiene:** besides the per-machine files above, the repo folders, the
+`Upcoming Prompts/` working folder and `worktrees/` (*STEP worktrees*, below), no other file
+should sit at the workspace root (the one-time `init.sh` may linger there until you delete it
+post-bootstrap — that's expected). If any *other* file appears, ask whether it belongs in a repo
+(usually the docs hub) and move it.
 
 **Path conventions in docs.** A shell command and a path you merely name are written
 differently. Writing one as the other is how an instruction becomes a dead end.
@@ -700,6 +709,52 @@ Decisions are socialized through ADRs (`Proposed` → `Accepted` in a team). Ful
 shared-file editing, the overlap warning, ADR authority, solo→team onboarding — are in
 `runbooks/collaboration.md`.
 
+**STEP worktrees.** A STEP can be worked in git worktrees, so that it runs beside other STEPs
+without touching the main checkouts. This is optional: a STEP worked in the main checkout, on its
+branch, is just as valid.
+- **Where they go.** One folder per STEP, `worktrees/step-NNNN/` at the workspace root, holding
+  one worktree for each repo the STEP touches, named like that repo's own folder:
+  `worktrees/step-0042/{{PROJECT}}-api/`. In mono-repo-for-now the workspace is the one
+  repository, so `worktrees/step-NNNN/` is itself the STEP's worktree. Every check-in names a
+  worktree anywhere else.
+- **The folder.** The first STEP that needs it makes `worktrees/`: copy
+  `templates/worktrees-readme.md` to `worktrees/README.md`, and write a `.gitignore` beside it
+  holding the one line `*`. Nothing in `worktrees/` is committed unless the user explicitly says
+  so; the work inside each worktree is committed to its STEP branch as usual.
+- **Making one.** In the repo's main checkout, with the trunk up to date:
+  `git worktree add <workspace>/worktrees/step-NNNN/<repo> -b step-NNNN-short-name` (in
+  mono-repo-for-now, `<workspace>/worktrees/step-NNNN`). Ignored files don't come along: bring a
+  `.env` across by hand, never committing it.
+- **The main checkouts stay on the trunk** while STEPs run in worktrees. Numbers are reserved
+  (`runbooks/collaboration.md` §2), `prompts/STEP-index.md` is edited and branches are merged
+  there, since git checks a branch out in only one place at a time. `./doctor.sh` at the
+  workspace root reads the main checkouts: run `./doctor.sh status` there, and to check a
+  docs-hub worktree run that copy's own `scripts/doctor.sh check` and `scripts/doctor.sh links`.
+- **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
+  `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
+  `Upcoming Prompts/` and no root `.throughstone/`.
+- **A worktree your agent tool made.** If your tool opened you in a worktree of its own, such as
+  one in `.claude/worktrees/`, work there for that repo, make no second copy, and leave removing
+  it to the tool.
+- **Build output and dependencies.** Keep build output in folders the repo's `.gitignore`
+  ignores, so that removing the worktree removes it too; untracked files that are not ignored
+  stop the removal. Don't install heavy dependencies afresh in every worktree. Use what shares
+  them: a package manager's shared store (pnpm's, for example), a tool's own cache (Terraform's
+  `TF_PLUGIN_CACHE_DIR`), or a copy-on-write copy of the main checkout's folder where the file
+  system supports one.
+- **Two copies running at once.** Docker Compose names a project after its compose file's `name:`
+  line or, without one, the folder the file is in, so two copies usually get the same name.
+  Copies with the same name share containers and volumes: a `docker compose down -v` in one
+  deletes the other's data. Give each copy its own name (`COMPOSE_PROJECT_NAME`, or
+  `docker compose -p`) and its own ports. Start a heavy run, such as an image build, an end-to-end
+  suite or an emulator, only once the last one has finished: two at once can run the machine out
+  of memory.
+- **Tools that walk the repo.** In mono-repo-for-now `worktrees/` sits inside the repository, so a
+  test runner, linter, bundler or file watcher run from its root walks into every worktree. Add
+  `worktrees/` to that tool's ignore list.
+- **Closing.** The STEP's close-out removes its worktrees and deletes its merged branch
+  (`prompts/README.md`, recipe step 7).
+
 **STEP-1 special case:** `init.sh` seeds `STEP-1` as `Planned`; the kickoff is the project
 setup that creates the STEP-1 PLAN and records which architecture sessions will be run. When
 kickoff closes, flip the `STEP-1` row to `In progress`. Use the branch name
@@ -726,6 +781,7 @@ branch-per-STEP work like anything else.
 | Architecture doc | `NN-kebab-title.md` | `06-security-model.md` |
 | ADR | `ADR-NNNN-kebab-title.md` | `ADR-0004-pick-postgres.md` |
 | STEP branch | `step-NNNN-short-name` | `step-0042-payment-webhooks` |
+| STEP worktree | `worktrees/step-NNNN/<repo>/` | `worktrees/step-0042/{{PROJECT}}-api/` |
 
 All filenames are kebab-case Markdown. A STEP number is written **unpadded in prose and the
 index** (`STEP-7`) but **zero-padded to four digits in folder and branch names**
@@ -747,9 +803,9 @@ upstream Throughstone release, reports what changed, and separates "can be appli
 text merge" from "safe." Pull only scaffold/process material — `METHOD.md`, `AGENTS.md`,
 `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`,
 `coding-standards/`, and `scripts/` — and only after review.
-Never auto-update your own `architecture/`, `adr/`, `overview.md`, `prompts/STEP-index.md`,
-archived `prompts/<phase>/` content, application code, or files stamped from templates into
-project repos.
+Never auto-update your own `architecture/`, `adr/`, `overview.md`, `rules.md`, `notes.md`,
+`prompts/STEP-index.md`, archived `prompts/<phase>/` content, application code, or files stamped
+from templates into project repos.
 
 Treat scaffold updates as advisory by default. Scripts can change behavior, templates affect
 future generated work, and process docs can alter how contributors or agents operate. When an
@@ -813,9 +869,8 @@ never blocks work, and no rule below it is skipped because a check-in is due.
    user says only *"run STEP N"*, identify the lowest open substep and wait for that explicit
    substep command. When the last substep is done, run the STEP's review
    (*"run the STEP N review"*; step 7 of the recipe in `prompts/README.md` says what it
-   covers, the gap check included), then archive it (§5) and mark it `Done`.
-   **A Check-in STEP is the exception**: its two substeps are fixed and `runbooks/check-in.md` is
-   their prompt, so *"run the check-in"* runs both, end to end. Nothing else is invoked whole.
+   covers, the gap check included), then archive it (§5) and mark it `Done`. A Check-in STEP is
+   its own review, and its last substep archives it and marks it `Done`.
 7. **The scheduled check-in reached, or none scheduled at all (§5 — the `NEXT-CHECK-IN` line
    in `overview.md`)?** → **propose** a **Check-in STEP** at the next sensible breakpoint
    (§5; `runbooks/check-in.md`) — and then go on with whatever the rules above answered. **This
