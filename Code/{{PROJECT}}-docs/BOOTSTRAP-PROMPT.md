@@ -65,13 +65,16 @@ single session. Override precedence is: explicit chat instruction for this sessi
 or Communication style is missing or not among the listed answers exactly as you would a missing
 one.
 
-Use this shape:
+Use this shape, copying under each value the paragraph
+`Code/{{PROJECT}}-docs/CALIBRATION.md` gives for it:
 
 ```md
 # Local User Profile
 
 Experience level: {{1 | 2 | 3}} - {{label}}
+  {{the paragraph for that level, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
 Communication style: {{Terse | Normal | Explanatory}}
+  {{the paragraph for that style, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
 Commits: {{After each substep | At the end of the STEP}}
 ```
 

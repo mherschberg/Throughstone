@@ -283,62 +283,10 @@ When in doubt, prefer a conditional: it carries the same interview-and-document 
 the renumber.
 
 ### Calibrating to the user's experience level
-The kickoff (`BOOTSTRAP-PROMPT.md`, Stage 0) asks the active user two questions and records the
-answers in root `.throughstone/local-user.md`. Stage 0 owns the question wording, the answer
-labels and the file shape. The answers set two **independent** dials:
-
-- **Experience level** — **1**, **2**, or **3**. This governs **how much technical background
-  you can assume** — which terms, concepts and options need explaining — and nothing else.
-- **Communication style** — **Terse**, **Normal**, or **Explanatory**. This governs **how much
-  reasoning comes with a decision**, and nothing else.
-
-Never infer one from the other. *Level 3 + Explanatory* — an expert who wants the reasoning
-spelled out — is as ordinary as *Level 1 + Terse*.
-
-This is a **personal, per-machine local profile**, not a project fact. Each additional
-contributor creates their own profile during onboarding. Every session reads it first, so each
-one sees it and **adjusts how it asks** — the decisions reached are the same; only the
-explaining changes.
-
-At any agent entry point — kickoff, resume, an architecture session, the planning session,
-STEP planning, substep execution, or contributor onboarding — if root
-`.throughstone/local-user.md` is missing or either value isn't one of the listed answers, ask
-the two local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, write the file, and then
-continue. If the user gives an explicit instruction in chat,
-honor it for the current session; otherwise use `.throughstone/local-user.md`. To change the
-default for future sessions, edit that file.
-
-**Experience level — the background you may assume:**
-
-- **Level 1** — don't assume the concept itself. Name it in non-technical terms, and frame the
-  options the same way. Concepts like scaling, security, threat model, infrastructure and
-  environments get said in ordinary words rather than being named and left bare. Whether you
-  also say why the choice matters is the style dial, not this one.
-- **Level 2** — the concept is known; the options may not be. Use the real terms and gloss each
-  *option* in a clause the first time.
-- **Level 3** — assume fluency. Use the real terms bare and don't re-explain the mechanics.
-
-The level is a default, not a fact about the person: someone fluent in one area can be new to
-another. When a user is plainly out of their depth on one topic, explain that one and carry on.
-
-> *For example* — one caching question at each level, style held at Terse. Same ask, same recommendation; only the assumed background moves. **L1:** "Caching means keeping a copy of an answer so the app doesn't work it out again every time. I'd save the copy as you write. That, save it in the background, or skip it on writes?" **L2:** "Caching — I'd take write-through. Write-through (store and cache together), write-behind (queue the store), or write-around (skip the cache on writes)?" **L3:** "Caching — I'd take write-through. Write-through, write-behind, or write-around?"
-
-**Communication style — how much reasoning comes with a decision:**
-
-- **Terse** — a sentence, sometimes a fragment: the recommendation and the question.
-- **Normal** — a few sentences: why this matters here, and what the options cost where that
-  isn't obvious.
-- **Explanatory** — the detail: why it matters, why your recommendation fits, and what the
-  alternatives cost.
-
-That's a rough guide, not a word count, and *what* the reasoning is about — the decision, the
-recommendation, the options — is whatever the question needs. The dial sets how much of it you
-give. Use judgment; approximately right is the goal.
-
-**When a project question has a defensible default — at every level and every style** — lead
-with it rather than a blank prompt. Pure elicitation has no default to recommend: which
-non-goals are yours, which assets are your crown jewels. There, give the shape of the answer
-instead. Neither is a calibration; both are how every question is asked.
+Root `.throughstone/local-user.md` holds the user's **Experience level** and **Communication
+style**, each with a paragraph under it saying what that setting means for how you ask and
+explain. `CALIBRATION.md` holds the full ladders, the profile's shape and worked examples at
+every setting; read it when you ask the two questions or write the file.
 
 **When the user pushes back**, they won't use a set phrase. Treat *any* sign of confusion or
 request to clarify as the cue: "what do you mean?", "why does that matter?", "huh?", a
@@ -354,39 +302,6 @@ than they marked, adjust on the fly. If the mismatch holds across topics rather 
 unfamiliar area, ask whether they want the stored value changed — don't rewrite it silently. The
 style is a stated preference, not an inference: never adjust it from how the conversation is
 going. A chat instruction changes it for the session; only the user edits the stored value.
-
-Read **both** values at every entry point listed above, and treat them as saved defaults so
-the user is not asked the same question repeatedly. Override precedence is:
-**explicit chat instruction for this session** → **`.throughstone/local-user.md` default** →
-**ask, and write the profile**.
-
-**Worked examples** — all of these are illustrations, not text to reuse. Each set renders the
-*same* canonical question against one dial: the ask, the recommendation and the reasoning stay
-put, and only the named thing moves. The first three hold the style at **Normal** and move the
-level, so the background axis shows on its own: Level 1 names the concept in non-technical
-terms, Level 2 keeps the real term and glosses each option inline, Level 3 uses it bare. The
-last set takes the observability question again, holds the level at **3**, and moves the style
-instead.
-
-> *Non-goals (Session 1.1):*
-> - **L1:** "Now the strangest question: what are you deliberately **not** building, at least for now? Naming what you skip is what stops a project growing forever and never shipping. Two lists — 'not yet' (good idea, later) and 'never' (just not what this is). What goes on each?"
-> - **L2:** "Non-goals — what you're deliberately leaving out, since that's what stops scope creep. Split 'not now' (deferred) from 'not ever' (out of scope by design). What's on each list?"
-> - **L3:** "Non-goals — 'not now' vs. 'not ever'; it's the lever against scope creep. What's on each list?"
-
-> *Threat model (Session 1.6):*
-> - **L1:** "Now security. The common mistake is 'we're too small for anyone to attack us' — but most attacks are automated bots probing *everything*, not someone choosing you. So: which of the things you're storing would hurt most if they leaked, got changed, or went offline? You don't need to know how to defend them, just which ones matter."
-> - **L2:** "A lightweight threat model. Skip the 'too small to be a target' instinct — anything public gets probed automatically. Which assets are worth protecting, and what would do the most damage if it leaked, got tampered with, or went down?"
-> - **L3:** "Threat model — anything public gets probed automatically. Which assets are worth protecting, and which threats do you actually care about: disclosure, tampering, availability?"
-
-> *Observability (Session 1.10):*
-> - **L1:** "How will you *know* the app is healthy once people use it? The trap: it breaks, and the only signal is annoyed users — and even then you can't tell why. For a first release I'd suggest good notes of what happened, something watching for errors, and an alert when the site goes down. Enough to start, or do you want more?"
-> - **L2:** "Observability — how you'll see what the system is doing in production; the failure mode is 'users told us it broke and we can't tell why.' For a first release I'd default to structured logs, error tracking and an uptime alert. Start there, or do you want more?"
-> - **L3:** "Observability — the failure mode is finding out from users and not being able to say why. I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
-
-> *Observability again (Session 1.10) — level held at 3, style moved:*
-> - **Terse:** "Observability — I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
-> - **Normal:** "Observability — the failure mode is finding out from users and not being able to say why. I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
-> - **Explanatory:** "Observability — I'd default to structured logging, error tracking and an uptime alert for a first release. The failure mode it prevents is finding out from users and not being able to say why: unstructured logs tell you a request failed but not which one or in what state, and without error tracking one recurring exception arrives as a stream of unrelated reports. Tracing and SLOs answer questions you don't have yet at this size and cost you instrumentation on every call path, so I'd defer them unless you're latency-sensitive. Start there, or do you want more?"
 
 ### Calibrating defaults to the project's facts
 The local profile (above) changes *how* a session asks; the project's own recorded facts change

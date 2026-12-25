@@ -72,6 +72,37 @@ During an update, treat those old `overview.md` sections as legacy project-state
 `scripts/check.sh` warns when it sees these legacy sections. The warning is advisory and does
 not fail the check.
 
+### 2.3 migration
+
+This release is a cleanup of the method's own text. Agents read the scaffold's files every
+session, and text that only one situation needs — asking the two profile questions, working a
+STEP in a worktree, upgrading — had gathered in the files every session reads. 2.3 moves such
+text into a file loaded for that situation and leaves a pointer where it was, so a session
+carries less and each rule has one home. Nothing about how a project is run changes. For an
+existing project the upgrade is copying the new files in and pulling the files they came from;
+the steps below say which. What changed in detail is in this release's section of
+Throughstone's `CHANGELOG.md`. It starts from 2.2.
+
+If you upgrade, nothing in your project needs migrating. Take the steps below together, because
+their files point at each other.
+
+1. **What a profile's values mean travels with them.** Copy `CALIBRATION.md` from the scaffold
+   into your docs hub, and pull `METHOD.md`, `AGENTS.md`, `BOOTSTRAP-PROMPT.md` and `README.md`
+   as one review-required group.
+
+   What then happens on each contributor's machine, and why. Until 2.3 an agent learned what the
+   two values in root `.throughstone/local-user.md` meant by reading all of `METHOD.md` §4 every
+   session. That text now lives in `CALIBRATION.md`, which a conversation does not read, so the
+   meaning sits beside the value, in the one file every conversation does read: under each value
+   line, a paragraph saying what that level or style means and where it ends. The first agent to
+   read a profile without those paragraphs adds them, and tells the user in one line that it did.
+   The agent may do exactly this and no more: copy the paragraph `CALIBRATION.md` gives for the
+   value as written, indented two spaces under the value's line; change no value; add nothing
+   else; leave the `Commits` line and any `## Rules` section as they are; do it once. A value
+   that is not one of the listed answers is not guessed at: the agent asks the two questions, as
+   `AGENTS.md` says, and writes the file fresh. A release that later rewords a ladder leaves the
+   saved paragraphs as they were; update them from `CALIBRATION.md` when you notice the change.
+
 ### 2.2 migration
 
 This section says only what to do. What changed, and why, is in this release's section of
