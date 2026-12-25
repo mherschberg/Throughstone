@@ -625,50 +625,8 @@ shared-file editing, the overlap warning, ADR authority, solo→team onboarding 
 `runbooks/collaboration.md`.
 
 **STEP worktrees.** A STEP can be worked in git worktrees, so that it runs beside other STEPs
-without touching the main checkouts. This is optional: a STEP worked in the main checkout, on its
-branch, is just as valid.
-- **Where they go.** One folder per STEP, `worktrees/step-NNNN/` at the workspace root, holding
-  one worktree for each repo the STEP touches, named like that repo's own folder:
-  `worktrees/step-0042/{{PROJECT}}-api/`. In mono-repo-for-now the workspace is the one
-  repository, so `worktrees/step-NNNN/` is itself the STEP's worktree. Every check-in names a
-  worktree anywhere else.
-- **The folder.** The first STEP that needs it makes `worktrees/`: copy
-  `templates/worktrees-readme.md` to `worktrees/README.md`, and write a `.gitignore` beside it
-  holding the one line `*`. Nothing in `worktrees/` is committed unless the user explicitly says
-  so; the work inside each worktree is committed to its STEP branch as usual.
-- **Making one.** In the repo's main checkout, with the trunk up to date:
-  `git worktree add <workspace>/worktrees/step-NNNN/<repo> -b step-NNNN-short-name` (in
-  mono-repo-for-now, `<workspace>/worktrees/step-NNNN`). Ignored files don't come along: bring a
-  `.env` across by hand, never committing it.
-- **The main checkouts stay on the trunk** while STEPs run in worktrees. Numbers are reserved
-  (`runbooks/collaboration.md` §2), `prompts/STEP-index.md` is edited and branches are merged
-  there, since git checks a branch out in only one place at a time. `./doctor.sh` at the
-  workspace root reads the main checkouts: run `./doctor.sh status` there, and to check a
-  docs-hub worktree run that copy's own `scripts/doctor.sh check` and `scripts/doctor.sh links`.
-- **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
-  `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
-  `Upcoming Prompts/` and no root `.throughstone/`.
-- **A worktree your agent tool made.** If your tool opened you in a worktree of its own, such as
-  one in `.claude/worktrees/`, work there for that repo, make no second copy, and leave removing
-  it to the tool.
-- **Build output and dependencies.** Keep build output in folders the repo's `.gitignore`
-  ignores, so that removing the worktree removes it too; untracked files that are not ignored
-  stop the removal. Don't install heavy dependencies afresh in every worktree. Use what shares
-  them: a package manager's shared store (pnpm's, for example), a tool's own cache (Terraform's
-  `TF_PLUGIN_CACHE_DIR`), or a copy-on-write copy of the main checkout's folder where the file
-  system supports one.
-- **Two copies running at once.** Docker Compose names a project after its compose file's `name:`
-  line or, without one, the folder the file is in, so two copies usually get the same name.
-  Copies with the same name share containers and volumes: a `docker compose down -v` in one
-  deletes the other's data. Give each copy its own name (`COMPOSE_PROJECT_NAME`, or
-  `docker compose -p`) and its own ports. Start a heavy run, such as an image build, an end-to-end
-  suite or an emulator, only once the last one has finished: two at once can run the machine out
-  of memory.
-- **Tools that walk the repo.** In mono-repo-for-now `worktrees/` sits inside the repository, so a
-  test runner, linter, bundler or file watcher run from its root walks into every worktree. Add
-  `worktrees/` to that tool's ignore list.
-- **Closing.** The STEP's close-out removes its worktrees and deletes its merged branch
-  (`prompts/README.md`, recipe step 7).
+without touching the main checkouts. Where they go, how to make and close one, and what to watch
+when two copies run at once: `runbooks/collaboration.md` §10, *STEP worktrees*.
 
 **STEP-1 special case:** `init.sh` seeds `STEP-1` as `Planned`; the kickoff is the project
 setup that creates the STEP-1 PLAN and records which architecture sessions will be run. When

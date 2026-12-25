@@ -11,7 +11,8 @@ already has tooling for, it leaves to that tooling.
 - **The method defines:** how a global **STEP number** is reserved without collisions, how
   STEPs are isolated on branches, how the shared **`prompts/STEP-index.md`** is edited without merge
   pain, how decisions are socialized through **ADRs** (and their numbers reserved like STEP
-  numbers), and how **`prompts/`** (shared history) is appended by many hands.
+  numbers), how **`prompts/`** (shared history) is appended by many hands, and how a STEP is
+  worked in **git worktrees** beside other STEPs.
 - **Standard practice, not the method's job:** your branching model beyond the naming and merge
   rules below, PR mechanics and review gates, code-review tooling, issue/bug tracking, CI/CD,
   and release versioning. Use whatever your team already uses.
@@ -306,6 +307,53 @@ flow (§6). The transition is mostly mechanical:
 That's the whole transition: shared remotes, a written authority rule, and the branch-per-STEP
 + reserve-the-number habits you were already practicing solo.
 
+## 10. STEP worktrees
+A STEP can be worked in git worktrees, so that it runs beside other STEPs without touching the
+main checkouts. This is optional: a STEP worked in the main checkout, on its branch, is just as
+valid.
+- **Where they go.** One folder per STEP, `worktrees/step-NNNN/` at the workspace root, holding
+  one worktree for each repo the STEP touches, named like that repo's own folder:
+  `worktrees/step-0042/{{PROJECT}}-api/`. In mono-repo-for-now the workspace is the one
+  repository, so `worktrees/step-NNNN/` is itself the STEP's worktree. Every check-in names a
+  worktree anywhere else.
+- **The folder.** The first STEP that needs it makes `worktrees/`: copy
+  `templates/worktrees-readme.md` to `worktrees/README.md`, and write a `.gitignore` beside it
+  holding the one line `*`. Nothing in `worktrees/` is committed unless the user explicitly says
+  so; the work inside each worktree is committed to its STEP branch as usual.
+- **Making one.** In the repo's main checkout, with the trunk up to date:
+  `git worktree add <workspace>/worktrees/step-NNNN/<repo> -b step-NNNN-short-name` (in
+  mono-repo-for-now, `<workspace>/worktrees/step-NNNN`). Ignored files don't come along: bring a
+  `.env` across by hand, never committing it.
+- **The main checkouts stay on the trunk** while STEPs run in worktrees. Numbers are reserved
+  (§2), `prompts/STEP-index.md` is edited and branches are merged there, since git checks a
+  branch out in only one place at a time. `./doctor.sh` at the workspace root reads the main
+  checkouts: run `./doctor.sh status` there, and to check a docs-hub worktree run that copy's own
+  `scripts/doctor.sh check` and `scripts/doctor.sh links`.
+- **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
+  `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
+  `Upcoming Prompts/` and no root `.throughstone/`.
+- **A worktree your agent tool made.** If your tool opened you in a worktree of its own, such as
+  one in `.claude/worktrees/`, work there for that repo, make no second copy, and leave removing
+  it to the tool.
+- **Build output and dependencies.** Keep build output in folders the repo's `.gitignore`
+  ignores, so that removing the worktree removes it too; untracked files that are not ignored
+  stop the removal. Don't install heavy dependencies afresh in every worktree. Use what shares
+  them: a package manager's shared store (pnpm's, for example), a tool's own cache (Terraform's
+  `TF_PLUGIN_CACHE_DIR`), or a copy-on-write copy of the main checkout's folder where the file
+  system supports one.
+- **Two copies running at once.** Docker Compose names a project after its compose file's `name:`
+  line or, without one, the folder the file is in, so two copies usually get the same name.
+  Copies with the same name share containers and volumes: a `docker compose down -v` in one
+  deletes the other's data. Give each copy its own name (`COMPOSE_PROJECT_NAME`, or
+  `docker compose -p`) and its own ports. Start a heavy run, such as an image build, an end-to-end
+  suite or an emulator, only once the last one has finished: two at once can run the machine out
+  of memory.
+- **Tools that walk the repo.** In mono-repo-for-now `worktrees/` sits inside the repository, so a
+  test runner, linter, bundler or file watcher run from its root walks into every worktree. Add
+  `worktrees/` to that tool's ignore list.
+- **Closing.** The STEP's close-out removes its worktrees and deletes its merged branch
+  (`prompts/README.md`, recipe step 7).
+
 ## Multiple AI agents
 Agents follow the **same rules as people** — the protocols above are written to be executed by
 either, because all the coordinating state lives on disk (`AGENTS.md`, `METHOD.md`, the index,
@@ -315,8 +363,8 @@ the ADRs), not in any one tool's memory or conversation. In particular an agent 
 - **Read the index first and warn on overlap** (§4) before starting a STEP.
 - **Edit only its own rows** in shared table files (§5).
 - Use its own `step-NNNN` branch (§1), so parallel agents — including ones in separate git
-  worktrees — never collide in the working tree. Worktrees go in `worktrees/step-NNNN/`, as
-  `METHOD.md` §7 (*STEP worktrees*) says.
+  worktrees — never collide in the working tree. Worktrees go in `worktrees/step-NNNN/`, as §10
+  says.
 
 > **Worktrees isolate code, not the number reservation.** The reservation race (§2) is
 > refereed by `git push` being rejected, which only happens between **independent clones
@@ -324,7 +372,6 @@ the ADRs), not in any one tool's memory or conversation. In particular an agent 
 > both check out the shared trunk (where the reserve commit lands) at once, so
 > there's no push/reject between them. Worktree
 > agents get working-tree isolation for *code*; to reserve a STEP number an agent works in the
-> main checkout of the repository §2 names, which stays on the trunk (`METHOD.md` §7, *STEP
-> worktrees*), one agent at a time.
+> main checkout of the repository §2 names, which stays on the trunk (§10), one agent at a time.
 
 A fresh agent picks up wherever the files are; no shared conversation is needed.

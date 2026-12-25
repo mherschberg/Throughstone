@@ -171,7 +171,7 @@ It covers later contributor onboarding; initial project bootstrap still starts f
 pointers and config (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.throughstone/`), the root helper
 (`doctor.sh`), the repo folders (`Code/*`, `prompts/`), the `Upcoming Prompts/` working
 folder (scratch for the in-flight STEP), and `worktrees/`, where STEPs worked in git worktrees
-keep them (`Code/{{PROJECT}}-docs/METHOD.md` §7). If you create
+keep them (`Code/{{PROJECT}}-docs/runbooks/collaboration.md` §10). If you create
 or find any *other* file at the workspace root, **ask whether it belongs in a repo** —
 durable content almost always belongs in `Code/{{PROJECT}}-docs/`. In mono-repo-for-now the root
 is itself a repo, so this rule does not apply there.
@@ -282,5 +282,5 @@ The rules that bind you as an agent, solo or not:
 
 **When more than one contributor is active** — `Code/{{PROJECT}}-docs/adr/README.md`'s *Who
 accepts an ADR* line names anyone but `_solo author_`, or the user has other agents working
-STEPs in parallel — read `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §2–§6 (and its
+STEPs in parallel — read `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §2–§6, §10 (and its
 *Multiple AI agents* section) before any STEP and follow it.

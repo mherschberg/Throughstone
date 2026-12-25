@@ -121,7 +121,7 @@ teammate will need later.
    and cons and let the user choose or adjust. Work the STEP on a branch named
    `step-NNNN-short-name` (the same name in every repo it touches). Working it in git worktrees,
    so it can run beside other STEPs, is optional. If you do,
-   `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*) says where they go.
+   `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §10 (*STEP worktrees*) says where they go.
    If `Code/{{PROJECT}}-docs/overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line reads `on`,
    also judge whether this STEP changes what a user sees or does, and tell the user which way you
    went; they can overrule you. If it does, agree its **acceptance criteria** with them: numbered
