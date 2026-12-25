@@ -42,7 +42,10 @@ run_with_deadline() {
 copy_template() {
   local dest="$1" file
   mkdir -p "$dest"
-  git -C "$ROOT" archive HEAD | tar -x -C "$dest"
+  # Through a file, not a pipe: tar can close a pipe before git has written the archive's last
+  # bytes, and git then dies of SIGPIPE without a word.
+  git -C "$ROOT" archive HEAD >"$TMP_ROOT/template.tar"
+  tar -xf "$TMP_ROOT/template.tar" -C "$dest"
   while IFS= read -r -d '' file; do
     if [ -e "$ROOT/$file" ]; then
       mkdir -p "$dest/$(dirname "$file")"
