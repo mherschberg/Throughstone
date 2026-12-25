@@ -113,6 +113,13 @@ their files point at each other.
    `Communication style:`; the agent that adds the paragraphs (step 1) changes that word to
    `Elaboration`, keeps the value, changes nothing else, and says so in the same line.
 
+3. **STEP worktrees are described in the collaboration runbook.** Steps 1 and 2 already pull
+   `METHOD.md`, `AGENTS.md`, `ONBOARDING.md`, `runbooks/collaboration.md` and `prompts/README.md`;
+   pull `runbooks/README.md`, `runbooks/check-in.md`, `templates/worktrees-readme.md` and
+   `scripts/check.sh` (three of its comments name the runbook) in the same review-required group.
+   A `worktrees/README.md` you already have points at `METHOD.md` §7, which still leads to the
+   runbook; update it if you like.
+
 ### 2.2 migration
 
 This section says only what to do. What changed, and why, is in this release's section of

@@ -19,6 +19,10 @@ any project built with it.
   with a decision, Terse, Normal or Explanatory, and "style" said manner where the setting
   means amount. The values and the kickoff's question are unchanged; a profile that still says
   `Communication style:` is renamed by the next agent to read it.
+- **STEP worktrees are described in `runbooks/collaboration.md`.** The block on where STEP
+  worktrees go, how to make and close one, and what to watch when two copies run at once moves
+  from `METHOD.md` §7 to a section of its own in the collaboration runbook, whose *Multiple AI
+  agents* section already cited it; §7 keeps a pointer.
 
 ## [2.2.0] - 2026-12-24
 

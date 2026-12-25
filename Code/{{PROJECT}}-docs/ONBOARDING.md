@@ -129,4 +129,4 @@ Before editing code or durable docs:
 For team and concurrency details, read
 [`Code/<project>-docs/runbooks/collaboration.md`](runbooks/collaboration.md). That runbook owns
 the full rules for reserving STEP numbers, branch naming, shared-file edits, ADR numbering,
-overlap warnings, and push races.
+overlap warnings, push races, and STEP worktrees.
