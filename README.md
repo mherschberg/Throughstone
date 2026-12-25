@@ -334,6 +334,18 @@ required; the kickoff interview can help you turn a rough idea into the initial 
 brief. For setup, you need a POSIX shell, `git`, and `perl` as described in the
 [Quickstart](#quickstart).
 
+### Why does Git say the release tag "is not a commit"?
+
+When you clone a release, Git 2.49 and later print a line like this:
+
+```
+warning: refs/tags/v2.2.0 eb3af4c50817bb165620083044ac15c367135764 is not a commit!
+```
+
+It is harmless: the clone worked, and you have exactly that release's files. A release tag here
+is a small record that points to the release's commit. Git warns that the record isn't a commit,
+then follows it to the one it names. Carry on with the [Quickstart](#quickstart).
+
 ### What `init.sh` flags are available?
 
 `./init.sh` runs interactively by default. Flags pre-answer setup questions; most omitted
