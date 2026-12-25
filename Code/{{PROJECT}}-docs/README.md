@@ -27,6 +27,7 @@ and the method that governs how it's built. This hub is *state* (the system as i
 | [`rules.md`](rules.md) | The project's standing rules for agents and people. Every session reads it; the check-in prunes it. |
 | [`notes.md`](notes.md) | Open work and notes that aren't a STEP, a rule or a risk. |
 | [`UPDATING-THROUGHSTONE.md`](UPDATING-THROUGHSTONE.md) | How to compare and selectively adopt newer Throughstone scaffold/process changes after bootstrap. |
+| [`upgrades/`](upgrades/) | What an existing project does to take each Throughstone release, one file per release. |
 | [`inputs/`](inputs/README.md) | Documents *you* bring that inform the design — specs, prior docs, UI designs, research. The architecture sessions read from here. |
 | [`architecture/`](architecture/README.md) | *What* the system is — living, versioned design docs (indexed). |
 | [`adr/`](adr/README.md) | *Why* it's that way — point-in-time decision records (indexed). |

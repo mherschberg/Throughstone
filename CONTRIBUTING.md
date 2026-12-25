@@ -91,8 +91,8 @@ request merges with Rebase and merge, not squash.
 
 A change a user would notice adds its entry under `[Unreleased]` in `CHANGELOG.md` in the same
 pull request. If an existing project must do something to get it, the same pull request adds
-the step to `UPDATING-THROUGHSTONE.md`; `init.sh` runs once, so a fix there reaches only new
-projects. A change that only corrects unreleased notes, or only touches `tests/`, needs
+the step to that release's file in `upgrades/`; `init.sh` runs once, so a fix there reaches only
+new projects. A change that only corrects unreleased notes, or only touches `tests/`, needs
 neither: say so in the commit message.
 
 ## Placeholders in the scaffold's files
