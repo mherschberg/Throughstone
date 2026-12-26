@@ -67,9 +67,6 @@ is available to answer, stop and report the status as indeterminate rather than 
 ## How this project is built
 This project follows the method in **`Code/{{PROJECT}}-docs/METHOD.md`** — read it. In short:
 - Work is **Phase ▸ STEP ▸ substep**. Phase 1 is the first milestone (an MVP for a new build). STEP numbers are global.
-- Not every change is a STEP. Small, well-understood, low-risk tickets or fixes can use the
-  normal issue/branch/PR/test/commit flow. Promote to a STEP when the work needs planning,
-  sequencing, coordination, architecture/doc review, or durable context for a future agent.
 - **STEP-1 is architecture-first**: design docs + ADRs, *no application code*.
 - Durable docs live in `Code/{{PROJECT}}-docs/`:
   - `architecture/` — *what* the system is (versioned, living).
@@ -202,10 +199,10 @@ is itself a repo, so this rule does not apply there.
 - **Keep loose work and notes in `Code/{{PROJECT}}-docs/notes.md`.** Work or notes the user wants
   kept that aren't a STEP, a rule or a risk go there. Read it when it's relevant, not at every
   session start.
-- **Use judgment before creating a STEP.** For tiny, well-understood changes that do not affect
-  architecture, public contracts, data model, security posture, deployment behavior, multiple
-  repos, or accepted risk/debt, keep the record in the issue/PR/commit trail instead of adding
-  process overhead.
+- **Use judgment before creating a STEP.** For tiny, well-understood, low-risk changes that do
+  not affect architecture, public contracts, data model, security posture, deployment behavior,
+  multiple repos, or accepted risk/debt, keep the record in the issue/PR/commit trail instead of
+  adding process overhead (the full rule is `Code/{{PROJECT}}-docs/METHOD.md` §1).
 - During the architecture STEP, produce **Markdown docs + ADRs only — no code**.
 - Significant decisions become **ADRs** (`Code/{{PROJECT}}-docs/templates/adr-template.md`); never
   rewrite an accepted ADR's decision — supersede it or append an amendment.
