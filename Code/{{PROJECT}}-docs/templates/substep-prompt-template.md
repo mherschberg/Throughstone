@@ -15,13 +15,8 @@
 ## Read these first
 <!-- Start from the main docs this substep depends on, then follow the indexes to find
      anything else relevant — don't try to read everything. The indexes point the way:
-       - root .throughstone/local-user.md — experience level (how much technical
-                                      background you can assume) and elaboration
-                                      (how much reasoning comes with a decision); if
-                                      missing, or either value isn't one of the listed
-                                      answers, ask the two local-profile questions from
-                                      `BOOTSTRAP-PROMPT.md` Stage 0, write it, and
-                                      calibrate to both
+       - root .throughstone/local-user.md — experience level and elaboration; calibrate to
+                                      both (see AGENTS.md, "Ground rules")
        - overview.md                — project brief
        - inputs/                    — point-in-time specs & prior docs you provided (e.g. a
                                       protocol spec to build against); read the live ones, not
