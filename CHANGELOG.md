@@ -40,6 +40,17 @@ any project built with it.
   `README.md` files in `inputs/`, `registries/` and `reports/` and the docs hub's
   `.github/workflows/method-check.yml`, which the 2.0 migration pulled. The examples in the
   guide's §2 table of file buckets name the same files.
+- **Starting, planning and closing a STEP is each stated in one place.** `METHOD.md` §5 points at
+  `AGENTS.md`, *Implementation STEPs*, for the rule that planning a STEP is a discussion with the
+  user, and at the recipe in `prompts/README.md` for the procedure. A PLAN's ground rules, the
+  recipe and the substep prompt point at the *Ground rules* in `AGENTS.md` instead of repeating
+  how to calibrate to the profile, document code and keep accepted risks visible. The recipe file
+  points at `METHOD.md` §1 for which work is a STEP and at §5 for what a check-in is, and its
+  step 5 is the one place that says what a thin STEP is; the PLAN template no longer keeps its
+  own list of them. Three things are new. When a planning choice comes up, the agent gives its
+  recommendation along with the options. The recipe's close-out names adding the STEP's row to
+  the phase `README.md` as a step, between archiving the STEP and marking it `Done`. And a PLAN's
+  Definition of done lists the archive before the index update, the order the close-out follows.
 
 ## [2.2.0] - 2026-12-24
 
