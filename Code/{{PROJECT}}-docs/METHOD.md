@@ -291,17 +291,18 @@ every setting; read it when you ask the two questions or write the file.
 **When the user pushes back**, they won't use a set phrase. Treat *any* sign of confusion or
 request to clarify as the cue: "what do you mean?", "why does that matter?", "huh?", a
 hesitation, a guess that misreads the question, or a literal *"explain what you're asking and
-why it matters."* Answer in kind, whatever the level or style — a *"what do you mean?"* asks for
-plainer vocabulary, a *"why does that matter?"* asks for more reasoning. Don't answer a
-why-question by dropping to Level-1 vocabulary. Then re-ask. **Say so up front** — when you set
-the profile (or at the first session), tell the user in plain terms that they can ask you to
-explain any question at any time; don't make them discover the affordance.
+why it matters."* Answer in kind, whatever the level or **Elaboration** — a *"what do you
+mean?"* asks for plainer vocabulary, a *"why does that matter?"* asks for more reasoning. Don't
+answer a why-question by dropping to Level-1 vocabulary. Then re-ask. **Say so up front** — when
+you set the profile (or at the first session), tell the user in plain terms that they can ask you
+to explain any question at any time; don't make them discover the affordance.
 
 The level is advisory, not a gate: if the conversation shows the user is more or less fluent
 than they marked, adjust on the fly. If the mismatch holds across topics rather than one
-unfamiliar area, ask whether they want the stored value changed — don't rewrite it silently. The
-style is a stated preference, not an inference: never adjust it from how the conversation is
-going. A chat instruction changes it for the session; only the user edits the stored value.
+unfamiliar area, ask whether they want the stored value changed — don't rewrite it silently.
+**Elaboration** is a stated preference, not an inference: never adjust it from how the
+conversation is going. A chat instruction changes it for the session; only the user edits the
+stored value.
 
 ### Calibrating defaults to the project's facts
 The local profile (above) changes *how* a session asks; the project's own recorded facts change
@@ -542,7 +543,7 @@ pointers and `doctor.sh` on each developer's machine, and each developer sets up
 profile (`ONBOARDING.md` §3).
 
 **Workspace-root hygiene:** besides the per-machine files above, the repo folders, the
-`Upcoming Prompts/` working folder and `worktrees/` (*STEP worktrees*, below), no other file
+`Upcoming Prompts/` working folder and `worktrees/` (`runbooks/collaboration.md` §10), no other file
 should sit at the workspace root (the one-time `init.sh` may linger there until you delete it
 post-bootstrap — that's expected). If any *other* file appears, ask whether it belongs in a repo
 (usually the docs hub) and move it.

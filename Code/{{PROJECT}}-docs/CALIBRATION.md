@@ -57,7 +57,7 @@ instead.
 The level is a default, not a fact about the person: someone fluent in one area can be new to
 another. When a user is plainly out of their depth on one topic, explain that one and carry on.
 
-> *For example* — one caching question at each level, style held at Terse. Same ask, same recommendation; only the assumed background moves. **L1:** "Caching means keeping a copy of an answer so the app doesn't work it out again every time. I'd save the copy as you write. That, save it in the background, or skip it on writes?" **L2:** "Caching — I'd take write-through. Write-through (store and cache together), write-behind (queue the store), or write-around (skip the cache on writes)?" **L3:** "Caching — I'd take write-through. Write-through, write-behind, or write-around?"
+> *For example* — one caching question at each level, **Elaboration** held at Terse. Same ask, same recommendation; only the assumed background moves. **L1:** "Caching means keeping a copy of an answer so the app doesn't work it out again every time. I'd save the copy as you write. That, save it in the background, or skip it on writes?" **L2:** "Caching — I'd take write-through. Write-through (store and cache together), write-behind (queue the store), or write-around (skip the cache on writes)?" **L3:** "Caching — I'd take write-through. Write-through, write-behind, or write-around?"
 
 **Elaboration — how much reasoning comes with a decision:**
 
@@ -87,7 +87,7 @@ That's a rough guide, not a word count, and *what* the reasoning is about — th
 recommendation, the options — is whatever the question needs. The dial sets how much of it you
 give. Use judgment; approximately right is the goal.
 
-**When a project question has a defensible default — at every level and every style** — lead
+**When a project question has a defensible default — at every level and every Elaboration** — lead
 with it rather than a blank prompt. Pure elicitation has no default to recommend: which
 non-goals are yours, which assets are your crown jewels. There, give the shape of the answer
 instead. Neither is a calibration; both are how every question is asked.
@@ -99,16 +99,15 @@ the user is not asked the same question repeatedly. Override precedence is:
 
 **Writing the profile.** The profile's shape is `BOOTSTRAP-PROMPT.md` Stage 0's. Under each value
 line goes that value's paragraph from this file, indented two spaces, so every later conversation
-reads what the value means along with the value. A profile written before this release names
-the setting `Communication style`; it is the same setting: change the word to `Elaboration` and
-keep the value.
+reads what the value means along with the value. A value line that says `Communication style`
+is this setting under its old name: change the word to `Elaboration` and keep the value.
 
 **Worked examples** — all of these are illustrations, not text to reuse. Each set renders the
 *same* canonical question against one dial: the ask, the recommendation and the reasoning stay
-put, and only the named thing moves. The first three hold the style at **Normal** and move the
+put, and only the named thing moves. The first three hold **Elaboration** at **Normal** and move the
 level, so the background axis shows on its own: Level 1 names the concept in non-technical
 terms, Level 2 keeps the real term and glosses each option inline, Level 3 uses it bare. The
-last set takes the observability question again, holds the level at **3**, and moves the style
+last set takes the observability question again, holds the level at **3**, and moves **Elaboration**
 instead.
 
 > *Non-goals (Session 1.1):*
@@ -126,7 +125,7 @@ instead.
 > - **L2:** "Observability — how you'll see what the system is doing in production; the failure mode is 'users told us it broke and we can't tell why.' For a first release I'd default to structured logs, error tracking and an uptime alert. Start there, or do you want more?"
 > - **L3:** "Observability — the failure mode is finding out from users and not being able to say why. I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
 
-> *Observability again (Session 1.10) — level held at 3, style moved:*
+> *Observability again (Session 1.10) — level held at 3, **Elaboration** moved:*
 > - **Terse:** "Observability — I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
 > - **Normal:** "Observability — the failure mode is finding out from users and not being able to say why. I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
 > - **Explanatory:** "Observability — I'd default to structured logging, error tracking and an uptime alert for a first release. The failure mode it prevents is finding out from users and not being able to say why: unstructured logs tell you a request failed but not which one or in what state, and without error tracking one recurring exception arrives as a stream of unrelated reports. Tracing and SLOs answer questions you don't have yet at this size and cost you instrumentation on every call path, so I'd defer them unless you're latency-sensitive. Start there, or do you want more?"
