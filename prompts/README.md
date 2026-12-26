@@ -93,8 +93,8 @@ reserving a STEP number.
 > substeps instead of authoring normal substep prompts; still stop for approval before running
 > the runbook or session.
 > Substep execution requires an explicit substep command such as **"run substep 6.1"**.
-> Calibrate to root `.throughstone/local-user.md` (the main checkout's, when you work in a
-> worktree), as the first of the "Ground rules" in `Code/{{PROJECT}}-docs/AGENTS.md` says.
+> Calibrate to root `.throughstone/local-user.md`, as the first of the "Ground rules" in
+> `Code/{{PROJECT}}-docs/AGENTS.md` says; in a worktree, that is the main checkout's file.
 
 1. **Reserve the number in the index.** Look up the STEP in `prompts/STEP-index.md`. If it's
    not there, add a row — and that row *is* the number reservation: take `max + 1` and add the
