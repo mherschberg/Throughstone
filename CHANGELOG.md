@@ -34,10 +34,11 @@ any project built with it.
   points at `coding-standards/README.md`, `reports/README.md`, its own §7 and
   `UPDATING-THROUGHSTONE.md` §2 for lists it used to repeat, and the *Rules* of
   `BOOTSTRAP-PROMPT.md` leave the calibrate rule's detail to Stage 0. No rule changes.
-- **The upgrade guide's compare list names the docs hub's top-level scaffold docs.** Step 3 of
-  `UPDATING-THROUGHSTONE.md` §3 left out `BOOTSTRAP-PROMPT.md`, `RETCON-PROMPT.md`,
-  `CALIBRATION.md`, `ONBOARDING.md` and the docs hub's own `README.md`, all of which the 2.3
-  migration pulls.
+- **The upgrade guide's compare list names scaffold files it left out.** Step 3 of
+  `UPDATING-THROUGHSTONE.md` §3 gains `BOOTSTRAP-PROMPT.md`, `RETCON-PROMPT.md`, `CALIBRATION.md`,
+  `ONBOARDING.md` and the docs hub's own `README.md`, which the 2.3 migration pulls, and the
+  `README.md` files in `inputs/`, `registries/` and `reports/` and the docs hub's
+  `.github/workflows/method-check.yml`, which the 2.0 migration pulled.
 
 ## [2.2.0] - 2026-12-24
 
