@@ -63,7 +63,8 @@ Throughstone ships no updater tool, so an update is done by hand:
    `https://github.com/mherschberg/Throughstone`.
 2. Read the target release notes / `CHANGELOG.md` and identify the scaffold/process changes
    you may want.
-3. Compare only scaffold/process material: `METHOD.md`, `AGENTS.md`,
+3. Compare only scaffold/process material: `METHOD.md`, `AGENTS.md`, `BOOTSTRAP-PROMPT.md`,
+   `RETCON-PROMPT.md`, `CALIBRATION.md`, `ONBOARDING.md`, the docs hub's own `README.md`,
    `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`, `upgrades/`,
    `coding-standards/`, and `scripts/`.
 4. Treat the file buckets in §2 as the authority. Never manually copy protected project state
