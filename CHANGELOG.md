@@ -47,10 +47,13 @@ any project built with it.
   how to calibrate to the profile, document code and keep accepted risks visible. The recipe file
   points at `METHOD.md` §1 for which work is a STEP and at §5 for what a check-in is, and its
   step 5 is the one place that says what a thin STEP is; the PLAN template no longer keeps its
-  own list of them. Three things are new. When a planning choice comes up, the agent gives its
+  own list of them. Four things are new. When a planning choice comes up, the agent gives its
   recommendation along with the options. The recipe's close-out names adding the STEP's row to
-  the phase `README.md` as a step, between archiving the STEP and marking it `Done`. And a PLAN's
+  the phase `README.md` as a step, between archiving the STEP and marking it `Done`. A PLAN's
   Definition of done lists the archive before the index update, the order the close-out follows.
+  And the first ground rule in `AGENTS.md` names the answers a profile may hold (1, 2 or 3;
+  Terse, Normal or Explanatory), so a session can tell a value that isn't one of them without
+  opening the kickoff file.
 
 ## [2.2.0] - 2026-12-24
 
