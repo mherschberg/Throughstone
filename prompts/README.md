@@ -68,15 +68,11 @@ PLAN.
 
 ## When not to add a STEP
 
-Not every ticket, bug fix, or small feature needs this recipe. If the work is small,
-well-understood, low-risk, and does not change architecture, public contracts, data model,
-security posture, deployment behavior, multiple repos, or accepted risk/debt, use the team's
-normal issue, branch, PR, test, and commit flow. Reference any external ticket in the branch,
-PR, or commit message instead of reserving a STEP number.
-
-Add or promote to a STEP when the work needs planning context, sequencing, coordination,
-cross-repo handling, architecture/doc review, or a durable record that a fresh agent or
-teammate will need later.
+Not every ticket, bug fix, or small feature needs this recipe:
+`Code/{{PROJECT}}-docs/METHOD.md` §1 says which work is a STEP, and which small, well-understood,
+low-risk work uses the team's normal issue, branch, PR, test, and commit flow instead. For work
+that isn't a STEP, reference any external ticket in the branch, PR, or commit message instead of
+reserving a STEP number.
 
 ## Recipe: adding a new STEP
 
