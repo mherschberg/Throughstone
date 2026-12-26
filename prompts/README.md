@@ -185,7 +185,8 @@ teammate will need later.
    own prompt (step 5); unrequested work they keep is recorded in the PLAN instead. Finding no
    gaps is a result too, so say so. When the added substeps are done, run the review again. Then
    **gather the STEP's files (PLAN + any substep prompts + review) from `Upcoming Prompts/`
-   into a new `step-NNNN/` folder** in the phase folder here and mark it **Done** in the index. (If this is the phase's
+   into a new `step-NNNN/` folder** in the phase folder here, add its row to that phase's
+   `README.md`, and mark it **Done** in the index. (If this is the phase's
    first archived STEP the phase folder won't exist yet — create `001-<phase-name>/` and its
    `README.md` from `phase-readme-template.md` first, naming it for the chosen phase; see
    Conventions.)
