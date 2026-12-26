@@ -360,7 +360,8 @@ by-name conditional-session invocation).
 
 Planning a STEP is a discussion with the user (see `AGENTS.md`, "Implementation STEPs"). The
 procedure, from confirming scope and planning the tests to the STEP's close, is the recipe in
-`prompts/README.md`, "Recipe: adding a new STEP".
+`prompts/README.md`, "Recipe: adding a new STEP". Use both saved values in
+`.throughstone/local-user.md` while still asking the questions needed to make the STEP coherent.
 
 ### Check-in STEPs
 Periodically the roadmap includes a **Check-in STEP** — a full STEP whose job is to run
