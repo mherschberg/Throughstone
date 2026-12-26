@@ -97,7 +97,8 @@
 - **Plan interactively.** Before this PLAN is finalized, confirm scope with the user and ask
   clarifying questions for ambiguous requirements, sequencing, dependencies, ownership, or
   repo boundaries. When a planning decision is needed, offer appropriate options with pros
-  and cons and your recommendation. Respect both saved values while still asking the questions
+  and cons and your recommendation. Respect the profile's **Experience level** and
+  **Elaboration** (see root `.throughstone/local-user.md`) while still asking the questions
   needed to make the STEP coherent.
 - **Tests ship with the code.** Every substep that writes or changes code also writes or updates
   the relevant tests for it (unit, integration, API/contract, e2e, security/authorization,
