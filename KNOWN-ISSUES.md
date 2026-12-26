@@ -1,7 +1,7 @@
 # Known issues in older Throughstone releases
 
 Staying on an older release is fine. Each release below fixes problems in the release before it,
-and its upgrade guide lists them: what to watch for, how to tell it has happened, and what to do
+and its migration lists them: what to watch for, how to tell it has happened, and what to do
 by hand. If you stay on an older release, read the list of every release newer than yours, newest
 first.
 
