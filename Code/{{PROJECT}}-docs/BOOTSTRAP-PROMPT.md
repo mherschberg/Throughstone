@@ -74,7 +74,7 @@ Use this shape, copying under each value the paragraph
 Experience level: {{1 | 2 | 3}} - {{label}}
   {{the paragraph for that level, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
 Elaboration: {{Terse | Normal | Explanatory}}
-  {{the paragraph for that style, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
+  {{the paragraph for the Elaboration value, from Code/{{PROJECT}}-docs/CALIBRATION.md}}
 Commits: {{After each substep | At the end of the STEP}}
 ```
 

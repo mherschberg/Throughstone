@@ -10,7 +10,7 @@ any project built with it.
 ## [Unreleased]
 
 - **What a profile's values mean travels with them.** Each value in `.throughstone/local-user.md`
-  now carries a paragraph saying what that level or style means for how an agent asks and
+  now carries a paragraph saying what that level or **Elaboration** means for how an agent asks and
   explains, so every conversation reads the meaning along with the value. The full ladders,
   the profile's shape and the worked examples move from `METHOD.md` §4 to `CALIBRATION.md`,
   read when the two questions are asked; §4 keeps the two rules that bind every conversation,

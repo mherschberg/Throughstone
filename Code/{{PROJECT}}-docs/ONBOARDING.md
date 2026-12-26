@@ -64,11 +64,12 @@ with this user's answers. This file is personal local state, not project documen
 something to commit. If an agent is guiding onboarding, this is its first user-facing step for
 every second-or-later contributor.
 
-**First**, read `Code/<project>-docs/METHOD.md` §4, "Calibrating to the user's experience
-level". It says what the two answers change: the **Experience level** sets how much technical
-background an agent may assume, the **Elaboration** sets how much reasoning it gives
-with a decision, and the two are independent. Reading it first is what lets you tell the new
-contributor up front that they can ask for any question to be explained.
+**First**, read `Code/<project>-docs/CALIBRATION.md` and `Code/<project>-docs/METHOD.md` §4,
+"Calibrating to the user's experience level". The first says what the two answers change: the
+**Experience level** sets how much technical background an agent may assume, the
+**Elaboration** sets how much reasoning it gives with a decision, and the two are independent.
+Reading them first is what lets you tell the new contributor up front that they can ask for any
+question to be explained.
 
 **Then** ask the two local-profile questions from `Code/<project>-docs/BOOTSTRAP-PROMPT.md`
 Stage 0 and record the answers in the shape it gives. Stage 0 owns the question wording, the
