@@ -93,8 +93,8 @@ teammate will need later.
 >
 > STEP planning is an interactive discussion. Confirm the scope before drafting, ask for
 > clarification whenever the work is ambiguous, and when a decision is needed offer
-> appropriate options with pros and cons rather than forcing the user to start from a
-> blank page.
+> appropriate options with pros and cons and your recommendation rather than forcing the user
+> to start from a blank page.
 > A whole-STEP command such as **"run STEP 6"**, **"run STEP-6"**, **"start STEP 6"**,
 > **"kick off STEP 6"**, or **"do STEP 6"** means **write or revise this STEP plan and its
 > substep prompts, then stop for approval**. It is not permission to execute the substeps.
