@@ -91,17 +91,14 @@ Two short files in the hub hold what agents follow and what the project wants ke
 notes that aren't a STEP, a rule or a risk. Each person's own rules live in the rules section of
 their root `.throughstone/local-user.md`.
 
-Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
-`mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
-reconciles them to the stack you pick and records the result in the Test Strategy architecture
-doc — review what's there, add what's missing, prune the rest), `runbooks/`
+Other folders in the hub: `coding-standards/` (per-language plus cross-cutting —
+`coding-standards/README.md` lists them; defaults ship for common languages, and the Test Strategy
+session reconciles them to the stack you pick and records the result in the Test Strategy
+architecture doc — review what's there, add what's missing, prune the rest), `runbooks/`
 (repeatable procedures — `runbooks/README.md` lists the ones that ship; add your own
 operational ones),
 `reports/` (durable review and operational reports, kept in the docs hub rather than inside
-STEP folders — check-in reports live directly in `reports/`, `reports/incidents/` holds
-incident postmortem reports, `reports/security/` holds security baseline, sweep, and audit
-reports, and `reports/test-results/` holds durable test, coverage, and quality-gate result
-reports),
+STEP folders — `reports/README.md` says which report goes where),
 `registries/`
 (e.g. `repos.yml`, the repo inventory, and `risks.yml`, the accepted
 risk / tech-debt register).

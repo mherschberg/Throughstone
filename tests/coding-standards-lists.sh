@@ -12,7 +12,6 @@
 #   - templates/architecture-sessions/12-test-strategy.md, decision 9: the "already ships" bullet
 #     names exactly the language files, and the bold list of the "are cross-cutting" bullet names
 #     exactly the cross-cutting files.
-#   - METHOD.md, the `coding-standards/` folder entry: exactly the cross-cutting files.
 # Decision 7 of the same session names languages in prose, so it is checked one way: the name each
 # language standard opens its title with (Python, C#, Kotlin) appears there as a whole word.
 # Cross-cutting standards may have a coverage default there but need not, and prose such as
@@ -29,14 +28,13 @@ HUB="$ROOT/Code/{{PROJECT}}-docs"
 CS="$HUB/coding-standards"
 README="$CS/README.md"
 SESSION="$HUB/templates/architecture-sessions/12-test-strategy.md"
-METHOD="$HUB/METHOD.md"
 TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/throughstone-standards-lists-test.XXXXXX")"
 trap 'rm -rf "$TMP_ROOT"' EXIT
 
 failures=0
 bad() { printf 'FAIL: %s\n' "$1" >&2; failures=$((failures + 1)); }
 
-for f in "$README" "$SESSION" "$METHOD"; do
+for f in "$README" "$SESSION"; do
   [ -f "$f" ] || { printf 'FAIL: no such file: %s\n' "$f" >&2; exit 1; }
 done
 
@@ -148,16 +146,7 @@ grep -F 'are cross-cutting' "$TMP_ROOT/d9" | sed 's/are cross-cutting.*//' | mdn
 compare "12-test-strategy.md (decision 9, \"are cross-cutting\" bullet)" cross-cutting \
   "$TMP_ROOT/cross" "$TMP_ROOT/d9-cross"
 
-# --- 5. METHOD.md, the coding-standards/ folder entry -------------------------------------------
-# The entry runs from "`coding-standards/` (" to the first semicolon after it.
-tr '\n' ' ' < "$METHOD" | awk '{
-    i = index($0, "`coding-standards/` (")
-    if (i) { t = substr($0, i); j = index(t, ";"); print (j ? substr(t, 1, j) : t) }
-  }' | mdnames > "$TMP_ROOT/method"
-compare "METHOD.md (the coding-standards/ folder entry)" cross-cutting \
-  "$TMP_ROOT/cross" "$TMP_ROOT/method"
-
-# --- 6. 12-test-strategy.md, decision 7 ---------------------------------------------------------
+# --- 5. 12-test-strategy.md, decision 7 ---------------------------------------------------------
 place="12-test-strategy.md (decision 7, coverage defaults)"
 span "$SESSION" '^[0-9]+[.] [*][*]Coverage tooling' '^([0-9]+[.] [*][*]|## )' > "$TMP_ROOT/d7"
 if [ ! -s "$TMP_ROOT/d7" ]; then
