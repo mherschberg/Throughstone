@@ -2,7 +2,7 @@
 
 This folder holds Throughstone's STEP worktrees on this machine. A worktree is a second working
 copy of a repo, checked out on a STEP's branch, so STEPs can run side by side without touching
-the main checkout. See `Code/{{PROJECT}}-docs/METHOD.md` §7.
+the main checkout. See `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §10.
 
 - Each STEP has one folder, `step-NNNN/`, with a worktree for each repo the STEP touches. In a
   mono-repo project the folder is itself the STEP's worktree.

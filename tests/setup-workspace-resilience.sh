@@ -298,7 +298,6 @@ RETAINED_PLACEHOLDERS="$TMP_ROOT/placeholders-retained"
 cat > "$RETAINED_PLACEHOLDERS" <<'EOF'
 Code/DOCS/BOOTSTRAP-PROMPT.md
 Code/DOCS/RETCON-PROMPT.md
-Code/DOCS/UPDATING-THROUGHSTONE.md
 Code/DOCS/coding-standards/github-actions.md
 Code/DOCS/coding-standards/kubernetes.md
 Code/DOCS/coding-standards/php.md
@@ -320,6 +319,7 @@ Code/DOCS/templates/retcon-step-1-plan-stub.md
 Code/DOCS/templates/step-index-seed.md
 Code/DOCS/templates/step-plan-template.md
 Code/DOCS/templates/substep-prompt-template.md
+Code/DOCS/upgrades/1.7.md
 init.sh
 prompts/STEP-index.md
 EOF
@@ -910,7 +910,7 @@ assert_not_out "re-run" "did not arrive"
 # moment ago, so none of them asks the question a contributor upgrading an existing machine asks:
 # does a run replace a pointer that is already there? It is the only way their machine gets the
 # full text, since pulling the docs hub writes nothing at the root, and it is what
-# UPDATING-THROUGHSTONE.md's migration entry tells them to do. Seeded with the shorter pointer an
+# the migration in upgrades/ tells them to do. Seeded with the shorter pointer an
 # earlier release wrote, so the fixture is the state those machines are actually in.
 echo "A root already holding the shorter pointers an earlier release wrote ..."
 tw="$(teammate stalepointers "$MULTI_DOCS")"

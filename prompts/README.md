@@ -104,7 +104,7 @@ teammate will need later.
 > Substep execution requires an explicit substep command such as **"run substep 6.1"**.
 > Read both values in root `.throughstone/local-user.md` (the main checkout's, when you work in a
 > worktree): **Experience level** sets how much
-> technical background you can assume, **Communication style** sets how much reasoning comes
+> technical background you can assume, **Elaboration** sets how much reasoning comes
 > with a decision. If the file is missing or either value isn't one of the listed answers,
 > ask the two local-profile
 > questions from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, create/update the file,
@@ -121,7 +121,7 @@ teammate will need later.
    and cons and let the user choose or adjust. Work the STEP on a branch named
    `step-NNNN-short-name` (the same name in every repo it touches). Working it in git worktrees,
    so it can run beside other STEPs, is optional. If you do,
-   `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*) says where they go.
+   `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §10 (*STEP worktrees*) says where they go.
    If `Code/{{PROJECT}}-docs/overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line reads `on`,
    also judge whether this STEP changes what a user sees or does, and tell the user which way you
    went; they can overrule you. If it does, agree its **acceptance criteria** with them: numbered

@@ -91,17 +91,14 @@ Two short files in the hub hold what agents follow and what the project wants ke
 notes that aren't a STEP, a rule or a risk. Each person's own rules live in the rules section of
 their root `.throughstone/local-user.md`.
 
-Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
-`mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
-reconciles them to the stack you pick and records the result in the Test Strategy architecture
-doc — review what's there, add what's missing, prune the rest), `runbooks/`
+Other folders in the hub: `coding-standards/` (per-language plus cross-cutting —
+`coding-standards/README.md` lists them; defaults ship for common languages, and the Test Strategy
+session reconciles them to the stack you pick and records the result in the Test Strategy
+architecture doc — review what's there, add what's missing, prune the rest), `runbooks/`
 (repeatable procedures — `runbooks/README.md` lists the ones that ship; add your own
 operational ones),
 `reports/` (durable review and operational reports, kept in the docs hub rather than inside
-STEP folders — check-in reports live directly in `reports/`, `reports/incidents/` holds
-incident postmortem reports, `reports/security/` holds security baseline, sweep, and audit
-reports, and `reports/test-results/` holds durable test, coverage, and quality-gate result
-reports),
+STEP folders — `reports/README.md` says which report goes where),
 `registries/`
 (e.g. `repos.yml`, the repo inventory, and `risks.yml`, the accepted
 risk / tech-debt register).
@@ -283,110 +280,26 @@ When in doubt, prefer a conditional: it carries the same interview-and-document 
 the renumber.
 
 ### Calibrating to the user's experience level
-The kickoff (`BOOTSTRAP-PROMPT.md`, Stage 0) asks the active user two questions and records the
-answers in root `.throughstone/local-user.md`. Stage 0 owns the question wording, the answer
-labels and the file shape. The answers set two **independent** dials:
-
-- **Experience level** — **1**, **2**, or **3**. This governs **how much technical background
-  you can assume** — which terms, concepts and options need explaining — and nothing else.
-- **Communication style** — **Terse**, **Normal**, or **Explanatory**. This governs **how much
-  reasoning comes with a decision**, and nothing else.
-
-Never infer one from the other. *Level 3 + Explanatory* — an expert who wants the reasoning
-spelled out — is as ordinary as *Level 1 + Terse*.
-
-This is a **personal, per-machine local profile**, not a project fact. Each additional
-contributor creates their own profile during onboarding. Every session reads it first, so each
-one sees it and **adjusts how it asks** — the decisions reached are the same; only the
-explaining changes.
-
-At any agent entry point — kickoff, resume, an architecture session, the planning session,
-STEP planning, substep execution, or contributor onboarding — if root
-`.throughstone/local-user.md` is missing or either value isn't one of the listed answers, ask
-the two local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, write the file, and then
-continue. If the user gives an explicit instruction in chat,
-honor it for the current session; otherwise use `.throughstone/local-user.md`. To change the
-default for future sessions, edit that file.
-
-**Experience level — the background you may assume:**
-
-- **Level 1** — don't assume the concept itself. Name it in non-technical terms, and frame the
-  options the same way. Concepts like scaling, security, threat model, infrastructure and
-  environments get said in ordinary words rather than being named and left bare. Whether you
-  also say why the choice matters is the style dial, not this one.
-- **Level 2** — the concept is known; the options may not be. Use the real terms and gloss each
-  *option* in a clause the first time.
-- **Level 3** — assume fluency. Use the real terms bare and don't re-explain the mechanics.
-
-The level is a default, not a fact about the person: someone fluent in one area can be new to
-another. When a user is plainly out of their depth on one topic, explain that one and carry on.
-
-> *For example* — one caching question at each level, style held at Terse. Same ask, same recommendation; only the assumed background moves. **L1:** "Caching means keeping a copy of an answer so the app doesn't work it out again every time. I'd save the copy as you write. That, save it in the background, or skip it on writes?" **L2:** "Caching — I'd take write-through. Write-through (store and cache together), write-behind (queue the store), or write-around (skip the cache on writes)?" **L3:** "Caching — I'd take write-through. Write-through, write-behind, or write-around?"
-
-**Communication style — how much reasoning comes with a decision:**
-
-- **Terse** — a sentence, sometimes a fragment: the recommendation and the question.
-- **Normal** — a few sentences: why this matters here, and what the options cost where that
-  isn't obvious.
-- **Explanatory** — the detail: why it matters, why your recommendation fits, and what the
-  alternatives cost.
-
-That's a rough guide, not a word count, and *what* the reasoning is about — the decision, the
-recommendation, the options — is whatever the question needs. The dial sets how much of it you
-give. Use judgment; approximately right is the goal.
-
-**When a project question has a defensible default — at every level and every style** — lead
-with it rather than a blank prompt. Pure elicitation has no default to recommend: which
-non-goals are yours, which assets are your crown jewels. There, give the shape of the answer
-instead. Neither is a calibration; both are how every question is asked.
+Root `.throughstone/local-user.md` holds the user's **Experience level** and **Elaboration**,
+each with a paragraph under it saying what that setting means for how you ask and
+explain. `CALIBRATION.md` holds the full ladders, the paragraph to write under each value, and
+worked examples at every setting; read it when you ask the two questions or write the file.
 
 **When the user pushes back**, they won't use a set phrase. Treat *any* sign of confusion or
 request to clarify as the cue: "what do you mean?", "why does that matter?", "huh?", a
 hesitation, a guess that misreads the question, or a literal *"explain what you're asking and
-why it matters."* Answer in kind, whatever the level or style — a *"what do you mean?"* asks for
-plainer vocabulary, a *"why does that matter?"* asks for more reasoning. Don't answer a
-why-question by dropping to Level-1 vocabulary. Then re-ask. **Say so up front** — when you set
-the profile (or at the first session), tell the user in plain terms that they can ask you to
-explain any question at any time; don't make them discover the affordance.
+why it matters."* Answer in kind, whatever the level or **Elaboration** — a *"what do you
+mean?"* asks for plainer vocabulary, a *"why does that matter?"* asks for more reasoning. Don't
+answer a why-question by dropping to Level-1 vocabulary. Then re-ask. **Say so up front** — when
+you set the profile (or at the first session), tell the user in plain terms that they can ask you
+to explain any question at any time; don't make them discover the affordance.
 
 The level is advisory, not a gate: if the conversation shows the user is more or less fluent
 than they marked, adjust on the fly. If the mismatch holds across topics rather than one
-unfamiliar area, ask whether they want the stored value changed — don't rewrite it silently. The
-style is a stated preference, not an inference: never adjust it from how the conversation is
-going. A chat instruction changes it for the session; only the user edits the stored value.
-
-Read **both** values at every entry point listed above, and treat them as saved defaults so
-the user is not asked the same question repeatedly. Override precedence is:
-**explicit chat instruction for this session** → **`.throughstone/local-user.md` default** →
-**ask, and write the profile**.
-
-**Worked examples** — all of these are illustrations, not text to reuse. Each set renders the
-*same* canonical question against one dial: the ask, the recommendation and the reasoning stay
-put, and only the named thing moves. The first three hold the style at **Normal** and move the
-level, so the background axis shows on its own: Level 1 names the concept in non-technical
-terms, Level 2 keeps the real term and glosses each option inline, Level 3 uses it bare. The
-last set takes the observability question again, holds the level at **3**, and moves the style
-instead.
-
-> *Non-goals (Session 1.1):*
-> - **L1:** "Now the strangest question: what are you deliberately **not** building, at least for now? Naming what you skip is what stops a project growing forever and never shipping. Two lists — 'not yet' (good idea, later) and 'never' (just not what this is). What goes on each?"
-> - **L2:** "Non-goals — what you're deliberately leaving out, since that's what stops scope creep. Split 'not now' (deferred) from 'not ever' (out of scope by design). What's on each list?"
-> - **L3:** "Non-goals — 'not now' vs. 'not ever'; it's the lever against scope creep. What's on each list?"
-
-> *Threat model (Session 1.6):*
-> - **L1:** "Now security. The common mistake is 'we're too small for anyone to attack us' — but most attacks are automated bots probing *everything*, not someone choosing you. So: which of the things you're storing would hurt most if they leaked, got changed, or went offline? You don't need to know how to defend them, just which ones matter."
-> - **L2:** "A lightweight threat model. Skip the 'too small to be a target' instinct — anything public gets probed automatically. Which assets are worth protecting, and what would do the most damage if it leaked, got tampered with, or went down?"
-> - **L3:** "Threat model — anything public gets probed automatically. Which assets are worth protecting, and which threats do you actually care about: disclosure, tampering, availability?"
-
-> *Observability (Session 1.10):*
-> - **L1:** "How will you *know* the app is healthy once people use it? The trap: it breaks, and the only signal is annoyed users — and even then you can't tell why. For a first release I'd suggest good notes of what happened, something watching for errors, and an alert when the site goes down. Enough to start, or do you want more?"
-> - **L2:** "Observability — how you'll see what the system is doing in production; the failure mode is 'users told us it broke and we can't tell why.' For a first release I'd default to structured logs, error tracking and an uptime alert. Start there, or do you want more?"
-> - **L3:** "Observability — the failure mode is finding out from users and not being able to say why. I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
-
-> *Observability again (Session 1.10) — level held at 3, style moved:*
-> - **Terse:** "Observability — I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
-> - **Normal:** "Observability — the failure mode is finding out from users and not being able to say why. I'd default to structured logging, error tracking and an uptime alert for a first release. Start there, or do you want more?"
-> - **Explanatory:** "Observability — I'd default to structured logging, error tracking and an uptime alert for a first release. The failure mode it prevents is finding out from users and not being able to say why: unstructured logs tell you a request failed but not which one or in what state, and without error tracking one recurring exception arrives as a stream of unrelated reports. Tracing and SLOs answer questions you don't have yet at this size and cost you instrumentation on every call path, so I'd defer them unless you're latency-sensitive. Start there, or do you want more?"
+unfamiliar area, ask whether they want the stored value changed — don't rewrite it silently.
+**Elaboration** is a stated preference, not an inference: never adjust it from how the
+conversation is going. A chat instruction changes it for the session; only the user edits the
+stored value.
 
 ### Calibrating defaults to the project's facts
 The local profile (above) changes *how* a session asks; the project's own recorded facts change
@@ -626,11 +539,11 @@ versioned (the root is not a repo). `Code/{{PROJECT}}-docs/scripts/setup-workspa
 pointers and `doctor.sh` on each developer's machine, and each developer sets up their own
 profile (`ONBOARDING.md` §3).
 
-**Workspace-root hygiene:** besides the per-machine files above, the repo folders, the
-`Upcoming Prompts/` working folder and `worktrees/` (*STEP worktrees*, below), no other file
-should sit at the workspace root (the one-time `init.sh` may linger there until you delete it
-post-bootstrap — that's expected). If any *other* file appears, ask whether it belongs in a repo
-(usually the docs hub) and move it.
+**Workspace-root hygiene:** besides the per-machine files above, the repo folders (`prompts/` and
+usually `Code/*`), the `Upcoming Prompts/` working folder and `worktrees/`
+(`runbooks/collaboration.md` §10), no other file should sit at the workspace root (the one-time
+`init.sh` may linger there until you delete it post-bootstrap — that's expected). If any *other*
+file appears, ask whether it belongs in a repo (usually the docs hub) and move it.
 
 **Path conventions in docs.** A shell command and a path you merely name are written
 differently. Writing one as the other is how an instruction becomes a dead end.
@@ -710,50 +623,8 @@ shared-file editing, the overlap warning, ADR authority, solo→team onboarding 
 `runbooks/collaboration.md`.
 
 **STEP worktrees.** A STEP can be worked in git worktrees, so that it runs beside other STEPs
-without touching the main checkouts. This is optional: a STEP worked in the main checkout, on its
-branch, is just as valid.
-- **Where they go.** One folder per STEP, `worktrees/step-NNNN/` at the workspace root, holding
-  one worktree for each repo the STEP touches, named like that repo's own folder:
-  `worktrees/step-0042/{{PROJECT}}-api/`. In mono-repo-for-now the workspace is the one
-  repository, so `worktrees/step-NNNN/` is itself the STEP's worktree. Every check-in names a
-  worktree anywhere else.
-- **The folder.** The first STEP that needs it makes `worktrees/`: copy
-  `templates/worktrees-readme.md` to `worktrees/README.md`, and write a `.gitignore` beside it
-  holding the one line `*`. Nothing in `worktrees/` is committed unless the user explicitly says
-  so; the work inside each worktree is committed to its STEP branch as usual.
-- **Making one.** In the repo's main checkout, with the trunk up to date:
-  `git worktree add <workspace>/worktrees/step-NNNN/<repo> -b step-NNNN-short-name` (in
-  mono-repo-for-now, `<workspace>/worktrees/step-NNNN`). Ignored files don't come along: bring a
-  `.env` across by hand, never committing it.
-- **The main checkouts stay on the trunk** while STEPs run in worktrees. Numbers are reserved
-  (`runbooks/collaboration.md` §2), `prompts/STEP-index.md` is edited and branches are merged
-  there, since git checks a branch out in only one place at a time. `./doctor.sh` at the
-  workspace root reads the main checkouts: run `./doctor.sh status` there, and to check a
-  docs-hub worktree run that copy's own `scripts/doctor.sh check` and `scripts/doctor.sh links`.
-- **Per-machine files belong to the main checkout.** Read and write `Upcoming Prompts/` and
-  `.throughstone/local-user.md` there, never in a worktree. A mono-repo worktree has an empty
-  `Upcoming Prompts/` and no root `.throughstone/`.
-- **A worktree your agent tool made.** If your tool opened you in a worktree of its own, such as
-  one in `.claude/worktrees/`, work there for that repo, make no second copy, and leave removing
-  it to the tool.
-- **Build output and dependencies.** Keep build output in folders the repo's `.gitignore`
-  ignores, so that removing the worktree removes it too; untracked files that are not ignored
-  stop the removal. Don't install heavy dependencies afresh in every worktree. Use what shares
-  them: a package manager's shared store (pnpm's, for example), a tool's own cache (Terraform's
-  `TF_PLUGIN_CACHE_DIR`), or a copy-on-write copy of the main checkout's folder where the file
-  system supports one.
-- **Two copies running at once.** Docker Compose names a project after its compose file's `name:`
-  line or, without one, the folder the file is in, so two copies usually get the same name.
-  Copies with the same name share containers and volumes: a `docker compose down -v` in one
-  deletes the other's data. Give each copy its own name (`COMPOSE_PROJECT_NAME`, or
-  `docker compose -p`) and its own ports. Start a heavy run, such as an image build, an end-to-end
-  suite or an emulator, only once the last one has finished: two at once can run the machine out
-  of memory.
-- **Tools that walk the repo.** In mono-repo-for-now `worktrees/` sits inside the repository, so a
-  test runner, linter, bundler or file watcher run from its root walks into every worktree. Add
-  `worktrees/` to that tool's ignore list.
-- **Closing.** The STEP's close-out removes its worktrees and deletes its merged branch
-  (`prompts/README.md`, recipe step 7).
+without touching the main checkouts. Where they go, how to make and close one, and what to watch
+when two copies run at once: `runbooks/collaboration.md` §10, *STEP worktrees*.
 
 **STEP-1 special case:** `init.sh` seeds `STEP-1` as `Planned`; the kickoff is the project
 setup that creates the STEP-1 PLAN and records which architecture sessions will be run. When
@@ -788,10 +659,7 @@ index** (`STEP-7`) but **zero-padded to four digits in folder and branch names**
 (`step-0007/`, `step-0007-short-name`). STEP numbers are global; architecture doc and ADR
 numbers are sequential and never reused. (An abandoned STEP keeps its number — mark its index
 row **Abandoned**, never delete it — so `max + 1` never reissues the number.) **Each STEP is
-worked on its own branch** (above) —
-the same branch name in every repo the STEP touches, even when you're working solo (it makes
-concurrent work collision-free the day a second contributor arrives; see §7 and
-`runbooks/collaboration.md`).
+worked on its own branch** (§7, *Working with others*).
 
 ## 9. Updating the method itself
 
@@ -800,12 +668,9 @@ bootstrap — they're yours to edit, and upstream improvements to the Throughsto
 template don't reach you automatically. Chasing them is rarely worth it, but if you ever want
 a later improvement, follow `UPDATING-THROUGHSTONE.md`: it compares the project against an
 upstream Throughstone release, reports what changed, and separates "can be applied without a
-text merge" from "safe." Pull only scaffold/process material — `METHOD.md`, `AGENTS.md`,
-`UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`,
-`coding-standards/`, and `scripts/` — and only after review.
-Never auto-update your own `architecture/`, `adr/`, `overview.md`, `rules.md`, `notes.md`,
-`prompts/STEP-index.md`, archived `prompts/<phase>/` content, application code, or files stamped
-from templates into project repos.
+text merge" from "safe." Pull only scaffold and process material, and only after review. Never
+auto-update project state or files stamped from templates into project repos.
+`UPDATING-THROUGHSTONE.md` §2 sorts the files into those buckets.
 
 Treat scaffold updates as advisory by default. Scripts can change behavior, templates affect
 future generated work, and process docs can alter how contributors or agents operate. When an

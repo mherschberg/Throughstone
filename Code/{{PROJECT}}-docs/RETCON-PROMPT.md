@@ -60,7 +60,7 @@ resume from `prompts/STEP-index.md` via `status.sh`. That row's Scope cell, whic
 ## Stage 0 — Calibrate  ▸ checkpoint
 
 Calibrate every interaction to the active user's local profile in root `.throughstone/local-user.md`
-(**Experience level**, **Communication style**; `METHOD.md` §4). If the file is missing, ask the two
+(**Experience level**, **Elaboration**; `METHOD.md` §4). If the file is missing, ask the two
 local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, create it, and continue. Retcon is
 **single-owner / one-machine** — do not set up multi-contributor state. Work STEP-1 on branch
 `step-0001-architecture` wherever branch-per-STEP applies (`METHOD.md` §7): in the docs hub and

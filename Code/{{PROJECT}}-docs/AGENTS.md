@@ -15,10 +15,6 @@
 marker near the top of `Code/{{PROJECT}}-docs/overview.md` (the `<!-- PROJECT-STATUS: … -->`
 line). It has one of three values:
 
-If `Code/{{PROJECT}}-docs/overview.md` does not exist, this is still the uninitialized
-template/download; tell the user to run `./init.sh` first, then come back with *"Read
-AGENTS.md and follow it."*
-
 - **`not-started` → Kickoff mode.** The project hasn't been bootstrapped yet. **Begin the
   kickoff now without waiting to be asked**: read `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md`
   and follow it from Stage 0. Greet the user briefly, create/update root
@@ -46,6 +42,10 @@ AGENTS.md and follow it."*
   the in-flight PLAN in `Upcoming Prompts/`), then tell the user what's next. If the script
   isn't available (no shell), fall back to reading the index and applying §10 yourself.
 
+If `Code/{{PROJECT}}-docs/overview.md` does not exist, this is still the uninitialized
+template/download; tell the user to run `./init.sh` first, then come back with *"Read
+AGENTS.md and follow it."*
+
 (If the marker is missing entirely — marker loss/corruption —
 **ask the project's human which mode this is. Do not infer it from the files.** Tell them the
 `PROJECT-STATUS` marker is missing, and ask which of the three this project is — by which door it
@@ -67,9 +67,6 @@ is available to answer, stop and report the status as indeterminate rather than 
 ## How this project is built
 This project follows the method in **`Code/{{PROJECT}}-docs/METHOD.md`** — read it. In short:
 - Work is **Phase ▸ STEP ▸ substep**. Phase 1 is the first milestone (an MVP for a new build). STEP numbers are global.
-- Not every change is a STEP. Small, well-understood, low-risk tickets or fixes can use the
-  normal issue/branch/PR/test/commit flow. Promote to a STEP when the work needs planning,
-  sequencing, coordination, architecture/doc review, or durable context for a future agent.
 - **STEP-1 is architecture-first**: design docs + ADRs, *no application code*.
 - Durable docs live in `Code/{{PROJECT}}-docs/`:
   - `architecture/` — *what* the system is (versioned, living).
@@ -113,10 +110,9 @@ periodic check-in may also schedule a conditional later as a standalone
 `Conditional session: <topic>` follow-up STEP; in that mode, read its active PLAN for the
 exact invocation and output-doc number instead of reopening STEP-1.
 
-Each session reads what it needs from disk (`Code/{{PROJECT}}-docs/overview.md`, anything
-relevant in `Code/{{PROJECT}}-docs/inputs/` excluding `inputs/archive/`, and earlier architecture
-docs), so context can be cleared between sessions — state lives in files. If the user provides a document in chat, save
-a copy into `Code/{{PROJECT}}-docs/inputs/` so later sessions and fresh chats can use it.
+Each session reads what it needs from disk, so context can be cleared between sessions — state
+lives in files. If the user provides a document in chat, save a copy into
+`Code/{{PROJECT}}-docs/inputs/` so later sessions and fresh chats can use it.
 
 When STEP-1 is complete (the Cross-Cutting Review passed), the user moves into building by
 saying **"run the planning session"** — read
@@ -167,20 +163,21 @@ New human or agent contributor joining an existing project? Read
 `Code/{{PROJECT}}-docs/ONBOARDING.md` for the ordered setup and first-contribution STEP path.
 It covers later contributor onboarding; initial project bootstrap still starts from `./init.sh`.
 
-**Workspace-root hygiene (multi-repo):** the workspace root should contain only per-machine
-pointers and config (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.throughstone/`), the root helper
-(`doctor.sh`), the repo folders (`Code/*`, `prompts/`), the `Upcoming Prompts/` working
-folder (scratch for the in-flight STEP), and `worktrees/`, where STEPs worked in git worktrees
-keep them (`Code/{{PROJECT}}-docs/METHOD.md` §7). If you create
-or find any *other* file at the workspace root, **ask whether it belongs in a repo** —
-durable content almost always belongs in `Code/{{PROJECT}}-docs/`. In mono-repo-for-now the root
-is itself a repo, so this rule does not apply there.
+**Workspace-root hygiene (multi-repo):** `Code/{{PROJECT}}-docs/METHOD.md` §7,
+*Workspace-root hygiene*, lists what the workspace root holds. If you create or find any *other*
+file there, **ask whether it belongs in a repo** — durable content almost always belongs in
+`Code/{{PROJECT}}-docs/`. In mono-repo-for-now the root is itself a repo, so this rule does not
+apply there.
 
 ## Ground rules
 - **Calibrate to the local user profile.** Before asking user-facing questions or
   explaining a decision, read root `.throughstone/local-user.md` and use its recorded
-  **Experience level** (how much technical background you can assume) and **Communication style**
-  (how much reasoning comes with a decision) as the communication baseline. This file
+  **Experience level** (how much technical background you can assume) and **Elaboration**
+  (how much reasoning comes with a decision) as the communication baseline. Each value has a
+  paragraph under it saying what it means. If one is missing, add the paragraph
+  `Code/{{PROJECT}}-docs/CALIBRATION.md` gives for that value; a line that says `Communication
+  style` is this setting under its old name, so change the word to `Elaboration` and keep the
+  value. Change nothing else in the file, and tell the user in one line what you did. This file
   is personal local state; don't duplicate its values into STEP plans or prompts. If the file is
   missing or either value isn't one of the listed answers, ask the two local-profile questions
   from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, write it, and continue. An explicit chat instruction overrides the profile for the current
@@ -198,10 +195,10 @@ is itself a repo, so this rule does not apply there.
 - **Keep loose work and notes in `Code/{{PROJECT}}-docs/notes.md`.** Work or notes the user wants
   kept that aren't a STEP, a rule or a risk go there. Read it when it's relevant, not at every
   session start.
-- **Use judgment before creating a STEP.** For tiny, well-understood changes that do not affect
-  architecture, public contracts, data model, security posture, deployment behavior, multiple
-  repos, or accepted risk/debt, keep the record in the issue/PR/commit trail instead of adding
-  process overhead.
+- **Use judgment before creating a STEP.** For tiny, well-understood, low-risk changes that do
+  not affect architecture, public contracts, data model, security posture, deployment behavior,
+  multiple repos, or accepted risk/debt, keep the record in the issue/PR/commit trail instead of
+  adding process overhead (the full rule is `Code/{{PROJECT}}-docs/METHOD.md` §1).
 - During the architecture STEP, produce **Markdown docs + ADRs only — no code**.
 - Significant decisions become **ADRs** (`Code/{{PROJECT}}-docs/templates/adr-template.md`); never
   rewrite an accepted ADR's decision — supersede it or append an amendment.
@@ -259,10 +256,9 @@ is itself a repo, so this rule does not apply there.
 - **Always say what's next.** End every session/STEP by updating the index, then tell the
   user the next action and to **start a fresh chat** for it. Ask anything this chat must still act
   on first, such as whether an input is fully captured or whether to keep some files, and wait for
-  the answer: a question asked beside the hand-off goes unanswered. Answer *"what do I do next?"* by
-  running `./doctor.sh status` (or `Code/{{PROJECT}}-docs/scripts/status.sh`) — it runs the **next-action resolver**
-  (`Code/{{PROJECT}}-docs/METHOD.md` §10) mechanically from disk (where you are · next action · next check-in) —
-  then confirming against `prompts/STEP-index.md`. From disk, never from memory.
+  the answer: a question asked beside the hand-off goes unanswered. Answer *"what do I do next?"* the
+  way Resume mode does under *First action*: run `./doctor.sh status`, then confirm against
+  `prompts/STEP-index.md`. From disk, never from memory.
 - One decision/question cluster at a time. Recommend defaults; flag what they foreclose.
 
 ## Working alongside others (humans or other agents)
@@ -278,5 +274,5 @@ The rules that bind you as an agent, solo or not:
 
 **When more than one contributor is active** — `Code/{{PROJECT}}-docs/adr/README.md`'s *Who
 accepts an ADR* line names anyone but `_solo author_`, or the user has other agents working
-STEPs in parallel — read `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §2–§6 (and its
+STEPs in parallel — read `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §2–§6, §10 (and its
 *Multiple AI agents* section) before any STEP and follow it.

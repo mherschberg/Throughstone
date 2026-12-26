@@ -57,10 +57,11 @@ ROOT="$(cd "$DOCS_DIR/../.." && pwd)"
 # standing: this script never changes the caller directory, and the documented flow runs it
 # from the workspace root. links.sh renders its diagnostics the same way.
 DOCS_REL="Code/$(basename "$DOCS_DIR")"
-# A STEP may work in a linked git worktree of the docs hub (METHOD.md §7, "STEP worktrees"). When
-# the hub is a repository of its own, two folders up from such a copy is worktrees/, not the
-# workspace. The workspace is then the folder two above the hub's main checkout, which holds the
-# shared git directory as its .git, and the hub's path is printed as where this copy really sits.
+# A STEP may work in a linked git worktree of the docs hub (runbooks/collaboration.md §10, "STEP
+# worktrees"). When the hub is a repository of its own, two folders up from such a copy is
+# worktrees/, not the workspace. The workspace is then the folder two above the hub's main
+# checkout, which holds the shared git directory as its .git, and the hub's path is printed as
+# where this copy really sits.
 # A mono-repo worktree is a whole copy of the workspace, so two folders up is already right there.
 # A copy outside that workspace keeps the two-folders-up root; a check-in run from the main checkout
 # names it as a worktree outside worktrees/. status.sh and links.sh find the root the same way.
@@ -334,7 +335,7 @@ elif [ -e "$ROOT/.git" ]; then
   pass "workspace root is itself a repo — hygiene rule relaxed; skipping"
 else
   # Allowed root entries are per-machine pointers, repo containers, transient prompt intake, and
-  # the per-machine folder for STEP worktrees (METHOD.md §7).
+  # the per-machine folder for STEP worktrees (runbooks/collaboration.md §10).
   # One list element per entry: `Upcoming Prompts` holds a space, and a list joined on spaces
   # cannot tell that entry from two entries called `Upcoming` and `Prompts`.
   allow=(CLAUDE.md AGENTS.md init.sh doctor.sh .git .gitignore .gitattributes .DS_Store .claude .throughstone Code prompts "Upcoming Prompts" worktrees)
@@ -725,10 +726,10 @@ fi
 
 # --- 11. STEP worktrees and merged STEP branches (--check-in only) ------------
 # A STEP may work in git worktrees, one folder per STEP under worktrees/ at the workspace root
-# (METHOD.md §7, "STEP worktrees"), and its close-out removes them and deletes its merged branch
-# (prompts/README.md, recipe step 7). This check finds what was left behind. It asks git, in every
-# repo the registry lists, for each worktree that repo has, wherever it sits, and for its local
-# step-* branches. It only warns: removing anything is the close-out, done with the user.
+# (runbooks/collaboration.md §10, "STEP worktrees"), and its close-out removes them and deletes its
+# merged branch (prompts/README.md, recipe step 7). This check finds what was left behind. It asks
+# git, in every repo the registry lists, for each worktree that repo has, wherever it sits, and for
+# its local step-* branches. It only warns: removing anything is the close-out, done with the user.
 if [ "$CHECK_IN" -eq 1 ]; then
   hdr "11. STEP worktrees and merged STEP branches"
   if ! command -v git >/dev/null 2>&1; then

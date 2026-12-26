@@ -61,7 +61,7 @@ things keep them approachable whatever your background:
 
 - **Tell it how much you know — and how much you want explained.** Two independent settings
   in your local user profile: your experience level decides how much it assumes you know,
-  your communication style decides how much reasoning comes with each decision. A newer
+  your elaboration setting decides how much reasoning comes with each decision. A newer
   builder who wants the full reasoning sets Level 1 + Explanatory; a senior developer who just
   wants the call sets Level 3 + Terse. In a team, each contributor keeps their own local
   profile. A one-off instruction in chat overrides that profile for the current session
@@ -205,7 +205,7 @@ production software, get review from an experienced engineer.
    That's the whole handoff — the same command for every project and every agent (no paths
    or project name to fill in). The agent reads the context, sees the project hasn't been
    started yet, and **begins the kickoff on its own**: it greets you, creates your local
-   user profile with your experience level and communication style, and helps you write the project brief
+   user profile with your experience level and elaboration setting, and helps you write the project brief
    (`Code/{{PROJECT}}-docs/overview.md`) right in the chat. Just describe your idea when it
    asks — you don't have to pre-write anything.
 
