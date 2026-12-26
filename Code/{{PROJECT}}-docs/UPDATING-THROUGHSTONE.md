@@ -29,8 +29,8 @@ multiple repos, turn it into a tracked STEP before applying it, once the kickoff
 
 | Bucket | Examples | Update policy |
 |--------|----------|---------------|
-| **Tools / scripts** | `scripts/status.sh`, `scripts/check.sh`, `scripts/setup-workspace.sh` | Review required. May be replaced when local still matches the installed baseline, but still report behavioral implications. |
-| **Process docs** | `METHOD.md`, `AGENTS.md`, `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `runbooks/*.md`, `upgrades/*.md`, `coding-standards/*.md` | Review required. Changes may alter how contributors or agents work. Apply as a coherent group when files reference each other. |
+| **Tools / scripts** | `scripts/status.sh`, `scripts/check.sh`, `scripts/setup-workspace.sh`, the docs hub's `.github/workflows/method-check.yml` | Review required. May be replaced when local still matches the installed baseline, but still report behavioral implications. |
+| **Process docs** | `METHOD.md`, `AGENTS.md`, `BOOTSTRAP-PROMPT.md`, `RETCON-PROMPT.md`, `CALIBRATION.md`, `ONBOARDING.md`, the docs hub's own `README.md`, the `README.md` files in `inputs/`, `registries/`, `reports/` and its subfolders, `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `runbooks/*.md`, `upgrades/*.md`, `coding-standards/*.md` | Review required. Changes may alter how contributors or agents work. Apply as a coherent group when files reference each other. |
 | **Templates for future use** | `templates/*.md`, `templates/architecture-sessions/*.md`, `templates/ci/*.yml`, `templates/ci/gitlab/*.yml` | Future-only by default. Updating them affects newly generated docs/sessions/repos; it does not rewrite existing generated outputs. |
 | **Stamped/generated files** | a repo `README.md` Throughstone stamped, the `## Role in <project>` section it adds to a README the repo already had, `LICENSE-THROUGHSTONE`, copied CI workflows, `.env.example`, STEP plans | Project-owned after creation. Never auto-update; provide advisory diffs only if explicitly requested. |
 | **Project state** | `overview.md`, `rules.md`, `notes.md`, `architecture/`, `adr/`, `prompts/STEP-index.md`, `prompts/<phase>/`, application code repos | Never auto-update from upstream Throughstone. Changes happen through the normal method: sessions, ADRs, STEPs, and check-ins. |
@@ -63,9 +63,11 @@ Throughstone ships no updater tool, so an update is done by hand:
    `https://github.com/mherschberg/Throughstone`.
 2. Read the target release notes / `CHANGELOG.md` and identify the scaffold/process changes
    you may want.
-3. Compare only scaffold/process material: `METHOD.md`, `AGENTS.md`,
-   `UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`, `upgrades/`,
-   `coding-standards/`, and `scripts/`.
+3. Compare only scaffold/process material: `METHOD.md`, `AGENTS.md`, `BOOTSTRAP-PROMPT.md`,
+   `RETCON-PROMPT.md`, `CALIBRATION.md`, `ONBOARDING.md`, the docs hub's own `README.md`, the
+   `README.md` files in `inputs/`, `registries/`, `reports/` and its subfolders, the docs hub's
+   `.github/workflows/method-check.yml`, `UPDATING-THROUGHSTONE.md`, `prompts/README.md`,
+   `templates/`, `runbooks/`, `upgrades/`, `coding-standards/`, and `scripts/`.
 4. Treat the file buckets in §2 as the authority. Never manually copy protected project state
    from upstream.
 5. For each candidate change, write a short report: target release/ref, files reviewed,

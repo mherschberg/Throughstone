@@ -27,6 +27,19 @@ any project built with it.
   upgrading alone, about 200 lines, and a `Migrations` table sends you to `upgrades/<release>.md`
   for each release newer than yours. An upgrade used to read every migration back to 1.7 in one
   file; now it reads only the ones it needs.
+- **Restatements in the files agents read are cut or point at the original.** `AGENTS.md` gave
+  three things twice: the rule that small changes need no STEP, the list of what a session reads
+  from disk, and the answer to "what do I do next?". The second copy of each is cut or points at
+  the first. It points at `METHOD.md` §7 for what a multi-repo workspace root holds. `METHOD.md`
+  points at `coding-standards/README.md`, `reports/README.md`, its own §7 and
+  `UPDATING-THROUGHSTONE.md` §2 for lists it used to repeat, and the *Rules* of
+  `BOOTSTRAP-PROMPT.md` leave the calibrate rule's detail to Stage 0. No rule changes.
+- **The upgrade guide's compare list names scaffold files it left out.** Step 3 of
+  `UPDATING-THROUGHSTONE.md` §3 gains `BOOTSTRAP-PROMPT.md`, `RETCON-PROMPT.md`, `CALIBRATION.md`,
+  `ONBOARDING.md` and the docs hub's own `README.md`, which the 2.3 migration pulls, and the
+  `README.md` files in `inputs/`, `registries/` and `reports/` and the docs hub's
+  `.github/workflows/method-check.yml`, which the 2.0 migration pulled. The examples in the
+  guide's §2 table of file buckets name the same files.
 
 ## [2.2.0] - 2026-12-24
 

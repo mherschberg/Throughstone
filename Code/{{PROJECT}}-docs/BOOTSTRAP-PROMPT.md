@@ -194,11 +194,7 @@ STEP also ends by naming it. So *"what do I do next?"* is always answerable from
 ## Rules
 - **No application code during the architecture STEP.** Output is Markdown docs + ADRs.
 - **One decision/question cluster at a time.** Don't dump a wall of questions.
-- **Calibrate to the local user profile** (Stage 0; root `.throughstone/local-user.md`). Read
-  both values: **Experience level** sets how much technical background you can assume, **Elaboration**
-  sets how much reasoning comes with a decision. Treat any sign of confusion or
-  request to clarify — however worded — as a cue, and answer in kind; tell the user up front
-  they can ask.
+- **Calibrate to the local user profile** (Stage 0; root `.throughstone/local-user.md`).
 - **Record decisions.** Significant choices become ADRs
   (`Code/{{PROJECT}}-docs/templates/adr-template.md`); the current design lives in architecture docs
   (`Code/{{PROJECT}}-docs/templates/architecture-doc-template.md`).

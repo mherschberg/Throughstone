@@ -91,17 +91,14 @@ Two short files in the hub hold what agents follow and what the project wants ke
 notes that aren't a STEP, a rule or a risk. Each person's own rules live in the rules section of
 their root `.throughstone/local-user.md`.
 
-Other folders in the hub: `coding-standards/` (per-language plus cross-cutting — `sql.md`,
-`mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, `web-ui.md`; defaults ship for common languages, and the Test Strategy session
-reconciles them to the stack you pick and records the result in the Test Strategy architecture
-doc — review what's there, add what's missing, prune the rest), `runbooks/`
+Other folders in the hub: `coding-standards/` (per-language plus cross-cutting —
+`coding-standards/README.md` lists them; defaults ship for common languages, and the Test Strategy
+session reconciles them to the stack you pick and records the result in the Test Strategy
+architecture doc — review what's there, add what's missing, prune the rest), `runbooks/`
 (repeatable procedures — `runbooks/README.md` lists the ones that ship; add your own
 operational ones),
 `reports/` (durable review and operational reports, kept in the docs hub rather than inside
-STEP folders — check-in reports live directly in `reports/`, `reports/incidents/` holds
-incident postmortem reports, `reports/security/` holds security baseline, sweep, and audit
-reports, and `reports/test-results/` holds durable test, coverage, and quality-gate result
-reports),
+STEP folders — `reports/README.md` says which report goes where),
 `registries/`
 (e.g. `repos.yml`, the repo inventory, and `risks.yml`, the accepted
 risk / tech-debt register).
@@ -542,11 +539,11 @@ versioned (the root is not a repo). `Code/{{PROJECT}}-docs/scripts/setup-workspa
 pointers and `doctor.sh` on each developer's machine, and each developer sets up their own
 profile (`ONBOARDING.md` §3).
 
-**Workspace-root hygiene:** besides the per-machine files above, the repo folders, the
-`Upcoming Prompts/` working folder and `worktrees/` (`runbooks/collaboration.md` §10), no other file
-should sit at the workspace root (the one-time `init.sh` may linger there until you delete it
-post-bootstrap — that's expected). If any *other* file appears, ask whether it belongs in a repo
-(usually the docs hub) and move it.
+**Workspace-root hygiene:** besides the per-machine files above, the repo folders (`prompts/` and
+usually `Code/*`), the `Upcoming Prompts/` working folder and `worktrees/`
+(`runbooks/collaboration.md` §10), no other file should sit at the workspace root (the one-time
+`init.sh` may linger there until you delete it post-bootstrap — that's expected). If any *other*
+file appears, ask whether it belongs in a repo (usually the docs hub) and move it.
 
 **Path conventions in docs.** A shell command and a path you merely name are written
 differently. Writing one as the other is how an instruction becomes a dead end.
@@ -662,10 +659,7 @@ index** (`STEP-7`) but **zero-padded to four digits in folder and branch names**
 (`step-0007/`, `step-0007-short-name`). STEP numbers are global; architecture doc and ADR
 numbers are sequential and never reused. (An abandoned STEP keeps its number — mark its index
 row **Abandoned**, never delete it — so `max + 1` never reissues the number.) **Each STEP is
-worked on its own branch** (above) —
-the same branch name in every repo the STEP touches, even when you're working solo (it makes
-concurrent work collision-free the day a second contributor arrives; see §7 and
-`runbooks/collaboration.md`).
+worked on its own branch** (§7, *Working with others*).
 
 ## 9. Updating the method itself
 
@@ -674,12 +668,9 @@ bootstrap — they're yours to edit, and upstream improvements to the Throughsto
 template don't reach you automatically. Chasing them is rarely worth it, but if you ever want
 a later improvement, follow `UPDATING-THROUGHSTONE.md`: it compares the project against an
 upstream Throughstone release, reports what changed, and separates "can be applied without a
-text merge" from "safe." Pull only scaffold/process material — `METHOD.md`, `AGENTS.md`,
-`UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`, `upgrades/`,
-`coding-standards/`, and `scripts/` — and only after review.
-Never auto-update your own `architecture/`, `adr/`, `overview.md`, `rules.md`, `notes.md`,
-`prompts/STEP-index.md`, archived `prompts/<phase>/` content, application code, or files stamped
-from templates into project repos.
+text merge" from "safe." Pull only scaffold and process material, and only after review. Never
+auto-update project state or files stamped from templates into project repos.
+`UPDATING-THROUGHSTONE.md` §2 sorts the files into those buckets.
 
 Treat scaffold updates as advisory by default. Scripts can change behavior, templates affect
 future generated work, and process docs can alter how contributors or agents operate. When an
