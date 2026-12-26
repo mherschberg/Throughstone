@@ -38,7 +38,8 @@ any project built with it.
   `UPDATING-THROUGHSTONE.md` §3 gains `BOOTSTRAP-PROMPT.md`, `RETCON-PROMPT.md`, `CALIBRATION.md`,
   `ONBOARDING.md` and the docs hub's own `README.md`, which the 2.3 migration pulls, and the
   `README.md` files in `inputs/`, `registries/` and `reports/` and the docs hub's
-  `.github/workflows/method-check.yml`, which the 2.0 migration pulled.
+  `.github/workflows/method-check.yml`, which the 2.0 migration pulled. The examples in the
+  guide's §2 table of file buckets name the same files.
 
 ## [2.2.0] - 2026-12-24
 
