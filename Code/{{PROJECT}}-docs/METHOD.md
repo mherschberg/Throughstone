@@ -542,11 +542,11 @@ versioned (the root is not a repo). `Code/{{PROJECT}}-docs/scripts/setup-workspa
 pointers and `doctor.sh` on each developer's machine, and each developer sets up their own
 profile (`ONBOARDING.md` §3).
 
-**Workspace-root hygiene:** besides the per-machine files above, the repo folders, the
-`Upcoming Prompts/` working folder and `worktrees/` (`runbooks/collaboration.md` §10), no other file
-should sit at the workspace root (the one-time `init.sh` may linger there until you delete it
-post-bootstrap — that's expected). If any *other* file appears, ask whether it belongs in a repo
-(usually the docs hub) and move it.
+**Workspace-root hygiene:** besides the per-machine files above, the repo folders (`prompts/` and
+usually `Code/*`), the `Upcoming Prompts/` working folder and `worktrees/`
+(`runbooks/collaboration.md` §10), no other file should sit at the workspace root (the one-time
+`init.sh` may linger there until you delete it post-bootstrap — that's expected). If any *other*
+file appears, ask whether it belongs in a repo (usually the docs hub) and move it.
 
 **Path conventions in docs.** A shell command and a path you merely name are written
 differently. Writing one as the other is how an instruction becomes a dead end.
