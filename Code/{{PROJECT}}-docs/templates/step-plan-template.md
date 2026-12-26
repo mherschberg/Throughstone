@@ -47,18 +47,9 @@
      prompts/STEP-index.md, which the next-action resolver reads — drop the Status column here.
      For later STEPs, the Status column above is where each substep's status lives, and each
      substep gets a prompt authored from templates/substep-prompt-template.md unless the STEP is
-     thin (step 5 of the recipe in prompts/README.md says which). A Check-in STEP is
-     thin: no prompts are authored — its eight substeps are listed in runbooks/check-in.md;
-     copy them into the table above, and this PLAN just points there. A late conditional-session
-     follow-up STEP is also thin: its one substep points directly to the applicable
-     conditional-*.md template and records the exact by-name invocation plus the assigned
-     output-doc number; title its index row
-     "Conditional session: <topic>" so the resolver prioritizes it. An Incident STEP is also
-     thin: no prompts are authored — its substeps are
-     RCA (N.1), find similar (N.2), and fix/harden (N.3) defined in
-     runbooks/incident-postmortem.md; its durable postmortem report starts from
-     templates/reports/incidents/incident-postmortem-report-template.md and is saved under
-     reports/incidents/. -->
+     thin (step 5 of the recipe in prompts/README.md says which). For a thin STEP no prompts
+     are authored: copy the substeps its runbook or session file defines into the table above,
+     and this PLAN just points there. -->
 
 ## Test plan
 <!-- Required for any STEP that writes or changes code. Use the Test Strategy architecture doc

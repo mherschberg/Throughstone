@@ -141,10 +141,12 @@ teammate will need later.
    relevant tests to create or update and either the exact test command(s) to run before marking
    the substep done or the final verification substep/command that will run them before the STEP
    closes.
-   **Thin STEPs are the exception — you author no substep prompts for them.** A STEP is thin
-   when its substeps are already defined by a file the method ships: the PLAN points at that
-   file and names them, and their status is recorded in the PLAN like any other substep. Two
-   families, rather than a list to keep up to date:
+   **Thin STEPs are the exception — you author no substep prompts for them.** A STEP is thin,
+   and so is its PLAN, when its substeps are already defined by a file the method ships, a
+   runbook or a session file: the PLAN points at that file and names them, and their status is
+   recorded in the PLAN like any other substep. "Thin" describes the PLAN, which only points; the
+   work itself can be large, as a check-in's is. Two families, rather than a list to keep up to
+   date:
    - **Runbook-driven.** `Code/{{PROJECT}}-docs/runbooks/README.md` marks which runbooks are
      STEP-shaped — that list is the one to check. The runbook defines the substeps, including
      how many: the check-in has eight, a repository split has as many as that split's
