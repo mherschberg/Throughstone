@@ -659,10 +659,7 @@ index** (`STEP-7`) but **zero-padded to four digits in folder and branch names**
 (`step-0007/`, `step-0007-short-name`). STEP numbers are global; architecture doc and ADR
 numbers are sequential and never reused. (An abandoned STEP keeps its number — mark its index
 row **Abandoned**, never delete it — so `max + 1` never reissues the number.) **Each STEP is
-worked on its own branch** (above) —
-the same branch name in every repo the STEP touches, even when you're working solo (it makes
-concurrent work collision-free the day a second contributor arrives; see §7 and
-`runbooks/collaboration.md`).
+worked on its own branch** (§7, *Working with others*).
 
 ## 9. Updating the method itself
 
