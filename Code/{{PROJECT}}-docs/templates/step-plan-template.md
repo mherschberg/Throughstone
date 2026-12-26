@@ -48,8 +48,8 @@
      For later STEPs, the Status column above is where each substep's status lives, and each
      substep gets a prompt authored from templates/substep-prompt-template.md unless the STEP is
      thin (step 5 of the recipe in prompts/README.md says which). For a thin STEP no prompts
-     are authored: copy the substeps its runbook or session file defines into the table above,
-     and this PLAN just points there. -->
+     are authored: fill the table above from its runbook or session file, and this PLAN just
+     points there. -->
 
 ## Test plan
 <!-- Required for any STEP that writes or changes code. Use the Test Strategy architecture doc
