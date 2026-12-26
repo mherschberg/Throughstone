@@ -285,8 +285,8 @@ the renumber.
 ### Calibrating to the user's experience level
 Root `.throughstone/local-user.md` holds the user's **Experience level** and **Elaboration**,
 each with a paragraph under it saying what that setting means for how you ask and
-explain. `CALIBRATION.md` holds the full ladders, the profile's shape and worked examples at
-every setting; read it when you ask the two questions or write the file.
+explain. `CALIBRATION.md` holds the full ladders, the paragraph to write under each value, and
+worked examples at every setting; read it when you ask the two questions or write the file.
 
 **When the user pushes back**, they won't use a set phrase. Treat *any* sign of confusion or
 request to clarify as the cue: "what do you mean?", "why does that matter?", "huh?", a
