@@ -131,7 +131,7 @@
 - [ ] The STEP review's gap check compared what was built with this PLAN (missing, partial,
       contradicts, unrequested), the user chose which gaps to add as substeps, and those are
       done (prompts/README.md, step 7 of the recipe). <!-- drop for a STEP that changes no code -->
-- [ ] STEP review passed; prompts/STEP-index.md updated; STEP archived to prompts/.
+- [ ] STEP review passed; STEP archived to prompts/; prompts/STEP-index.md updated.
       <!-- For a Check-in STEP, the completed report is saved under reports/, not in the
            archived STEP folder. -->
 <!-- The "STEP review" is your team's standard PR / code review (a standard-practice gate the
