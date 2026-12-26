@@ -60,16 +60,11 @@ PLANs, no substep prompts. From then on you build the STEPs one at a time, autho
 STEP's PLAN and any substep prompts with the recipe below **when you start that STEP**. Starting a
 STEP means planning it, then stopping for approval before any substep runs.
 
-The outline also interleaves **Check-in STEPs** — asked for, not calculated: the planning
-session asks where they belong and records the first one in `Code/{{PROJECT}}-docs/overview.md`'s
-`<!-- NEXT-CHECK-IN: … -->` line. Each is titled `Check-in` in the index (a scope may follow,
-e.g. `Check-in: phase 1`) and is a full STEP that runs
-`Code/{{PROJECT}}-docs/runbooks/check-in.md` (reconcile docs vs. code both ways, re-check
-conditional-session coverage, review accepted risks/debt in
-`Code/{{PROJECT}}-docs/registries/risks.yml`, and run every test suite). Its completed
-report is written under `Code/{{PROJECT}}-docs/reports/`; the archived STEP folder here keeps
-the thin PLAN. The agent proposes one when the scheduled point is reached
-(see `Code/{{PROJECT}}-docs/METHOD.md` §5).
+The outline also interleaves **Check-in STEPs**, each a full STEP that runs
+`Code/{{PROJECT}}-docs/runbooks/check-in.md`; `Code/{{PROJECT}}-docs/METHOD.md` §5, *Check-in
+STEPs*, says what one is, how its row is titled and when the next is due. Its completed report
+is written under `Code/{{PROJECT}}-docs/reports/`; the archived STEP folder here keeps the thin
+PLAN.
 
 ## When not to add a STEP
 
