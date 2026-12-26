@@ -110,10 +110,9 @@ periodic check-in may also schedule a conditional later as a standalone
 `Conditional session: <topic>` follow-up STEP; in that mode, read its active PLAN for the
 exact invocation and output-doc number instead of reopening STEP-1.
 
-Each session reads what it needs from disk (`Code/{{PROJECT}}-docs/overview.md`, anything
-relevant in `Code/{{PROJECT}}-docs/inputs/` excluding `inputs/archive/`, and earlier architecture
-docs), so context can be cleared between sessions — state lives in files. If the user provides a document in chat, save
-a copy into `Code/{{PROJECT}}-docs/inputs/` so later sessions and fresh chats can use it.
+Each session reads what it needs from disk, so context can be cleared between sessions — state
+lives in files. If the user provides a document in chat, save a copy into
+`Code/{{PROJECT}}-docs/inputs/` so later sessions and fresh chats can use it.
 
 When STEP-1 is complete (the Cross-Cutting Review passed), the user moves into building by
 saying **"run the planning session"** — read
