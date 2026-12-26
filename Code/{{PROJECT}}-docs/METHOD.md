@@ -674,7 +674,7 @@ template don't reach you automatically. Chasing them is rarely worth it, but if 
 a later improvement, follow `UPDATING-THROUGHSTONE.md`: it compares the project against an
 upstream Throughstone release, reports what changed, and separates "can be applied without a
 text merge" from "safe." Pull only scaffold/process material — `METHOD.md`, `AGENTS.md`,
-`UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`,
+`UPDATING-THROUGHSTONE.md`, `prompts/README.md`, `templates/`, `runbooks/`, `upgrades/`,
 `coding-standards/`, and `scripts/` — and only after review.
 Never auto-update your own `architecture/`, `adr/`, `overview.md`, `rules.md`, `notes.md`,
 `prompts/STEP-index.md`, archived `prompts/<phase>/` content, application code, or files stamped

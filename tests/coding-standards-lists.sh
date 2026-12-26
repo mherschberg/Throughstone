@@ -18,7 +18,7 @@
 # Cross-cutting standards may have a coverage default there but need not, and prose such as
 # JavaScript has no standard of its own, so nothing is checked in the other direction.
 #
-# UPDATING-THROUGHSTONE.md names only the standards added since the last release, and the README
+# A release's upgrades/ file names only the standards it added, and the README
 # bullet on framework sections only the files that have them, so neither is a full list.
 
 set -uo pipefail

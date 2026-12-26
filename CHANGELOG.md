@@ -23,6 +23,10 @@ any project built with it.
   worktrees go, how to make and close one, and what to watch when two copies run at once moves
   from `METHOD.md` §7 to a section of its own in the collaboration runbook, whose *Multiple AI
   agents* section already cited it; §7 keeps a pointer.
+- **Each release's migration is its own file.** `UPDATING-THROUGHSTONE.md` is now the method of
+  upgrading alone, about 200 lines, and a `Migrations` table sends you to `upgrades/<release>.md`
+  for each release newer than yours. An upgrade used to read every migration back to 1.7 in one
+  file; now it reads only the ones it needs.
 
 ## [2.2.0] - 2026-12-24
 
