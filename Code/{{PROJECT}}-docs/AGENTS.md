@@ -256,10 +256,9 @@ apply there.
 - **Always say what's next.** End every session/STEP by updating the index, then tell the
   user the next action and to **start a fresh chat** for it. Ask anything this chat must still act
   on first, such as whether an input is fully captured or whether to keep some files, and wait for
-  the answer: a question asked beside the hand-off goes unanswered. Answer *"what do I do next?"* by
-  running `./doctor.sh status` (or `Code/{{PROJECT}}-docs/scripts/status.sh`) — it runs the **next-action resolver**
-  (`Code/{{PROJECT}}-docs/METHOD.md` §10) mechanically from disk (where you are · next action · next check-in) —
-  then confirming against `prompts/STEP-index.md`. From disk, never from memory.
+  the answer: a question asked beside the hand-off goes unanswered. Answer *"what do I do next?"* the
+  way Resume mode does under *First action*: run `./doctor.sh status`, then confirm against
+  `prompts/STEP-index.md`. From disk, never from memory.
 - One decision/question cluster at a time. Recommend defaults; flag what they foreclose.
 
 ## Working alongside others (humans or other agents)
