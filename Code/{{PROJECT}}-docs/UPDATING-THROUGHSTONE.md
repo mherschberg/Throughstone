@@ -43,7 +43,8 @@ phase folders, archived PLANs, and archived substep prompts remain protected pro
 
 One file per release, in `upgrades/`, newest first. Each says only what an existing project does
 to take that release; what changed, and why, is in `CHANGELOG.md`. Read the files for every
-release newer than the one your project is on.
+release newer than the one your project is on, and apply them one release at a time, oldest
+first: each file starts from the release before it.
 
 | Release | File |
 |---|---|
