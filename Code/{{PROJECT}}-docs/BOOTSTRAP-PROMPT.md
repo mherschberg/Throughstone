@@ -85,14 +85,11 @@ The file has no **Rules** section yet. The first personal rule the user approves
 section at the end (`AGENTS.md`, Ground rules).
 
 These two dials **calibrate the rest of the interview and every later architecture session for
-this user**, and they move independently. The experience level decides how much you may assume
-the user knows: at Level 1 name the concept in non-technical terms, at Level 2 use the real
-terms and gloss each option inline, at Level 3 use them bare. The elaboration setting decides how much reasoning comes with
-each decision. Lead with a recommended default at every level. Treat any sign of confusion or request
-to clarify — however worded — as a cue, and answer in kind: a *"what do you mean?"* asks for
-plainer vocabulary, a *"why does that matter?"* asks for more reasoning. **When you write the
+this user**. The paragraphs you copied into the profile say what each value means for how you
+ask and explain. Lead with a recommended default at every level. `METHOD.md` §4, "Calibrating to
+the user's experience level", says what to do when the user pushes back. **When you write the
 profile, tell the user in plain terms they can ask you to explain any question at any time** —
-don't make them discover it. (See `METHOD.md` §4, "Calibrating to the user's experience level".)
+don't make them discover it.
 
 Then read `Code/{{PROJECT}}-docs/overview.md` and fill the gaps a brief usually misses. Ask about:
 who uses it and who else is affected; expected scale now vs. in a year; hard constraints
