@@ -54,6 +54,11 @@ any project built with it.
   And the first ground rule in `AGENTS.md` names the answers a profile may hold (1, 2 or 3;
   Terse, Normal or Explanatory), so a session can tell a value that isn't one of them without
   opening the kickoff file.
+- **A check-in looks at the paragraphs in the local profile.** In its sixth substep, while the
+  profile is open for its rules, the check-in compares the paragraph under each of the two values
+  with the one `CALIBRATION.md` gives for that value. It replaces a paragraph that is missing,
+  describes a different value or no longer says the same thing, leaves one that is close enough,
+  and tells the user in one line what it did.
 
 ## [2.2.0] - 2026-12-24
 

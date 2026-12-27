@@ -225,6 +225,11 @@ whose severity is no longer acceptable.
   change, move or remove a rule only on the user's yes. A rule you move keeps its date and whose
   message it was where those are known; otherwise it gets today's date and "confirmed at
   check-in".
+- **The local profile's paragraphs** — while root `.throughstone/local-user.md` is open, compare
+  the paragraph under each of its two values with the one `CALIBRATION.md` gives for that value.
+  Replace a paragraph that is missing, describes a different value, or no longer says the same
+  thing; leave one that is close enough. Change nothing else in the file, and tell the user in one
+  line what you did.
 - **Coding standards** — ask the user whether any need a review, and review the ones they name
   against the current stack and code.
 - **Notes** — go through `notes.md` with the user: remove what's done or no longer wanted, and
