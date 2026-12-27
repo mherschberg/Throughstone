@@ -76,9 +76,10 @@ conditional's template. See the next-action resolver in `METHOD.md` §10.
 **If you were sent here to run this session, begin now — in this same reply.** "STEP-1.13" or
 "session 1.13", with or without a leading "Run" and with or without ": Glossary", is your
 go-ahead, not a request for acknowledgement: don't say "ready when you are", don't recap this
-file, don't ask whether to start. Read `overview.md`, anything relevant in `inputs/`, and all
-the architecture docs silently. Then, in this one reply: **(1)** tell the user — in the one or
-two sentences from **What this session does** above — what you're about to do (plain language);
+file, don't ask whether to start. Read root `.throughstone/local-user.md`, `overview.md`,
+anything relevant in `inputs/`, and all the architecture docs silently. Then, in this one
+reply: **(1)** tell the user — in the one or two sentences from **What this session does**
+above — what you're about to do (plain language);
 then **(2)** immediately present the first batch of terms you've gathered (with proposed
 plain-language definitions) for them to confirm or correct. That orientation plus the first
 batch is your entire first reply — nothing more. **If you were not sent here to run it — you
