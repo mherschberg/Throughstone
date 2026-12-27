@@ -239,8 +239,8 @@ substeps (`1.6c`, `1.7b`), so adding one leaves the numbered core intact. To add
 2. Give its output doc the **next free number above the core block** (the conditional headers and
    §8 explain why), and slot its substep as a letter suffix wherever it belongs.
 3. List it in §4's conditional paragraph and the `AGENTS.md` conditional set so it's invocable
-   by name, and say in both which session owns it and when that session decides it. Seed its
-   row, naming its owning session, in
+   by name, and say in both which session owns it; in §4, say also when that session decides it.
+   Seed its row, naming its owning session, in
    `templates/step-plan-template.md`'s *Conditional sessions considered* table. The bootstrap also
    enumerates `conditional-*.md`, so an unseeded new template is still surfaced rather than
    silently omitted.
