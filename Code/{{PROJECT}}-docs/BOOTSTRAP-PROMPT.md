@@ -66,7 +66,7 @@ or Elaboration is missing or not among the listed answers exactly as you would a
 one.
 
 Use this shape, copying under each value the paragraph
-`Code/{{PROJECT}}-docs/CALIBRATION.md` gives for it:
+`Code/{{PROJECT}}-docs/CALIBRATION.md` gives for it, whole, with its bold opening words:
 
 ```md
 # Local User Profile
