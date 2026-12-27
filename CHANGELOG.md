@@ -70,6 +70,15 @@ any project built with it.
   of a new project's `overview.md` are shorter: each keeps what you need at the line itself and
   points at `AGENTS.md`, `METHOD.md` §5 or the recipe in `prompts/README.md` for how the line is
   used. No rule changes.
+- **A conditional session's doc is numbered above every core session's number.** The three
+  conditional session files and the comment in a new project's `prompts/STEP-index.md` now say
+  what the reserved block is: one number for each core session, the Cross-Cutting Review's
+  included though it writes no numbered doc. The first conditional doc is therefore `15-…`. They
+  used to point at the session table and leave the count to the reader, and a project could come
+  out with `14-…` or `15-…`. A new project's `architecture/README.md` says that a gap in the
+  numbers is not a missing doc: a core session marked `N/A` or `Deferred` writes none, and the
+  Cross-Cutting Review writes a review doc instead. Stage 0 of `BOOTSTRAP-PROMPT.md` says to copy
+  each profile paragraph whole, with its bold opening words.
 
 ## [2.2.0] - 2026-12-24
 
