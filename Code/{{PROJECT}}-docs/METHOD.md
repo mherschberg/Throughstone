@@ -358,18 +358,10 @@ write or revise the PLAN and any substep prompts, present them, and wait. Actual
 only after an explicit substep command (or, for a thin conditional follow-up STEP, an explicit
 by-name conditional-session invocation).
 
-Treat STEP planning as an interactive discussion, not a silent document-generation task.
-Before writing the PLAN, confirm the scope with the user and ask for clarification when
-requirements, sequencing, dependencies, or ownership are unclear. When the user needs to
-make a planning choice, offer plausible options with pros and cons, then wait for
-direction. Use both saved values in `.throughstone/local-user.md` while still asking the
-questions needed to make the STEP coherent.
-For any code-changing STEP, read the Test Strategy architecture doc during planning, assign
-the relevant test tiers (unit, integration, API/contract, end-to-end, security/authorization,
-migration/data, performance, or project-specific) to the substeps that introduce the behavior,
-and make the STEP's final test command or CI gate explicit. Tests may run per substep or in a
-dedicated final verification substep; choose deliberately in the PLAN. A code-changing substep
-without tests needs a stated reason, not silence.
+Planning a STEP is a discussion with the user (see `AGENTS.md`, "Implementation STEPs"). The
+procedure, from confirming scope and planning the tests to the STEP's close, is the recipe in
+`prompts/README.md`, "Recipe: adding a new STEP". Use both saved values in
+`.throughstone/local-user.md` while still asking the questions needed to make the STEP coherent.
 
 ### Check-in STEPs
 Periodically the roadmap includes a **Check-in STEP** — a full STEP whose job is to run

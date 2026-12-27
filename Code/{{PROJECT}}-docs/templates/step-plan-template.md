@@ -23,10 +23,6 @@
 ## Decisions already locked
 <!-- Decisions from prior STEPs/ADRs that this STEP must respect. Reference by ADR number
      or architecture doc. Carrying these forward keeps a shared mental model. -->
-- root `.throughstone/local-user.md` — read both values before any user-facing turn:
-  **Experience level** sets how much technical background you can assume, **Elaboration**
-  sets how much reasoning comes with a decision. Keep that file as the personal local
-  source of truth for both.
 - `registries/risks.yml` — review relevant accepted risks/debt before planning work that
   touches their area.
 - The Test Strategy architecture doc (`architecture/*-test-strategy.md`) — use it to decide
@@ -51,18 +47,9 @@
      prompts/STEP-index.md, which the next-action resolver reads — drop the Status column here.
      For later STEPs, the Status column above is where each substep's status lives, and each
      substep gets a prompt authored from templates/substep-prompt-template.md unless the STEP is
-     thin (step 5 of the recipe in prompts/README.md says which). A Check-in STEP is
-     thin: no prompts are authored — its eight substeps are listed in runbooks/check-in.md;
-     copy them into the table above, and this PLAN just points there. A late conditional-session
-     follow-up STEP is also thin: its one substep points directly to the applicable
-     conditional-*.md template and records the exact by-name invocation plus the assigned
-     output-doc number; title its index row
-     "Conditional session: <topic>" so the resolver prioritizes it. An Incident STEP is also
-     thin: no prompts are authored — its substeps are
-     RCA (N.1), find similar (N.2), and fix/harden (N.3) defined in
-     runbooks/incident-postmortem.md; its durable postmortem report starts from
-     templates/reports/incidents/incident-postmortem-report-template.md and is saved under
-     reports/incidents/. -->
+     thin (step 5 of the recipe in prompts/README.md says which). For a thin STEP no prompts
+     are authored: fill the table above from its runbook or session file, and this PLAN just
+     points there. -->
 
 ## Test plan
 <!-- Required for any STEP that writes or changes code. Use the Test Strategy architecture doc
@@ -102,30 +89,23 @@
 ## Ground rules
 <!-- The working agreement for this STEP. e.g. "no code in this STEP", commit discipline,
      what 'done' means for a substep, review gates. -->
-- **Calibrate communication from root `.throughstone/local-user.md`.** Substep prompts and
-  STEP planning read both values: **Experience level** sets how much technical background
-  you can assume, **Elaboration** sets how much reasoning comes with a decision. If the
-  file is missing or either value isn't one of the listed answers, ask the two local-profile
-  questions from `BOOTSTRAP-PROMPT.md` Stage 0, write it, and continue. An explicit chat instruction
-  overrides the profile for this session only. Don't copy either value into this PLAN.
+- **The "Ground rules" in `AGENTS.md` hold in every substep**: calibrate to root
+  `.throughstone/local-user.md`, document code as it's written (see
+  `coding-standards/README.md`), keep accepted risks visible in `registries/risks.yml`
+  (severity, owner, revisit trigger), and the rest. Don't copy either local-profile value into
+  this PLAN. The rules below are the ones this STEP adds.
 - **Plan interactively.** Before this PLAN is finalized, confirm scope with the user and ask
   clarifying questions for ambiguous requirements, sequencing, dependencies, ownership, or
   repo boundaries. When a planning decision is needed, offer appropriate options with pros
-  and cons. Respect both saved values while still asking the questions needed to make the STEP
-  coherent.
+  and cons and your recommendation. Respect the profile's **Experience level** and
+  **Elaboration** (see root `.throughstone/local-user.md`) while still asking the questions
+  needed to make the STEP coherent.
 - **Tests ship with the code.** Every substep that writes or changes code also writes or updates
   the relevant tests for it (unit, integration, API/contract, e2e, security/authorization,
   migration/data, performance, or project-specific). The PLAN chooses whether tests run as each
   substep completes or in a dedicated final verification substep; either way, the named test
   command or CI gate must pass before the STEP is Done. Override per substep only with a stated
   reason.
-- **Code is documented as it's written.** Every class, function, and method gets a docstring;
-  comment the *why* of non-obvious logic (see `coding-standards/README.md`).
-- **Accepted risks stay visible.** If this STEP accepts a risk or defers tech debt, add or
-  update `registries/risks.yml` with severity, owner, and revisit trigger. Reference an
-  architecture decision/section, ADR, issue/follow-up STEP, incident report under
-  `reports/incidents/`, or check-in report under `reports/` instead of duplicating detail; create
-  that source first if it doesn't already exist.
 
 ## Definition of done
 <!-- Concrete, checkable criteria for the whole STEP. -->
@@ -143,7 +123,7 @@
 - [ ] The STEP review's gap check compared what was built with this PLAN (missing, partial,
       contradicts, unrequested), the user chose which gaps to add as substeps, and those are
       done (prompts/README.md, step 7 of the recipe). <!-- drop for a STEP that changes no code -->
-- [ ] STEP review passed; prompts/STEP-index.md updated; STEP archived to prompts/.
+- [ ] STEP review passed; STEP archived to prompts/; prompts/STEP-index.md updated.
       <!-- For a Check-in STEP, the completed report is saved under reports/, not in the
            archived STEP folder. -->
 <!-- The "STEP review" is your team's standard PR / code review (a standard-practice gate the

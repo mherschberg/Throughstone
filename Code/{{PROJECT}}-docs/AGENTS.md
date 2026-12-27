@@ -127,9 +127,11 @@ plan that STEP, then stop for user approval.
 For a `Planned` implementation STEP, confirm the scope, author the STEP PLAN and any substep
 prompts using `prompts/README.md` ("Recipe: adding a new STEP"), update
 `prompts/STEP-index.md`, then present the plan and ask for approval before running any
-substep. **Do not interpret a whole-STEP command as permission to execute the substeps you just
-created.** Execution starts only when the user explicitly says **"run substep N.M"** (or gives
-an equally specific substep command).
+substep. Planning is a discussion with the user, not silent document generation: ask where the
+scope, order, dependencies or ownership are unclear, and for each choice offer options with pros
+and cons and your recommendation, then wait. **Do not interpret a whole-STEP command as
+permission to execute the substeps you just created.** Execution starts only when the user
+explicitly says **"run substep N.M"** (or gives an equally specific substep command).
 
 For an `In progress` implementation STEP — in a team, the one the user says is theirs — open its
 PLAN in `Upcoming Prompts/`, identify the lowest open substep, and wait for the user's explicit
@@ -179,7 +181,8 @@ apply there.
   style` is this setting under its old name, so change the word to `Elaboration` and keep the
   value. Change nothing else in the file, and tell the user in one line what you did. This file
   is personal local state; don't duplicate its values into STEP plans or prompts. If the file is
-  missing or either value isn't one of the listed answers, ask the two local-profile questions
+  missing or either value isn't one of the listed answers (**Experience level**: 1, 2 or 3;
+  **Elaboration**: Terse, Normal or Explanatory), ask the two local-profile questions
   from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, write it, and continue. An explicit chat instruction overrides the profile for the current
   session only; edit `.throughstone/local-user.md` to change future defaults.
 - **Follow the project's rules.** At the start of every session, read
