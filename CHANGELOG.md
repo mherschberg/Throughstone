@@ -62,13 +62,14 @@ any project built with it.
 - **The kickoff and the session templates point instead of repeating.** In Stage 0 of
   `BOOTSTRAP-PROMPT.md`, the paragraph after the profile points at the paragraphs just copied
   into it and at `METHOD.md` §4, instead of restating how to calibrate. Stage 2 points at §4 for
-  which session owns each conditional session instead of listing three of them; §4's steps for
-  adding a conditional session ask for its owner there and no longer send you to the kickoff
-  file. The Glossary session's go-ahead lists the local profile among what it reads, as every
-  other session's does, and the Interface Contracts session cites `METHOD.md` §10 in the form the
-  others use. The three marker comments at the top of a new project's `overview.md` are shorter:
-  each keeps what you need to edit its line by hand and points at `AGENTS.md`, `METHOD.md` §5 or
-  the recipe in `prompts/README.md` for how the line is used. No rule changes.
+  which session owns each conditional session instead of listing the three; §4's steps for
+  adding a conditional session ask for its owner in §4, in `AGENTS.md` and in the PLAN template's
+  row, and no longer send you to the kickoff file. The Glossary session's go-ahead lists the
+  local profile among what it reads, as every other session's does, and the Interface Contracts
+  session cites `METHOD.md` §10 in the form the others use. The three marker comments at the top
+  of a new project's `overview.md` are shorter: each keeps what you need at the line itself and
+  points at `AGENTS.md`, `METHOD.md` §5 or the recipe in `prompts/README.md` for how the line is
+  used. No rule changes.
 
 ## [2.2.0] - 2026-12-24
 
