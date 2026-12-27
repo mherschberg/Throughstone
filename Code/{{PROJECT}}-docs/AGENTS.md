@@ -181,7 +181,8 @@ apply there.
   style` is this setting under its old name, so change the word to `Elaboration` and keep the
   value. Change nothing else in the file, and tell the user in one line what you did. This file
   is personal local state; don't duplicate its values into STEP plans or prompts. If the file is
-  missing or either value isn't one of the listed answers, ask the two local-profile questions
+  missing or either value isn't one of the listed answers (**Experience level**: 1, 2 or 3;
+  **Elaboration**: Terse, Normal or Explanatory), ask the two local-profile questions
   from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, write it, and continue. An explicit chat instruction overrides the profile for the current
   session only; edit `.throughstone/local-user.md` to change future defaults.
 - **Follow the project's rules.** At the start of every session, read
