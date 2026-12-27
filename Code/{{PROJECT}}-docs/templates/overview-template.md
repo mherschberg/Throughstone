@@ -1,8 +1,9 @@
 # {{PROJECT}} — Project Overview
 
 <!-- PROJECT-STATUS: not-started -->
-<!-- ^ Kickoff gate (do not delete this line): `not-started`, `retcon` or `kickoff-complete`.
-     AGENTS.md, "First action", says what each value means. -->
+<!-- ^ Kickoff gate (do not delete this line). `init.sh` sets it to `not-started` for a new
+     project or `retcon` when adopting existing code; the kickoff, or the adoption, ends by
+     setting `kickoff-complete`. AGENTS.md, "First action", says what each value means. -->
 
 <!-- NEXT-CHECK-IN: STEP-20 -->
 <!-- ^ When the next Check-in STEP is due: a STEP number (STEP-45: due once the project gets to
