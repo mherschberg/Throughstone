@@ -59,6 +59,26 @@ any project built with it.
   with the one `CALIBRATION.md` gives for that value. It replaces a paragraph that is missing,
   describes a different value or no longer says the same thing, leaves one that is close enough,
   and tells the user in one line what it did.
+- **The kickoff and the session templates point instead of repeating.** In Stage 0 of
+  `BOOTSTRAP-PROMPT.md`, the paragraph after the profile points at the paragraphs just copied
+  into it and at `METHOD.md` §4, instead of restating how to calibrate. Stage 2 points at §4 for
+  which session owns each conditional session instead of listing the three; §4's steps for
+  adding a conditional session ask for its owner in §4, in `AGENTS.md` and in the PLAN template's
+  row, and no longer send you to the kickoff file. The Glossary session's go-ahead lists the
+  local profile among what it reads, as every other session's does, and the Interface Contracts
+  session cites `METHOD.md` §10 in the form the others use. The three marker comments at the top
+  of a new project's `overview.md` are shorter: each keeps what you need at the line itself and
+  points at `AGENTS.md`, `METHOD.md` §5 or the recipe in `prompts/README.md` for how the line is
+  used. No rule changes.
+- **A conditional session's doc is numbered above every core session's number.** The three
+  conditional session files and the comment in a new project's `prompts/STEP-index.md` now say
+  what the reserved block is: one number for each core session, the Cross-Cutting Review's
+  included though it writes no numbered doc. The first conditional doc is therefore `15-…`. They
+  used to point at the session table and leave the count to the reader, and a project could come
+  out with `14-…` or `15-…`. A new project's `architecture/README.md` says that a gap in the
+  numbers is not a missing doc: a core session marked `N/A` or `Deferred` writes none, and the
+  Cross-Cutting Review writes a review doc instead. Stage 0 of `BOOTSTRAP-PROMPT.md` says to copy
+  each profile paragraph whole, with its bold opening words.
 
 ## [2.2.0] - 2026-12-24
 

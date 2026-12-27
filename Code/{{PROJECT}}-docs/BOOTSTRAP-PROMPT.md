@@ -66,7 +66,7 @@ or Elaboration is missing or not among the listed answers exactly as you would a
 one.
 
 Use this shape, copying under each value the paragraph
-`Code/{{PROJECT}}-docs/CALIBRATION.md` gives for it:
+`Code/{{PROJECT}}-docs/CALIBRATION.md` gives for it, whole, with its bold opening words:
 
 ```md
 # Local User Profile
@@ -85,14 +85,11 @@ The file has no **Rules** section yet. The first personal rule the user approves
 section at the end (`AGENTS.md`, Ground rules).
 
 These two dials **calibrate the rest of the interview and every later architecture session for
-this user**, and they move independently. The experience level decides how much you may assume
-the user knows: at Level 1 name the concept in non-technical terms, at Level 2 use the real
-terms and gloss each option inline, at Level 3 use them bare. The elaboration setting decides how much reasoning comes with
-each decision. Lead with a recommended default at every level. Treat any sign of confusion or request
-to clarify — however worded — as a cue, and answer in kind: a *"what do you mean?"* asks for
-plainer vocabulary, a *"why does that matter?"* asks for more reasoning. **When you write the
+this user**. The paragraphs you copied into the profile say what each value means for how you
+ask and explain. Lead with a recommended default at every level. `METHOD.md` §4, "Calibrating to
+the user's experience level", says what to do when the user pushes back. **When you write the
 profile, tell the user in plain terms they can ask you to explain any question at any time** —
-don't make them discover it. (See `METHOD.md` §4, "Calibrating to the user's experience level".)
+don't make them discover it.
 
 Then read `Code/{{PROJECT}}-docs/overview.md` and fill the gaps a brief usually misses. Ask about:
 who uses it and who else is affected; expected scale now vs. in a year; hard constraints
@@ -141,12 +138,10 @@ sessions apply (see the core set in `METHOD.md` §4). Enumerate every
 `Code/{{PROJECT}}-docs/templates/architecture-sessions/conditional-*.md` file; never leave a
 conditional simply unconsidered, including one added after this bootstrap prompt was written.
 Fill in the **Conditional sessions considered** table in the PLAN with one row per discovered
-template, adding any row not already seeded there. Name its owning session and current call:
+template, adding any row not already seeded there. Name its owning session (`METHOD.md` §4
+says which session owns each conditional, and the seeded rows carry it) and current call:
 **Include** (→ the substep it becomes, e.g. `1.6a`), **Deferred** (with a revisit trigger), or
-**N/A** (with a one-line reason). Native app is owned by the Architecture Overview & Component
-Boundaries client-surfaces question; Identity/auth is owned by the Security session's
-AuthN/AuthZ posture; Privacy/compliance is owned by the Data Model / Security sessions when
-personal or regulated data appears. A skipped or deferred conditional must leave a recorded
+**N/A** (with a one-line reason). A skipped or deferred conditional must leave a recorded
 reason, so a future reader sees a decision rather than an accident. Keep the core sessions
 unless their own session instructions explicitly say to mark them `N/A` or `Deferred` (for
 example, the UI / Design System session when there is no styled UI). Write

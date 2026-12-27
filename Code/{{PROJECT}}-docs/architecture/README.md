@@ -9,7 +9,11 @@ Most of these are produced by the **architecture sessions** during STEP-1
 (e.g. *"Run STEP-1.5: Scaling & Performance"*).
 
 ## Conventions
-- Filenames: `NN-kebab-title.md`, numbered in the order the sessions produce them.
+- Filenames: `NN-kebab-title.md`, numbered in the order the sessions produce them. A gap in the
+  numbers is not a missing doc. Each core session holds one number whether or not it writes a
+  doc: a session marked `N/A` or `Deferred` writes none (a project with no UI has no UI / Design
+  System doc), and the Cross-Cutting Review writes a review doc instead. A conditional session's
+  doc takes the next free number above them all.
 - Every doc carries: `Version` (major.minor.patch), `Status` (Draft → Current → Deprecated),
   `Audience`, a **Decision Summary**, **Open Questions**, and a **Version Log**. Use
   `templates/architecture-doc-template.md`.
