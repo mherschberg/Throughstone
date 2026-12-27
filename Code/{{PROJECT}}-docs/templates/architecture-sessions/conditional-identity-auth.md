@@ -11,8 +11,9 @@
 > and review bookkeeping rather than reopening STEP-1.
 > **Two separate numbers:** the *substep* number (e.g. `1.6a`) marks its place in STEP-1; the
 > *doc file* number (`NN`) is the next free number **above the reserved core-doc block** — the
-> standard sessions reserve a contiguous block at the front (the current core set is the session
-> table in `METHOD.md` §4), and each conditional takes the next free number above that block
+> standard sessions reserve a contiguous block at the front (one number for each session in the
+> table in `METHOD.md` §4, the Cross-Cutting Review's included though it writes no numbered doc),
+> and each conditional takes the next free number above that block
 > if another conditional already claimed the first one — **not** the lowest unused number. (This session may run
 > early, e.g. at `1.6a`, before the later core docs exist; still take the first free number
 > above the core block, so a not-yet-run core session keeps its own reserved slot without a clash.) The substep

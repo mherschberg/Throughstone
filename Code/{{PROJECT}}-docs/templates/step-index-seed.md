@@ -71,9 +71,10 @@ worked, and completed.
      in the STEP-1 PLAN's "Conditional sessions considered" table. Add an index row only when
      one is included. Slot included conditionals under a LETTERED substep after the related
      owning session, and run them BY NAME, not number (for example, "run the identity-auth
-     session" → conditional-identity-auth.md). The output doc takes the next number above the
-     core set. EXAMPLE ONLY — do not parse this as a real row; real rows start at the left
-     margin above this comment, with the assigned substep and doc number:
+     session" → conditional-identity-auth.md). The output doc takes the next free number above
+     the last numbered substep in the table above; the Cross-Cutting Review's number counts,
+     though it writes a review doc. EXAMPLE ONLY — do not parse this as a real row; real rows
+     start at the left margin above this comment, with the assigned substep and doc number:
        | 1.Xa | Conditional topic | Planned | `architecture/NN-topic.md` |
      If a conditional row is later added and then consciously not needed under the current
      project shape, mark it Deferred with the revisit trigger in the PLAN/risk register. -->
