@@ -1,29 +1,18 @@
 # {{PROJECT}} — Project Overview
 
 <!-- PROJECT-STATUS: not-started -->
-<!-- ^ Kickoff gate (do not delete this line). One of three values:
-       • not-started      → `init.sh` seeds this for a new project; opening the project in an
-                            AI agent starts the kickoff interview (BOOTSTRAP-PROMPT.md).
-       • retcon           → `init.sh --mode=existing` seeds this when adopting an existing
-                            codebase; agents follow RETCON-PROMPT.md (reverse-engineer the
-                            baseline from the running code) instead of the kickoff interview.
-       • kickoff-complete → the kickoff, or a completed retcon adoption, is done; agents
-                            resume from prompts/STEP-index.md. Either one flips the marker to
-                            this path-agnostic terminal value. -->
+<!-- ^ Kickoff gate (do not delete this line): `not-started`, `retcon` or `kickoff-complete`.
+     AGENTS.md, "First action", says what each value means. -->
 
 <!-- NEXT-CHECK-IN: STEP-20 -->
 <!-- ^ When the next Check-in STEP is due: a STEP number (STEP-45: due once the project gets to
-     STEP-45, so "right after STEP-44") or a date (2026-11-15).
-     Whoever schedules a check-in writes it here, and each check-in sets the next one as it
-     closes. `status.sh` reports it as due once it is reached, and keeps saying so until you move
-     it. Move it whenever you like — it is a plan, not a rule. See METHOD.md §5. -->
+     STEP-45, so "right after STEP-44") or a date (2026-11-15). Move it whenever you like — it
+     is a plan, not a rule. See METHOD.md §5. -->
 
 <!-- ACCEPTANCE-CRITERIA: off -->
 <!-- ^ Whether STEP PLANs state acceptance criteria: the behaviour a STEP delivers, written before
-     its design. `on`: when planning each STEP, the agent judges whether it changes what a user
-     sees or does, and says which way it went; you can overrule it. `off`, or no line: never. The
-     implementation planning session asks; change it whenever you like. See step 2 of the recipe
-     in prompts/README.md. -->
+     its design. `on`, or `off` (no line means off); change it whenever you like. See step 2 of
+     the recipe in prompts/README.md. -->
 
 > This is your project brief (1–2 pages), the seed your agent uses to kick off the project.
 > The kickoff drafts it with you in chat, or you can write it yourself first. You don't need
