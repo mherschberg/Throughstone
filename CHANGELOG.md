@@ -89,9 +89,10 @@ any project built with it.
   `next_due` hold. Its "Run S2" list says an audit of a high-risk production system recurs on
   the project's chosen cadence, where it said quarterly; quarterly stays the ledger's default.
   `registries/README.md` names `runbooks/register-repo.md`, which adds and refreshes a repo's
-  row, among the users of `repos.yml`, and says what `runbooks/collaboration.md` takes from it,
-  the `remote:` fields a team shares. The index in `reports/README.md` names the recon map
-  beside the check-in reports. No rule changes.
+  row, among the users of `repos.yml`, and says what `runbooks/collaboration.md` uses it for:
+  recording each repo's `remote:` when a project goes from solo to team, so teammates can clone.
+  The index in `reports/README.md` names the recon map beside the check-in reports. No rule
+  changes.
 
 ## [2.2.0] - 2026-12-24
 
