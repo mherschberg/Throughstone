@@ -139,8 +139,8 @@ the way — not a pretty description a mature team already knows.
   local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, create it, and continue. Don't copy
   either value into this PLAN.
 - **STEP-1 is docs-only — no application code.** Retcon may create Markdown and scaffolding
-  (a Throughstone-shaped README per adopted repo, `registries/` rows, `architecture/` docs), but never
-  rewrites the user's codebase. It adopts the existing one.
+  (a README, or a role section in the one it has, for each adopted repo, `registries/` rows,
+  `architecture/` docs), but never rewrites the user's codebase. It adopts the existing one.
 - **Detect-then-confirm.** Propose an inventory; let the user correct it. Existing repos are
   registered at a path **inside the workspace** — moved there, or left where they are with a
   symlink standing in for them at that path; their code is never rewritten.
