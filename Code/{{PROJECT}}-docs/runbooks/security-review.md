@@ -80,7 +80,7 @@ Run S2:
 - Strongly recommended before public launch.
 - Before handling sensitive production data, payments, regulated workflows, or materially more
   user trust.
-- Quarterly for high-risk production systems.
+- On the project's chosen cadence for high-risk production systems.
 - After major architecture, identity, infrastructure, AI, API, or data-model changes.
 - After a serious incident, once the incident has stabilized and the incident runbook has opened
   the right follow-up work.
