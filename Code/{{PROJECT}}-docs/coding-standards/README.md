@@ -5,23 +5,8 @@ logging, documentation, and testing conventions. Code substeps should reference 
 standard so the codebase stays consistent regardless of who (or which agent) writes it.
 
 ## How this works
-- Default standards for common languages ship with Throughstone (e.g. `python.md`,
-  `typescript.md`, `go.md`, `rust.md`, `dart.md`, `java.md`, `csharp.md`, `ruby.md`,
-  `php.md`, `swift.md`, `kotlin.md`), plus
-  cross-cutting `sql.md` (SQL in migrations, queries, and embedded in app code), `mongodb.md`
-  (MongoDB document models, queries, and indexes), `shell.md`
-  (Bash scripts — CI glue, dev scripts, entrypoints), `terraform.md` (infrastructure as code
-  with Terraform or OpenTofu), `github-actions.md` (CI/CD workflows on GitHub Actions),
-  `gitlab-ci.md` (CI/CD pipelines on GitLab),
-  `docker.md` (Dockerfiles, the container images they build, and Compose for local development),
-  `kubernetes.md` (Kubernetes manifests and Helm charts),
-  `api.md` (the house style for REST/HTTP APIs — timestamps,
-  pagination, errors, versioning), `graphql.md` (the house style for GraphQL APIs — naming,
-  nullability, connections, errors, schema evolution, query limits), and `protobuf.md` (the house
-  style for Protocol Buffers schemas and gRPC services — naming, field numbers, compatible changes,
-  standard methods, status codes, deadlines), and `web-ui.md` (markup, styling, and accessibility
-  for any UI a browser engine renders — semantic HTML, keyboard and focus, contrast, CSS tokens and
-  scoping, Core Web Vitals). **These are starting points — review and
+- Default standards for common languages ship with Throughstone, plus cross-cutting ones; the
+  table under **Files** lists each file. **These are starting points — review and
   customize them** to match your stack, tooling, and team conventions. Nothing here is
   fixed law; treat the shipped contents as a draft to edit, not a rule to obey.
 - You only need the file(s) for the language(s) you actually use. The **Test Strategy session**
