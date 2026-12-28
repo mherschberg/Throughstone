@@ -289,7 +289,7 @@ item (Confidence & Unknowns, Coverage & Confidence, Tests & CI) — which is a d
 confirm pass, it is the `architecture/` doc that session writes, plus its `Coverage:` line (Stage 3,
 step 4). Write no ADR and no STEP to satisfy the registry. During adoption the risk lives in
 `risks.yml` **only** — do **not** add a `Planned` backfill STEP to `prompts/STEP-index.md`; the
-index stays at its greenfield seed until the baseline lands (Stage 3, step 1), when a
+index stays at its greenfield seed (Stage 3, step 1) until the baseline lands, when a
 deferred area becomes ordinary forward work like any other risk. **One edit to the index is allowed
 before landing** — floated `1.2` fills the `{{PHASE_1_NAME}}` placeholder in its `## Phase 1 — …`
 heading (Stage 3), because landing reads the archive folder name from that heading. No row, status,
