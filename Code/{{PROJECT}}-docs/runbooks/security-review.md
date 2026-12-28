@@ -116,25 +116,6 @@ latest run for each level and the change markers captured at that time:
 The ledger is not a substitute for reports. It is the index that lets agents notice that a
 review is stale because time, commits, or code size changed materially.
 
-## S0 decision table
-An S0 report includes a baseline table. Each row has a dated decision so the project can see not
-only the current status, but when that status was last accepted.
-
-Start from the detailed checklist in
-[`security-review-s0-checklist.md`](security-review-s0-checklist.md). Use this shape:
-
-| Area | Baseline item | Status | Decision date | Owner | Reason / evidence | Revisit trigger | Risk ref |
-|------|---------------|--------|---------------|-------|-------------------|-----------------|----------|
-| TBD | TBD | Done / Planned / Deferred / Accepted Risk / N/A | YYYY-MM-DD | TBD | TBD | TBD | `RISK-0000` or blank |
-
-Rules:
-- `Done` needs evidence: a setting, file, workflow, command, policy, or report reference.
-- `Planned` needs an owner and target trigger/date.
-- `Deferred` needs a reason and revisit trigger.
-- `Accepted Risk` needs a risk-register row unless the risk is already fully captured by an
-  existing referenced artifact.
-- `N/A` needs a reason so future reviewers can tell whether the project changed.
-
 ## Reports and follow-up work
 Every S0, S1, or S2 run writes a short report under `reports/security/` in the docs hub. The
 STEP tracks the work; the report artifact does not live in the STEP folder.
