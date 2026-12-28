@@ -797,6 +797,10 @@ The PLAN's *The retcon baseline* section says what the land writes. Do it in thi
 4. **Flip `PROJECT-STATUS: retcon` to `kickoff-complete`** in `overview.md`. This is always the
    land's last edit.
 
+An ordinary STEP close archives before it marks the row `Done` (`prompts/README.md`, step 7),
+because the next chat resumes from the index. During a land the next chat resumes from the marker
+instead, so the row goes `Done` in step 1 and the flip is what comes last.
+
 From the flip the project is ordinary {{PROJECT}}: `status.sh` resolves it from the index like any
 greenfield project whose STEP-1 is `Done`. Finish as the review's `## Next` does: merge the STEP-1
 branch wherever branch-per-STEP applies, and send the user to a fresh chat for the planning session.
