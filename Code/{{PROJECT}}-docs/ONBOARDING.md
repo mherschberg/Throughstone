@@ -124,9 +124,10 @@ Before editing code or durable docs:
 6. After the STEP PLAN is approved, work from it by running the lowest open substep first.
 7. Edit shared tables narrowly: your own STEP row, your own ADR/registry row, or the row the
    STEP explicitly owns. Do not re-sort or reformat shared tables as drive-by cleanup.
-8. When complete, update the STEP review state, archive the PLAN and substep prompts from
+8. When complete, run the STEP's review, archive the PLAN and substep prompts from
    `Upcoming Prompts/` into the appropriate `prompts/<phase>/step-NNNN/` folder, and mark the
-   STEP `Done` in `prompts/STEP-index.md`.
+   STEP `Done` in `prompts/STEP-index.md`. Step 7 of the recipe in `prompts/README.md` gives
+   the whole close.
 
 For team and concurrency details, read
 [`Code/<project>-docs/runbooks/collaboration.md`](runbooks/collaboration.md). That runbook owns
