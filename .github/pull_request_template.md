@@ -19,3 +19,4 @@ Closes #___
 - [ ] If I changed the wizard or templates, I ran a throwaway `init.sh` smoke test and confirmed a clean generated project
 - [ ] Kept the `{{PROJECT}}` placeholder convention intact
 - [ ] Updated `METHOD.md` / `README.md` / `prompts/` for consistency where the change affects them
+- [ ] If a user would notice the change: an entry under `[Unreleased]` in `CHANGELOG.md`, and a step in the release's `upgrades/` file if an existing project must act (see CONTRIBUTING.md)
