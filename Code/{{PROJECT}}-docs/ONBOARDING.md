@@ -103,8 +103,9 @@ they arrived, broken links included.
 
 Use `./doctor.sh status` as the source of the next action. It reads the project state from
 disk and applies the next-action resolver from `METHOD.md`. Confirm its result against
-`prompts/STEP-index.md`, and if a STEP is already in progress, read its PLAN in
-`Upcoming Prompts/`.
+`prompts/STEP-index.md`, and if a STEP of yours is already in progress, read its PLAN in
+`Upcoming Prompts/`. A teammate's PLAN is by default only on their machine
+(`Code/<project>-docs/runbooks/collaboration.md` §3).
 
 ## 5. Start your first contribution STEP
 
