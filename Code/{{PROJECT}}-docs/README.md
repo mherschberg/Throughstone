@@ -20,8 +20,8 @@ and the method that governs how it's built. This hub is *state* (the system as i
 ## What's here
 | Path | What |
 |------|------|
-| [`METHOD.md`](METHOD.md) | The method — read once before working here. |
-| [`AGENTS.md`](AGENTS.md) | Canonical agent context + the next-action resolver. |
+| [`METHOD.md`](METHOD.md) | The method — read once before working here. Its §10 is the next-action resolver. |
+| [`AGENTS.md`](AGENTS.md) | Canonical agent context — where every chat starts. |
 | [`ONBOARDING.md`](ONBOARDING.md) | New contributor setup guide for joining an existing project and starting the contributor's first STEP. |
 | [`CALIBRATION.md`](CALIBRATION.md) | What each experience level and elaboration setting means for how an agent asks and explains, the paragraph to write under each value in the profile, and worked examples. |
 | [`rules.md`](rules.md) | The project's standing rules for agents and people. Every session reads it; the check-in prunes it. |
