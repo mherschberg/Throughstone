@@ -80,16 +80,18 @@ any project built with it.
   Cross-Cutting Review writes a review doc instead. Stage 0 of `BOOTSTRAP-PROMPT.md` says to copy
   each profile paragraph whole, with its bold opening words.
 - **The coding-standards README and the security-review runbook say each thing once.**
-  `coding-standards/README.md` names the standards in its *Files* table alone; the first bullet
+  `coding-standards/README.md` lists the standards once, in its *Files* table; the first bullet
   of *How this works* points at the table instead of naming every file a second time.
-  `runbooks/security-review.md` no longer keeps its own copy of the S0 baseline table and status
-  rules, which `runbooks/security-review-s0-checklist.md` defines, or a list of the security
-  ledger's fields: it links to `registries/security-reviews.yml`, whose header in a new project
-  also says what `date` and `next_due` hold. Its "Run S2" list says an audit of a high-risk
-  production system recurs on the project's chosen cadence, where it said quarterly; quarterly
-  stays the ledger's default. `registries/README.md` names `runbooks/register-repo.md`, which
-  writes each row, among the users of `repos.yml`, and the index in `reports/README.md` names the
-  recon map beside the check-in reports. No rule changes.
+  `runbooks/security-review.md` no longer has its *S0 decision table* section, a second copy of
+  the table and of the rule for each status that `runbooks/security-review-s0-checklist.md`
+  defines, or a list of the security ledger's fields: it links to
+  `registries/security-reviews.yml`, whose header in a new project also says what `date` and
+  `next_due` hold. Its "Run S2" list says an audit of a high-risk production system recurs on
+  the project's chosen cadence, where it said quarterly; quarterly stays the ledger's default.
+  `registries/README.md` names `runbooks/register-repo.md`, which adds and refreshes a repo's
+  row, among the users of `repos.yml`, and says what `runbooks/collaboration.md` takes from it,
+  the `remote:` fields a team shares. The index in `reports/README.md` names the recon map
+  beside the check-in reports. No rule changes.
 
 ## [2.2.0] - 2026-12-24
 
