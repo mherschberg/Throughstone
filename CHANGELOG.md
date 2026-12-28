@@ -98,19 +98,19 @@ any project built with it.
   doesn't use could leave a kept standard pointing at a file that is gone. Decision 9 of the
   Test Strategy session now says to take those links out of the standards you keep;
   `./doctor.sh links` lists them.
-- **The adoption prompt and its PLAN stub agree with the files around them.**
+- **The adoption files say each thing once and agree with the files around them.**
   `RETCON-PROMPT.md` names all three marker comments that session `1.1` leaves in `overview.md`
   when it fills in the brief, the `ACCEPTANCE-CRITERIA` line included. It says why landing the
-  baseline marks STEP-1 `Done` before it archives, where an ordinary STEP close archives first:
-  until the land's last edit the next chat resumes from the `PROJECT-STATUS` marker, not the
-  index. And it points at Stage 3, step 1 for the rule that the index stays at its seed until
-  the baseline lands. The stub STEP-1 PLAN a new adoption starts from states the calibrate rule
-  once, in its ground rules, and says an adopted repo gets a README or a role section in the one
-  it has, as `runbooks/register-repo.md` does. That the code is the source of truth is
-  emphasized in three more places that state it. `AGENTS.md`'s `retcon` bullet sends the agent
-  to `RETCON-PROMPT.md` without summarising it, and `METHOD.md` §4 leaves the case of a
-  conditional session found late in an adoption to that prompt, which states it at Stage 3 and
-  Stage 4.
+  baseline can mark STEP-1 `Done` before it archives, where an ordinary STEP close archives
+  first: until the land's last edit the next chat resumes from the `PROJECT-STATUS` marker, not
+  the index. And it points at Stage 3, step 1 for the rule that the index stays at its seed
+  until the baseline lands. The stub STEP-1 PLAN a new adoption starts from states the calibrate
+  rule once, in its ground rules, and says an adopted repo gets a README or a role section in
+  the one it has, as `runbooks/register-repo.md` does. That the code is the source of truth is
+  emphasized in three more places that state it, the recon map template among them.
+  `AGENTS.md`'s `retcon` bullet sends the agent to `RETCON-PROMPT.md` without summarising it,
+  and `METHOD.md` §4 leaves the case of a conditional session found late in an adoption to that
+  prompt, whose Stage 3 and Stage 4 cover it.
 
 ## [2.2.0] - 2026-12-24
 
