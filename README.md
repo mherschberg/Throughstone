@@ -280,7 +280,7 @@ your-project/                    ← workspace shell (per-machine, not a repo)
         ├── notes.md             ← open work and notes that aren't a STEP, a rule or a risk
         ├── inputs/              ← documents you provide (specs, designs, research) — sessions read these
         ├── templates/           ← architecture docs, sessions, ADRs, STEP plans, READMEs
-        ├── architecture/  adr/  coding-standards/  registries/  runbooks/
+        ├── architecture/  adr/  coding-standards/  registries/  reports/  runbooks/
         └── scripts/             ← setup-workspace.sh (onboard a new developer's machine)
 ```
 
@@ -401,6 +401,7 @@ folder of the one repo. The core files include:
 - `runbooks/` — repeatable operating procedures.
 - `registries/` — repo inventory, accepted risks and technical debt, the input capture log, and
   the security review ledger.
+- `reports/` — check-in, security review, incident, and test-result reports.
 - `templates/` — reusable templates for future docs, ADRs, plans, and prompts.
 
 The default STEP-1 architecture set covers: system overview, roadmap, component boundaries,
