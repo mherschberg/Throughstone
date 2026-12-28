@@ -681,9 +681,10 @@ you go. Where the brief asks something the doc genuinely doesn't answer yet, say
 rather than inventing it (*"~40 internal users today; growth expectations covered at 1.5"*) — later
 sessions deepen `architecture/`, and nothing comes back to rewrite this file.
 
-Three things to leave exactly as they are: the `PROJECT-STATUS` and `NEXT-CHECK-IN` marker
-comments (live machinery — `status.sh` and `AGENTS.md` read them), and the **Release stage / launch
-target** line, which Stage 1 already wrote from intake.
+Four things to leave exactly as they are: the `PROJECT-STATUS`, `NEXT-CHECK-IN` and
+`ACCEPTANCE-CRITERIA` marker comments (live machinery — `status.sh`, `AGENTS.md` and the recipe in
+`prompts/README.md` read them), and the **Release stage / launch target** line, which Stage 1
+already wrote from intake.
 
 This is a **transcription, not a second interview** — every answer was confirmed row by row minutes
 ago, so don't re-ask any of it. Show the user the filled brief once and let them correct the voice:
