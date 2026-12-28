@@ -109,7 +109,8 @@ built in rather than bolted on — especially where separately built pieces have
    - **If there's no file for that language:** create one by copying the structure of an
      existing standard (e.g. `coding-standards/python.md`) — same sections (naming, layout,
      error handling, logging, testing) — and fill it in with the user.
-   - **Prune** the default standards for languages this project won't use.
+   - **Prune** the default standards for languages this project won't use, and take out of the
+     standards you keep any link to one you removed (`./doctor.sh links` lists them).
    - **`sql.md`, `mongodb.md`, `shell.md`, `terraform.md`, `github-actions.md`, `gitlab-ci.md`, `docker.md`, `kubernetes.md`, `api.md`, `graphql.md`, `protobuf.md`, and `web-ui.md` are cross-cutting**, not 1.3 implementation languages:
      keep `sql.md` if the project uses a relational database, `mongodb.md` if it stores data in
      MongoDB or a MongoDB-compatible service (the Data Model architecture doc's storage-choice
