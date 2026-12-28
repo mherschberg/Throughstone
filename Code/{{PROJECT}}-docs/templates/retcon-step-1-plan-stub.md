@@ -140,7 +140,7 @@ the way — not a pretty description a mature team already knows.
   either local-profile value (**Experience level** or **Elaboration**) from
   `.throughstone/local-user.md` into this PLAN.
 - **STEP-1 is docs-only — no application code.** Retcon may create Markdown and scaffolding
-  (a README, or a role section in the one it has, for each adopted repo, `registries/` rows,
+  (for each adopted repo, a README or a role section in the one it has; `registries/` rows;
   `architecture/` docs), but never rewrites the user's codebase. It adopts the existing one.
 - **Detect-then-confirm.** Propose an inventory; let the user correct it. Existing repos are
   registered at a path **inside the workspace** — moved there, or left where they are with a
