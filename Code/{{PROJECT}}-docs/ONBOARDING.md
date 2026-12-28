@@ -119,8 +119,8 @@ Before editing code or durable docs:
    call it out before proceeding.
 4. Create a branch named `step-NNNN-short-name`. Use the same branch name in every repo the
    STEP touches.
-5. Update only your STEP row in `prompts/STEP-index.md` to `In progress` when you start, and
-   push that small status change to the shared trunk.
+5. Update only your STEP row in `prompts/STEP-index.md` to `In progress` when you start, with your
+   name in its Owner column, and push that small status change to the shared trunk.
 6. After the STEP PLAN is approved, work from it by running the lowest open substep first.
 7. Edit shared tables narrowly: your own STEP row, your own ADR/registry row, or the row the
    STEP explicitly owns. Do not re-sort or reformat shared tables as drive-by cleanup.
