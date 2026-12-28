@@ -51,9 +51,6 @@ ordinary {{PROJECT}}. The value is a clean go-forward baseline plus the gaps/dri
 the way — not a pretty description a mature team already knows.
 
 ## Decisions already locked
-- root `.throughstone/local-user.md` — read **Experience level** before user-facing questions or
-  explanations, and **Elaboration** before planning discussions; keep that file as the
-  personal local source of truth for both values.
 - **Reality is the code.** The baseline documents what the code *is*. Any divergence
   (code-internal, or code-vs-goal) is recorded as reality **plus** flagged drift/debt, settled by
   re-reading the code — not re-decided, not blanket-logged.
