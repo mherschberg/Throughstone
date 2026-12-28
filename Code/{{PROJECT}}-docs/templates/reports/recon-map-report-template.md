@@ -35,7 +35,7 @@
      per-asset docs), never each other's working sheets; each reads its predecessors' CONFIRMED
      architecture docs, which is why the harvests run one session at a time and not in a batch.
 
-     Fill every section from the running code (the source of truth); existing docs, memory, and
+     Fill every section from the running code (THE SOURCE OF TRUTH); existing docs, memory, and
      original intent are secondary evidence that may be stale. Where a section does not apply, keep
      the heading and write "None found" — an explicit empty is a finding, a missing section is a gap. -->
 

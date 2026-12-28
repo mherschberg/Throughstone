@@ -18,7 +18,7 @@
 
 ## The retcon baseline (what STEP-1 produces here)
 This STEP-1 is the **reverse-engineered architecture baseline** — *descriptive* (read from the
-running code), not *prescriptive* (decided, then built). The running code is the source of truth;
+running code), not *prescriptive* (decided, then built). **The running code is the source of truth**;
 existing docs, memory, and original intent are secondary evidence that may be stale or wrong.
 
 When adoption lands (after the Cross-Cutting Review), STEP-1 becomes an ordinary **`Done`** row in
