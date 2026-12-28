@@ -93,6 +93,11 @@ any project built with it.
   recording each repo's `remote:` when a project goes from solo to team, so teammates can clone.
   The index in `reports/README.md` names the recon map beside the check-in reports. No rule
   changes.
+- **Pruning the coding standards clears the links it breaks.** Some standards link to each other
+  (`api.md` to `graphql.md` and `protobuf.md`, for example), so removing the ones a project
+  doesn't use could leave a kept standard pointing at a file that is gone. Decision 9 of the
+  Test Strategy session now says to take those links out of the standards you keep;
+  `./doctor.sh links` lists them.
 
 ## [2.2.0] - 2026-12-24
 
