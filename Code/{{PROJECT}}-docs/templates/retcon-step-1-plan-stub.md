@@ -137,7 +137,8 @@ the way — not a pretty description a mature team already knows.
 ## Ground rules
 - **Calibrate communication from root `.throughstone/local-user.md`.** If it's missing, ask the two
   local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, create it, and continue. Don't copy
-  either value into this PLAN.
+  either local-profile value (**Experience level** or **Elaboration**) from
+  `.throughstone/local-user.md` into this PLAN.
 - **STEP-1 is docs-only — no application code.** Retcon may create Markdown and scaffolding
   (a README, or a role section in the one it has, for each adopted repo, `registries/` rows,
   `architecture/` docs), but never rewrites the user's codebase. It adopts the existing one.
