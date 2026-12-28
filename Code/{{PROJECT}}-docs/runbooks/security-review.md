@@ -99,19 +99,12 @@ Whether a review is due is decided at each check-in, by the gate in `runbooks/ch
 Each project needs one durable, machine-readable place to answer "when did we last check this?"
 and "how much changed since then?" Use `registries/security-reviews.yml` for that ledger.
 
-The ledger schema and project cadence defaults live in `registries/security-reviews.yml`; do not
-duplicate them here. Project users may override those cadence defaults in the ledger when the
-project's risk or operating model calls for a different rhythm; agents should read the current
-ledger values rather than asking about cadence during every check-in. The ledger records the
-latest run for each level and the change markers captured at that time:
-- Review date.
-- Review level (`S0`, `S1`, or `S2`).
-- Report path.
-- Reviewed Git commit/SHA, if the project uses Git.
-- Approximate SLOC or equivalent size snapshot, if useful and cheap to collect.
-- Commit and SLOC deltas since the previous run of the same review level, if useful.
-- Next due date or cadence rule.
-- Notes about skipped change markers, if they were impractical to collect.
+The ledger schema and project cadence defaults live in
+[`registries/security-reviews.yml`](../registries/security-reviews.yml), whose header says what
+each field holds; do not duplicate them here. Project users may override those cadence defaults
+in the ledger when the project's risk or operating model calls for a different rhythm; agents
+should read the current ledger values rather than asking about cadence during every check-in.
+The ledger records the latest run for each level and the change markers captured at that time.
 
 The ledger is not a substitute for reports. It is the index that lets agents notice that a
 review is stale because time, commits, or code size changed materially.
