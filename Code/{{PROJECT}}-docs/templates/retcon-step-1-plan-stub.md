@@ -18,7 +18,7 @@
 
 ## The retcon baseline (what STEP-1 produces here)
 This STEP-1 is the **reverse-engineered architecture baseline** — *descriptive* (read from the
-running code), not *prescriptive* (decided, then built). The running code is the source of truth;
+running code), not *prescriptive* (decided, then built). **The running code is the source of truth**;
 existing docs, memory, and original intent are secondary evidence that may be stale or wrong.
 
 When adoption lands (after the Cross-Cutting Review), STEP-1 becomes an ordinary **`Done`** row in
@@ -51,9 +51,6 @@ ordinary {{PROJECT}}. The value is a clean go-forward baseline plus the gaps/dri
 the way — not a pretty description a mature team already knows.
 
 ## Decisions already locked
-- root `.throughstone/local-user.md` — read **Experience level** before user-facing questions or
-  explanations, and **Elaboration** before planning discussions; keep that file as the
-  personal local source of truth for both values.
 - **Reality is the code.** The baseline documents what the code *is*. Any divergence
   (code-internal, or code-vs-goal) is recorded as reality **plus** flagged drift/debt, settled by
   re-reading the code — not re-decided, not blanket-logged.
@@ -140,10 +137,11 @@ the way — not a pretty description a mature team already knows.
 ## Ground rules
 - **Calibrate communication from root `.throughstone/local-user.md`.** If it's missing, ask the two
   local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, create it, and continue. Don't copy
-  either value into this PLAN.
+  either local-profile value (**Experience level** or **Elaboration**) from
+  `.throughstone/local-user.md` into this PLAN.
 - **STEP-1 is docs-only — no application code.** Retcon may create Markdown and scaffolding
-  (a Throughstone-shaped README per adopted repo, `registries/` rows, `architecture/` docs), but never
-  rewrites the user's codebase. It adopts the existing one.
+  (for each adopted repo, a README or a role section in the one it has; `registries/` rows;
+  `architecture/` docs), but never rewrites the user's codebase. It adopts the existing one.
 - **Detect-then-confirm.** Propose an inventory; let the user correct it. Existing repos are
   registered at a path **inside the workspace** — moved there, or left where they are with a
   symlink standing in for them at that path; their code is never rewritten.

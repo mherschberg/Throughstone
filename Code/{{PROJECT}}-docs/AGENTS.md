@@ -26,13 +26,9 @@ line). It has one of three values:
   kickoff command. The bootstrap flips the marker to `kickoff-complete` when it finishes.
 - **`retcon` → adopting an existing codebase.** The project is being adopted from an
   existing codebase, not designed from scratch. **Do not run the greenfield kickoff.** Read
-  `Code/{{PROJECT}}-docs/RETCON-PROMPT.md` and follow it: it is a single PLAN-driven resolver
-  over the in-flight **STEP-1 PLAN** (`Upcoming Prompts/{{PROJECT}}-STEP-1-PLAN.md`, a stub
-  seeded by `init.sh` whose substeps are the inventory work) — resolve its **lowest open
-  substep**. Instead of interviewing the architecture cold, retcon reverse-engineers the
-  baseline *from the running code* (inventory → recon map → confirm, then harvest→confirm each
-  session). `RETCON-PROMPT.md` flips the marker to `kickoff-complete` when the baseline lands;
-  from that instant this is ordinary {{PROJECT}} and resumes from `prompts/STEP-index.md`.
+  `Code/{{PROJECT}}-docs/RETCON-PROMPT.md` and follow it. It flips the marker to
+  `kickoff-complete` when the baseline lands; from that instant this is ordinary {{PROJECT}} and
+  resumes from `prompts/STEP-index.md`.
 - **`kickoff-complete` → Resume mode.** Kickoff (or a completed retcon adoption) already
   happened. **Do not re-run kickoff.**
   Pick up the next action via the next-action resolver (`Code/{{PROJECT}}-docs/METHOD.md` §10): **run
