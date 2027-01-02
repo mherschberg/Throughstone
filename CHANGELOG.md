@@ -9,6 +9,125 @@ any project built with it.
 
 ## [Unreleased]
 
+- **What a profile's values mean travels with them.** Each value in `.throughstone/local-user.md`
+  now carries a paragraph saying what that level or **Elaboration** means for how an agent asks and
+  explains, so every conversation reads the meaning along with the value. The full ladders,
+  the profile's shape and the worked examples move from `METHOD.md` §4 to `CALIBRATION.md`,
+  read when the two questions are asked; §4 keeps the two rules that bind every conversation,
+  on answering a push-back and on treating the level as advisory.
+- **The second profile setting is called `Elaboration`.** It governs how much reasoning comes
+  with a decision, Terse, Normal or Explanatory, and "style" said manner where the setting
+  means amount. The values and the kickoff's question are unchanged; a profile that still says
+  `Communication style:` is renamed by the next agent to read it.
+- **STEP worktrees are described in `runbooks/collaboration.md`.** The block on where STEP
+  worktrees go, how to make and close one, and what to watch when two copies run at once moves
+  from `METHOD.md` §7 to a section of its own in the collaboration runbook, whose *Multiple AI
+  agents* section already cited it; §7 keeps a pointer.
+- **Each release's migration is its own file.** `UPDATING-THROUGHSTONE.md` is now the method of
+  upgrading alone, about 200 lines, and a `Migrations` table sends you to `upgrades/<release>.md`
+  for each release newer than yours. An upgrade used to read every migration back to 1.7 in one
+  file; now it reads only the ones it needs.
+- **Restatements in the files agents read are cut or point at the original.** `AGENTS.md` gave
+  three things twice: the rule that small changes need no STEP, the list of what a session reads
+  from disk, and the answer to "what do I do next?". The second copy of each is cut or points at
+  the first. It points at `METHOD.md` §7 for what a multi-repo workspace root holds. `METHOD.md`
+  points at `coding-standards/README.md`, `reports/README.md`, its own §7 and
+  `UPDATING-THROUGHSTONE.md` §2 for lists it used to repeat, and the *Rules* of
+  `BOOTSTRAP-PROMPT.md` leave the calibrate rule's detail to Stage 0. No rule changes.
+- **The upgrade guide's compare list names scaffold files it left out.** Step 3 of
+  `UPDATING-THROUGHSTONE.md` §3 gains `BOOTSTRAP-PROMPT.md`, `RETCON-PROMPT.md`, `CALIBRATION.md`,
+  `ONBOARDING.md` and the docs hub's own `README.md`, which the 2.3 migration pulls, and the
+  `README.md` files in `inputs/`, `registries/` and `reports/` and the docs hub's
+  `.github/workflows/method-check.yml`, which the 2.0 migration pulled. The examples in the
+  guide's §2 table of file buckets name the same files.
+- **Starting, planning and closing a STEP is each stated in one place.** `METHOD.md` §5 points at
+  `AGENTS.md`, *Implementation STEPs*, for the rule that planning a STEP is a discussion with the
+  user, and at the recipe in `prompts/README.md` for the procedure. A PLAN's ground rules, the
+  recipe and the substep prompt point at the *Ground rules* in `AGENTS.md` instead of repeating
+  how to calibrate to the profile, document code and keep accepted risks visible. The recipe file
+  points at `METHOD.md` §1 for which work is a STEP and at §5 for what a check-in is, and its
+  step 5 is the one place that says what a thin STEP is; the PLAN template no longer keeps its
+  own list of them. Four things are new. When a planning choice comes up, the agent gives its
+  recommendation along with the options. The recipe's close-out names adding the STEP's row to
+  the phase `README.md` as a step, between archiving the STEP and marking it `Done`. A PLAN's
+  Definition of done lists the archive before the index update, the order the close-out follows.
+  And the first ground rule in `AGENTS.md` names the answers a profile may hold (1, 2 or 3;
+  Terse, Normal or Explanatory), so a session can tell a value that isn't one of them without
+  opening the kickoff file.
+- **A check-in looks at the paragraphs in the local profile.** In its sixth substep, while the
+  profile is open for its rules, the check-in compares the paragraph under each of the two values
+  with the one `CALIBRATION.md` gives for that value. It replaces a paragraph that is missing,
+  describes a different value or no longer says the same thing, leaves one that is close enough,
+  and tells the user in one line what it did.
+- **The kickoff and the session templates point instead of repeating.** In Stage 0 of
+  `BOOTSTRAP-PROMPT.md`, the paragraph after the profile points at the paragraphs just copied
+  into it and at `METHOD.md` §4, instead of restating how to calibrate. Stage 2 points at §4 for
+  which session owns each conditional session instead of listing the three; §4's steps for
+  adding a conditional session ask for its owner in §4, in `AGENTS.md` and in the PLAN template's
+  row, and no longer send you to the kickoff file. The Glossary session's go-ahead lists the
+  local profile among what it reads, as every other session's does, and the Interface Contracts
+  session cites `METHOD.md` §10 in the form the others use. The three marker comments at the top
+  of a new project's `overview.md` are shorter: each keeps what you need at the line itself and
+  points at `AGENTS.md`, `METHOD.md` §5 or the recipe in `prompts/README.md` for how the line is
+  used. No rule changes.
+- **A conditional session's doc is numbered above every core session's number.** The three
+  conditional session files and the comment in a new project's `prompts/STEP-index.md` now say
+  what the reserved block is: one number for each core session, the Cross-Cutting Review's
+  included though it writes no numbered doc. The first conditional doc is therefore `15-…`. They
+  used to point at the session table and leave the count to the reader, and a project could come
+  out with `14-…` or `15-…`. A new project's `architecture/README.md` says that a gap in the
+  numbers is not a missing doc: a core session marked `N/A` or `Deferred` writes none, and the
+  Cross-Cutting Review writes a review doc instead. Stage 0 of `BOOTSTRAP-PROMPT.md` says to copy
+  each profile paragraph whole, with its bold opening words.
+- **The coding-standards README and the security-review runbook say each thing once.**
+  `coding-standards/README.md` lists the standards once, in its *Files* table; the first bullet
+  of *How this works* points at the table instead of naming every file a second time.
+  `runbooks/security-review.md` no longer has its *S0 decision table* section, a second copy of
+  the table and of the rule for each status that `runbooks/security-review-s0-checklist.md`
+  defines, or a list of the security ledger's fields: it links to
+  `registries/security-reviews.yml`, whose header in a new project also says what `date` and
+  `next_due` hold. Its "Run S2" list says an audit of a high-risk production system recurs on
+  the project's chosen cadence, where it said quarterly; quarterly stays the ledger's default.
+  `registries/README.md` names `runbooks/register-repo.md`, which adds and refreshes a repo's
+  row, among the users of `repos.yml`, and says what `runbooks/collaboration.md` uses it for:
+  recording each repo's `remote:` when a project goes from solo to team, so teammates can clone.
+  The index in `reports/README.md` names the recon map beside the check-in reports. No rule
+  changes.
+- **Pruning the coding standards clears the links it breaks.** Some standards link to each other
+  (`api.md` to `graphql.md` and `protobuf.md`, for example), so removing the ones a project
+  doesn't use could leave a kept standard pointing at a file that is gone. Decision 9 of the
+  Test Strategy session now says to take those links out of the standards you keep;
+  `./doctor.sh links` lists them.
+- **The adoption files say each thing once and agree with the files around them.**
+  `RETCON-PROMPT.md` names all three marker comments that session `1.1` leaves in `overview.md`
+  when it fills in the brief, the `ACCEPTANCE-CRITERIA` line included. It says why landing the
+  baseline can mark STEP-1 `Done` before it archives, where an ordinary STEP close archives
+  first: until the land's last edit the next chat resumes from the `PROJECT-STATUS` marker, not
+  the index. And it points at Stage 3, step 1 for the rule that the index stays at its seed
+  until the baseline lands. The stub STEP-1 PLAN a new adoption starts from states the calibrate
+  rule once, in its ground rules, and says an adopted repo gets a README or a role section in
+  the one it has, as `runbooks/register-repo.md` does. That the code is the source of truth is
+  emphasized in three more places that state it, the recon map template among them.
+  `AGENTS.md`'s `retcon` bullet sends the agent to `RETCON-PROMPT.md` without summarising it,
+  and `METHOD.md` §4 leaves the case of a conditional session found late in an adoption to that
+  prompt, whose Stage 3 and Stage 4 cover it.
+- **The onboarding guide and the docs hub's README agree with the files they summarize.**
+  `ONBOARDING.md` says that only your own STEP's PLAN is in `Upcoming Prompts/`, a teammate's
+  being by default on their machine; that you put your name in the row's Owner column when you
+  set it to `In progress`; and that closing a STEP starts with its review, with step 7 of the
+  recipe in `prompts/README.md` giving the rest, where it said to "update the STEP review state".
+  The table in the docs hub's `README.md` says the next-action resolver is `METHOD.md` §10, not
+  `AGENTS.md`, and has rows for `BOOTSTRAP-PROMPT.md` and `RETCON-PROMPT.md`.
+- **After an upgrade, the agent checks each migration's list of fixed problems.** A migration
+  may open with the problems its release fixes, written for a project that stays on the older
+  release. Upgrading may not undo what a problem already left behind, such as an ADR accepted
+  without its owner. *After apply* in `UPDATING-THROUGHSTONE.md` §6 now has the agent go through
+  the list of every migration it applied, check each item by its "how to tell", and offer the
+  fix where it has happened.
+- **`KNOWN-ISSUES.md` links the list of problems in 1.x.** The 2.0 migration opens with that
+  list, and the file linked only the lists of problems in 2.1 and 2.0. A project on 1.x now
+  finds the one about its own release.
+
 ## [2.2.0] - 2026-12-24
 
 This release is about what agents leave behind: rules scattered through tools' memories, worktrees

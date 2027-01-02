@@ -527,7 +527,7 @@ expect 'declares layout: multi and carries a row whose location: is "."' "a mult
 # report a root row that is present as missing and a folder that inherited a remote as a
 # repository of its own — and send the reader to a repository conversion over a field in the
 # wrong order. The count failure is the finding here. The row out of order is the workspace-root
-# row, which UPDATING-THROUGHSTONE.md asks an existing mono project to type by hand.
+# row, which upgrades/2.0.md asks an existing mono project to type by hand.
 reg_is <<'YAML'
 layout: mono
 
@@ -589,7 +589,7 @@ result FAIL "an unreadable layout value"
 [ "$DOC_STATUS" -eq 1 ] || bad "an unreadable layout value — expected exit 1, got $DOC_STATUS"
 
 # Declared mono with no workspace-root row: where an existing mono project stands between the two
-# edits UPDATING-THROUGHSTONE.md asks of it, the `layout: mono` line and then the row. The folder
+# edits upgrades/2.0.md asks of it, the `layout: mono` line and then the row. The folder
 # rows must NOT be named here: that would tell a mono project to go and create remotes for the
 # folders inside its one repository.
 reg_is <<'YAML'

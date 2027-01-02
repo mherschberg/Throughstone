@@ -80,7 +80,7 @@ Run S2:
 - Strongly recommended before public launch.
 - Before handling sensitive production data, payments, regulated workflows, or materially more
   user trust.
-- Quarterly for high-risk production systems.
+- On the project's chosen cadence for high-risk production systems.
 - After major architecture, identity, infrastructure, AI, API, or data-model changes.
 - After a serious incident, once the incident has stabilized and the incident runbook has opened
   the right follow-up work.
@@ -99,41 +99,15 @@ Whether a review is due is decided at each check-in, by the gate in `runbooks/ch
 Each project needs one durable, machine-readable place to answer "when did we last check this?"
 and "how much changed since then?" Use `registries/security-reviews.yml` for that ledger.
 
-The ledger schema and project cadence defaults live in `registries/security-reviews.yml`; do not
-duplicate them here. Project users may override those cadence defaults in the ledger when the
-project's risk or operating model calls for a different rhythm; agents should read the current
-ledger values rather than asking about cadence during every check-in. The ledger records the
-latest run for each level and the change markers captured at that time:
-- Review date.
-- Review level (`S0`, `S1`, or `S2`).
-- Report path.
-- Reviewed Git commit/SHA, if the project uses Git.
-- Approximate SLOC or equivalent size snapshot, if useful and cheap to collect.
-- Commit and SLOC deltas since the previous run of the same review level, if useful.
-- Next due date or cadence rule.
-- Notes about skipped change markers, if they were impractical to collect.
+The ledger schema and project cadence defaults live in
+[`registries/security-reviews.yml`](../registries/security-reviews.yml), whose header says what
+each field holds; do not duplicate them here. Project users may override those cadence defaults
+in the ledger when the project's risk or operating model calls for a different rhythm; agents
+should read the current ledger values rather than asking about cadence during every check-in.
+The ledger records the latest run for each level and the change markers captured at that time.
 
 The ledger is not a substitute for reports. It is the index that lets agents notice that a
 review is stale because time, commits, or code size changed materially.
-
-## S0 decision table
-An S0 report includes a baseline table. Each row has a dated decision so the project can see not
-only the current status, but when that status was last accepted.
-
-Start from the detailed checklist in
-[`security-review-s0-checklist.md`](security-review-s0-checklist.md). Use this shape:
-
-| Area | Baseline item | Status | Decision date | Owner | Reason / evidence | Revisit trigger | Risk ref |
-|------|---------------|--------|---------------|-------|-------------------|-----------------|----------|
-| TBD | TBD | Done / Planned / Deferred / Accepted Risk / N/A | YYYY-MM-DD | TBD | TBD | TBD | `RISK-0000` or blank |
-
-Rules:
-- `Done` needs evidence: a setting, file, workflow, command, policy, or report reference.
-- `Planned` needs an owner and target trigger/date.
-- `Deferred` needs a reason and revisit trigger.
-- `Accepted Risk` needs a risk-register row unless the risk is already fully captured by an
-  existing referenced artifact.
-- `N/A` needs a reason so future reviewers can tell whether the project changed.
 
 ## Reports and follow-up work
 Every S0, S1, or S2 run writes a short report under `reports/security/` in the docs hub. The

@@ -27,6 +27,8 @@
 # - Capture cheap change markers so the next reviewer can judge staleness by elapsed time,
 #   commits, and rough code-size movement. If a marker is impractical, leave it blank and say why
 #   in `notes`.
+# - `date` is the date the review ran. `next_due` is the next due date, or the cadence rule that
+#   sets it.
 # - `reviewed_commit` is the Git commit/SHA that was current when the review ran.
 # - `sloc_at_review` is the rough total source-lines-of-code count at that review, not a delta.
 # - `commits_since_previous` and `sloc_delta_since_previous` are deltas from the previous run of

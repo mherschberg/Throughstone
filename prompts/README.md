@@ -60,28 +60,19 @@ PLANs, no substep prompts. From then on you build the STEPs one at a time, autho
 STEP's PLAN and any substep prompts with the recipe below **when you start that STEP**. Starting a
 STEP means planning it, then stopping for approval before any substep runs.
 
-The outline also interleaves **Check-in STEPs** — asked for, not calculated: the planning
-session asks where they belong and records the first one in `Code/{{PROJECT}}-docs/overview.md`'s
-`<!-- NEXT-CHECK-IN: … -->` line. Each is titled `Check-in` in the index (a scope may follow,
-e.g. `Check-in: phase 1`) and is a full STEP that runs
-`Code/{{PROJECT}}-docs/runbooks/check-in.md` (reconcile docs vs. code both ways, re-check
-conditional-session coverage, review accepted risks/debt in
-`Code/{{PROJECT}}-docs/registries/risks.yml`, and run every test suite). Its completed
-report is written under `Code/{{PROJECT}}-docs/reports/`; the archived STEP folder here keeps
-the thin PLAN. The agent proposes one when the scheduled point is reached
-(see `Code/{{PROJECT}}-docs/METHOD.md` §5).
+The outline also interleaves **Check-in STEPs**, each a full STEP that runs
+`Code/{{PROJECT}}-docs/runbooks/check-in.md`; `Code/{{PROJECT}}-docs/METHOD.md` §5, *Check-in
+STEPs*, says what one is, how its row is titled and when the next is due. Its completed report
+is written under `Code/{{PROJECT}}-docs/reports/`; the archived STEP folder here keeps the thin
+PLAN.
 
 ## When not to add a STEP
 
-Not every ticket, bug fix, or small feature needs this recipe. If the work is small,
-well-understood, low-risk, and does not change architecture, public contracts, data model,
-security posture, deployment behavior, multiple repos, or accepted risk/debt, use the team's
-normal issue, branch, PR, test, and commit flow. Reference any external ticket in the branch,
-PR, or commit message instead of reserving a STEP number.
-
-Add or promote to a STEP when the work needs planning context, sequencing, coordination,
-cross-repo handling, architecture/doc review, or a durable record that a fresh agent or
-teammate will need later.
+Not every ticket, bug fix, or small feature needs this recipe:
+`Code/{{PROJECT}}-docs/METHOD.md` §1 says which work is a STEP, and which small, well-understood,
+low-risk work uses the team's normal issue, branch, PR, test, and commit flow instead. For work
+that isn't a STEP, reference any external ticket in the branch, PR, or commit message instead of
+reserving a STEP number.
 
 ## Recipe: adding a new STEP
 
@@ -93,8 +84,8 @@ teammate will need later.
 >
 > STEP planning is an interactive discussion. Confirm the scope before drafting, ask for
 > clarification whenever the work is ambiguous, and when a decision is needed offer
-> appropriate options with pros and cons rather than forcing the user to start from a
-> blank page.
+> appropriate options with pros and cons and your recommendation rather than forcing the user
+> to start from a blank page.
 > A whole-STEP command such as **"run STEP 6"**, **"run STEP-6"**, **"start STEP 6"**,
 > **"kick off STEP 6"**, or **"do STEP 6"** means **write or revise this STEP plan and its
 > substep prompts, then stop for approval**. It is not permission to execute the substeps.
@@ -102,14 +93,8 @@ teammate will need later.
 > substeps instead of authoring normal substep prompts; still stop for approval before running
 > the runbook or session.
 > Substep execution requires an explicit substep command such as **"run substep 6.1"**.
-> Read both values in root `.throughstone/local-user.md` (the main checkout's, when you work in a
-> worktree): **Experience level** sets how much
-> technical background you can assume, **Communication style** sets how much reasoning comes
-> with a decision. If the file is missing or either value isn't one of the listed answers,
-> ask the two local-profile
-> questions from `Code/{{PROJECT}}-docs/BOOTSTRAP-PROMPT.md` Stage 0, create/update the file,
-> and continue.
-> An explicit chat instruction overrides the profile for the current session only.
+> Calibrate to root `.throughstone/local-user.md`, as the first of the "Ground rules" in
+> `Code/{{PROJECT}}-docs/AGENTS.md` says; in a worktree, that is the main checkout's file.
 
 1. **Reserve the number in the index.** Look up the STEP in `prompts/STEP-index.md`. If it's
    not there, add a row — and that row *is* the number reservation: take `max + 1` and add the
@@ -121,7 +106,7 @@ teammate will need later.
    and cons and let the user choose or adjust. Work the STEP on a branch named
    `step-NNNN-short-name` (the same name in every repo it touches). Working it in git worktrees,
    so it can run beside other STEPs, is optional. If you do,
-   `Code/{{PROJECT}}-docs/METHOD.md` §7 (*STEP worktrees*) says where they go.
+   `Code/{{PROJECT}}-docs/runbooks/collaboration.md` §10 (*STEP worktrees*) says where they go.
    If `Code/{{PROJECT}}-docs/overview.md`'s `<!-- ACCEPTANCE-CRITERIA: … -->` line reads `on`,
    also judge whether this STEP changes what a user sees or does, and tell the user which way you
    went; they can overrule you. If it does, agree its **acceptance criteria** with them: numbered
@@ -147,10 +132,12 @@ teammate will need later.
    relevant tests to create or update and either the exact test command(s) to run before marking
    the substep done or the final verification substep/command that will run them before the STEP
    closes.
-   **Thin STEPs are the exception — you author no substep prompts for them.** A STEP is thin
-   when its substeps are already defined by a file the method ships: the PLAN points at that
-   file and names them, and their status is recorded in the PLAN like any other substep. Two
-   families, rather than a list to keep up to date:
+   **Thin STEPs are the exception — you author no substep prompts for them.** A STEP is thin,
+   and so is its PLAN, when its substeps are already defined by a file the method ships, a
+   runbook or a session file: the PLAN points at that file and names them, and their status is
+   recorded in the PLAN like any other substep. "Thin" describes the PLAN, which only points; the
+   work itself can be large, as a check-in's is. Two families, rather than a list to keep up to
+   date:
    - **Runbook-driven.** `Code/{{PROJECT}}-docs/runbooks/README.md` marks which runbooks are
      STEP-shaped — that list is the one to check. The runbook defines the substeps, including
      how many: the check-in has eight, a repository split has as many as that split's
@@ -191,7 +178,8 @@ teammate will need later.
    own prompt (step 5); unrequested work they keep is recorded in the PLAN instead. Finding no
    gaps is a result too, so say so. When the added substeps are done, run the review again. Then
    **gather the STEP's files (PLAN + any substep prompts + review) from `Upcoming Prompts/`
-   into a new `step-NNNN/` folder** in the phase folder here and mark it **Done** in the index. (If this is the phase's
+   into a new `step-NNNN/` folder** in the phase folder here, add its row to that phase's
+   `README.md`, and mark it **Done** in the index. (If this is the phase's
    first archived STEP the phase folder won't exist yet — create `001-<phase-name>/` and its
    `README.md` from `phase-readme-template.md` first, naming it for the chosen phase; see
    Conventions.)

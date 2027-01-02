@@ -1,7 +1,7 @@
 # Runbook — Gather Agent Rules
 
-> **When to run:** once when a project first takes `rules.md` and `notes.md` (its upgrade in
-> `UPDATING-THROUGHSTONE.md` says so), and at `inv-4` of an adoption, for the agent-instruction
+> **When to run:** once when a project first takes `rules.md` and `notes.md` (its upgrade,
+> `upgrades/2.2.md`, says so), and at `inv-4` of an adoption, for the agent-instruction
 > files the inventory found (`RETCON-PROMPT.md`). Run it again whenever the user finds rules kept
 > somewhere else. It is an operational procedure, not a STEP.
 

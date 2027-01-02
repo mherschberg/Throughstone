@@ -80,8 +80,8 @@ Code comments and the directions in the method's files say how things work **now
 welcome, including warnings about what goes wrong if a rule is not followed. How it used to work,
 and why it changed — the bug a fix answers, what it replaced — goes in the **commit message**,
 where `git log` and `git blame` find it. In the file it costs every later reader, human or AI,
-tokens and confusion. `CHANGELOG.md`, `KNOWN-ISSUES.md` and `UPDATING-THROUGHSTONE.md` record
-change by design, so the rule does not apply to them.
+tokens and confusion. `CHANGELOG.md`, `KNOWN-ISSUES.md`, `UPDATING-THROUGHSTONE.md` and the
+`upgrades/` files record change by design, so the rule does not apply to them.
 
 When a change takes history out of the comments and docs of several files, make one commit per
 file and quote in each message what it removed, so `git log` on the file finds it. Such a pull
@@ -91,8 +91,8 @@ request merges with Rebase and merge, not squash.
 
 A change a user would notice adds its entry under `[Unreleased]` in `CHANGELOG.md` in the same
 pull request. If an existing project must do something to get it, the same pull request adds
-the step to `UPDATING-THROUGHSTONE.md`; `init.sh` runs once, so a fix there reaches only new
-projects. A change that only corrects unreleased notes, or only touches `tests/`, needs
+the step to that release's file in `upgrades/`; `init.sh` runs once, so a fix there reaches only
+new projects. A change that only corrects unreleased notes, or only touches `tests/`, needs
 neither: say so in the commit message.
 
 ## Placeholders in the scaffold's files

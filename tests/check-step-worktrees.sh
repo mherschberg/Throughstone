@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Regression coverage for STEP worktrees in the doctor scripts (METHOD.md §7, "STEP worktrees").
+# Regression coverage for STEP worktrees in the doctor scripts (runbooks/collaboration.md §10,
+# "STEP worktrees").
 #
 # Two things are pinned. The first is where the scripts think the workspace is when they run from a
 # linked git worktree. In a multi-repo project the docs hub is a repository of its own, so two

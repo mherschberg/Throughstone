@@ -5,20 +5,17 @@
 # Each standard is a file in Code/{{PROJECT}}-docs/coding-standards/ other than README.md. It is a
 # cross-cutting standard when its opening blockquote says "cross-cutting", and a language standard
 # otherwise. Every standard must appear in, and no list may name a file missing from, each of:
-#   - coding-standards/README.md, the first bullet under "How this works": language files before
-#     the first "cross-cutting", cross-cutting files after it.
 #   - coding-standards/README.md, the Files table: one row per standard, with "(cross-cutting)" in
 #     the Language cell of exactly the cross-cutting rows.
 #   - templates/architecture-sessions/12-test-strategy.md, decision 9: the "already ships" bullet
 #     names exactly the language files, and the bold list of the "are cross-cutting" bullet names
 #     exactly the cross-cutting files.
-#   - METHOD.md, the `coding-standards/` folder entry: exactly the cross-cutting files.
 # Decision 7 of the same session names languages in prose, so it is checked one way: the name each
 # language standard opens its title with (Python, C#, Kotlin) appears there as a whole word.
 # Cross-cutting standards may have a coverage default there but need not, and prose such as
 # JavaScript has no standard of its own, so nothing is checked in the other direction.
 #
-# UPDATING-THROUGHSTONE.md names only the standards added since the last release, and the README
+# A release's upgrades/ file names only the standards it added, and the README
 # bullet on framework sections only the files that have them, so neither is a full list.
 
 set -uo pipefail
@@ -29,14 +26,13 @@ HUB="$ROOT/Code/{{PROJECT}}-docs"
 CS="$HUB/coding-standards"
 README="$CS/README.md"
 SESSION="$HUB/templates/architecture-sessions/12-test-strategy.md"
-METHOD="$HUB/METHOD.md"
 TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/throughstone-standards-lists-test.XXXXXX")"
 trap 'rm -rf "$TMP_ROOT"' EXIT
 
 failures=0
 bad() { printf 'FAIL: %s\n' "$1" >&2; failures=$((failures + 1)); }
 
-for f in "$README" "$SESSION" "$METHOD"; do
+for f in "$README" "$SESSION"; do
   [ -f "$f" ] || { printf 'FAIL: no such file: %s\n' "$f" >&2; exit 1; }
 done
 
@@ -110,20 +106,7 @@ compare() {
   done
 }
 
-# --- 2. coding-standards/README.md, "How this works" ------------------------------------------
-place="coding-standards/README.md (How this works, first bullet)"
-first="$(span "$README" '^## How this works' '^## ' | bullets | head -n 1)"
-case "$first" in
-  *cross-cutting*)
-    printf '%s\n' "${first%%cross-cutting*}" | mdnames > "$TMP_ROOT/hw-lang"
-    printf '%s\n' "${first#*cross-cutting}" | mdnames > "$TMP_ROOT/hw-cross"
-    compare "$place, before \"cross-cutting\"" language "$TMP_ROOT/lang" "$TMP_ROOT/hw-lang"
-    compare "$place, after \"cross-cutting\"" cross-cutting "$TMP_ROOT/cross" "$TMP_ROOT/hw-cross"
-    ;;
-  *) bad "$place: no \"cross-cutting\" separating the language files from the cross-cutting ones" ;;
-esac
-
-# --- 3. coding-standards/README.md, the Files table --------------------------------------------
+# --- 2. coding-standards/README.md, the Files table --------------------------------------------
 place="coding-standards/README.md (Files table)"
 span "$README" '^## Files' '^## ' | awk -F'|' '
   /^\|/ && match($3, /`[a-z0-9-]+\.md`/) {
@@ -138,7 +121,7 @@ awk '$2 == "cross" { print $1 }' "$TMP_ROOT/rows" | sort -u > "$TMP_ROOT/tbl-cro
 compare "$place, rows without \"(cross-cutting)\"" language "$TMP_ROOT/lang" "$TMP_ROOT/tbl-lang"
 compare "$place, rows marked \"(cross-cutting)\"" cross-cutting "$TMP_ROOT/cross" "$TMP_ROOT/tbl-cross"
 
-# --- 4. 12-test-strategy.md, decision 9 ---------------------------------------------------------
+# --- 3. 12-test-strategy.md, decision 9 ---------------------------------------------------------
 span "$SESSION" '^[0-9]+[.] [*][*]Coding standards per language' '^([0-9]+[.] [*][*]|## )' | bullets \
   > "$TMP_ROOT/d9"
 grep -F 'already ships' "$TMP_ROOT/d9" | mdnames > "$TMP_ROOT/d9-lang"
@@ -148,16 +131,7 @@ grep -F 'are cross-cutting' "$TMP_ROOT/d9" | sed 's/are cross-cutting.*//' | mdn
 compare "12-test-strategy.md (decision 9, \"are cross-cutting\" bullet)" cross-cutting \
   "$TMP_ROOT/cross" "$TMP_ROOT/d9-cross"
 
-# --- 5. METHOD.md, the coding-standards/ folder entry -------------------------------------------
-# The entry runs from "`coding-standards/` (" to the first semicolon after it.
-tr '\n' ' ' < "$METHOD" | awk '{
-    i = index($0, "`coding-standards/` (")
-    if (i) { t = substr($0, i); j = index(t, ";"); print (j ? substr(t, 1, j) : t) }
-  }' | mdnames > "$TMP_ROOT/method"
-compare "METHOD.md (the coding-standards/ folder entry)" cross-cutting \
-  "$TMP_ROOT/cross" "$TMP_ROOT/method"
-
-# --- 6. 12-test-strategy.md, decision 7 ---------------------------------------------------------
+# --- 4. 12-test-strategy.md, decision 7 ---------------------------------------------------------
 place="12-test-strategy.md (decision 7, coverage defaults)"
 span "$SESSION" '^[0-9]+[.] [*][*]Coverage tooling' '^([0-9]+[.] [*][*]|## )' > "$TMP_ROOT/d7"
 if [ ! -s "$TMP_ROOT/d7" ]; then

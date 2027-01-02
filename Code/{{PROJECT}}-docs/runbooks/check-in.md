@@ -133,15 +133,16 @@ entry for no row at all, so every repo in the project goes back through the regi
 - **STEP worktrees and merged STEP branches** — `scripts/check.sh --check-in` names, in the
   registered repos on this machine, each worktree whose STEP is `Done` or `Abandoned`, each one
   outside `worktrees/`, each one whose folder is gone, and each STEP branch another branch
-  already holds (`METHOD.md` §7, *STEP worktrees*). It cannot see a branch merged by squash, since
-  no other branch holds its commits. A worktree whose STEP is `Done` and a merged STEP branch are
-  cleared with the user, as `prompts/README.md` recipe step 7 says, forcing nothing; an
-  `Abandoned` STEP's worktree and branch are cleared the same way, with no merge; a worktree
-  whose folder is gone is forgotten with `git worktree prune`. A worktree outside `worktrees/`
-  whose STEP is still running may stay where it is until its STEP closes, or move to
-  `worktrees/step-NNNN/<repo>/` (in mono-repo-for-now, `worktrees/step-NNNN/`): make the folder
-  above it first, since git does not (if `worktrees/` is not there yet, make it as `METHOD.md` §7
-  says, with its `.gitignore`), then run `git worktree move` with that whole destination.
+  already holds (`runbooks/collaboration.md` §10, *STEP worktrees*). It cannot see a branch
+  merged by squash, since no other branch holds its commits. A worktree whose STEP is `Done` and
+  a merged STEP branch are cleared with the user, as `prompts/README.md` recipe step 7 says,
+  forcing nothing; an `Abandoned` STEP's worktree and branch are cleared the same way, with no
+  merge; a worktree whose folder is gone is forgotten with `git worktree prune`. A worktree
+  outside `worktrees/` whose STEP is still running may stay where it is until its STEP closes, or
+  move to `worktrees/step-NNNN/<repo>/` (in mono-repo-for-now, `worktrees/step-NNNN/`): make the
+  folder above it first, since git does not (if `worktrees/` is not there yet, make it as
+  `runbooks/collaboration.md` §10 says, with its `.gitignore`), then run `git worktree move` with
+  that whole destination.
   The worktrees an agent tool keeps in its own `.claude/worktrees/` are named only, and left to
   that tool.
 
@@ -224,6 +225,11 @@ whose severity is no longer acceptable.
   change, move or remove a rule only on the user's yes. A rule you move keeps its date and whose
   message it was where those are known; otherwise it gets today's date and "confirmed at
   check-in".
+- **The local profile's paragraphs** — while root `.throughstone/local-user.md` is open, compare
+  the paragraph under each of its two values with the one `CALIBRATION.md` gives for that value.
+  Replace a paragraph that is missing, describes a different value, or no longer says the same
+  thing; leave one that is close enough. Change nothing else in the file, and tell the user in one
+  line what you did.
 - **Coding standards** — ask the user whether any need a review, and review the ones they name
   against the current stack and code.
 - **Notes** — go through `notes.md` with the user: remove what's done or no longer wanted, and

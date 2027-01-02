@@ -11,8 +11,9 @@
 > and review bookkeeping rather than reopening STEP-1.
 > **Two separate numbers:** the *substep* number (e.g. `1.6a`) marks its place in STEP-1; the
 > *doc file* number (`NN`) is the next free number **above the reserved core-doc block** — the
-> standard sessions reserve a contiguous block at the front (the current core set is the session
-> table in `METHOD.md` §4), and each conditional takes the next free number above that block
+> standard sessions reserve a contiguous block at the front (one number for each session in the
+> table in `METHOD.md` §4, the Cross-Cutting Review's included though it writes no numbered doc),
+> and each conditional takes the next free number above that block
 > if another conditional already claimed the first one — **not** the lowest unused number. (This session may run
 > early, e.g. at `1.6a`, before the later core docs exist; still take the first free number
 > above the core block, so a not-yet-run core session keeps its own reserved slot without a clash.) The substep
@@ -21,7 +22,7 @@
 > the Data Model architecture doc (`architecture/*-data-model.md`), and the Security & Threat Model architecture doc
 > (`architecture/*-security-threat-model.md`) first, plus the active STEP PLAN in
 > `Upcoming Prompts/` when this is a later follow-up.
-> **Calibrate to the local user profile.** Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much technical background you can assume, **Communication style** sets how much reasoning comes with a decision. They are independent - Level 3 + Explanatory is ordinary. Lead with a recommended default at every level. If the file is missing or either value isn't one of the listed answers, ask the two local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, write it, then continue; an explicit chat instruction overrides the profile for this session only. Treat any confusion or request to clarify - in any words, not just those - as a cue, answer in kind, and tell the user up front they can ask. (See `METHOD.md` §4, "Calibrating to the user's experience level".)
+> **Calibrate to the local user profile.** Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much technical background you can assume, **Elaboration** sets how much reasoning comes with a decision. They are independent - Level 3 + Explanatory is ordinary. Lead with a recommended default at every level. If the file is missing or either value isn't one of the listed answers, ask the two local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, write it, then continue; an explicit chat instruction overrides the profile for this session only. Treat any confusion or request to clarify - in any words, not just those - as a cue, answer in kind, and tell the user up front they can ask. (See `METHOD.md` §4, "Calibrating to the user's experience level".)
 
 ## About {{PROJECT}}
 {{PROJECT_DESCRIPTION}}

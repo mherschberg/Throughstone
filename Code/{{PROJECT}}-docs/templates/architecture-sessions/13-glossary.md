@@ -4,7 +4,7 @@
 > `: Glossary` are optional (but the label helps chat titles). It works through the project's terms
 > with you, then writes the Glossary architecture doc and updates `prompts/STEP-index.md`.
 > Reads `overview.md` and **all** the architecture docs produced so far.
-> **Calibrate to the local user profile.** Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much technical background you can assume, **Communication style** sets how much reasoning comes with a decision. They are independent - Level 3 + Explanatory is ordinary. Lead with a recommended default at every level. If the file is missing or either value isn't one of the listed answers, ask the two local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, write it, then continue; an explicit chat instruction overrides the profile for this session only. Treat any confusion or request to clarify - in any words, not just those - as a cue, answer in kind, and tell the user up front they can ask. (See `METHOD.md` §4, "Calibrating to the user's experience level".)
+> **Calibrate to the local user profile.** Read both values in root `.throughstone/local-user.md`: **Experience level** sets how much technical background you can assume, **Elaboration** sets how much reasoning comes with a decision. They are independent - Level 3 + Explanatory is ordinary. Lead with a recommended default at every level. If the file is missing or either value isn't one of the listed answers, ask the two local-profile questions from `BOOTSTRAP-PROMPT.md` Stage 0, write it, then continue; an explicit chat instruction overrides the profile for this session only. Treat any confusion or request to clarify - in any words, not just those - as a cue, answer in kind, and tell the user up front they can ask. (See `METHOD.md` §4, "Calibrating to the user's experience level".)
 
 ## About {{PROJECT}}
 {{PROJECT_DESCRIPTION}}
@@ -76,9 +76,10 @@ conditional's template. See the next-action resolver in `METHOD.md` §10.
 **If you were sent here to run this session, begin now — in this same reply.** "STEP-1.13" or
 "session 1.13", with or without a leading "Run" and with or without ": Glossary", is your
 go-ahead, not a request for acknowledgement: don't say "ready when you are", don't recap this
-file, don't ask whether to start. Read `overview.md`, anything relevant in `inputs/`, and all
-the architecture docs silently. Then, in this one reply: **(1)** tell the user — in the one or
-two sentences from **What this session does** above — what you're about to do (plain language);
+file, don't ask whether to start. Read root `.throughstone/local-user.md`, `overview.md`,
+anything relevant in `inputs/`, and all the architecture docs silently. Then, in this one
+reply: **(1)** tell the user — in the one or two sentences from **What this session does**
+above — what you're about to do (plain language);
 then **(2)** immediately present the first batch of terms you've gathered (with proposed
 plain-language definitions) for them to confirm or correct. That orientation plus the first
 batch is your entire first reply — nothing more. **If you were not sent here to run it — you
