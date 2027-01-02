@@ -180,7 +180,12 @@ After apply:
 
    The newest `post-upgrade-Throughstone-` tag says which release the project is on, and comparing
    it with its `pre-upgrade-` tag shows what the upgrade changed.
-5. If `overview.md` has a `## Watch for (staying on …)` section, delete each item that a release
+5. Where a migration you applied opens with a list of the problems its release fixes, under
+   "Staying on … is fine", go through the list. Upgrading may not undo what a problem already
+   left behind. For each item, use its "how to tell" to check whether it has happened here, and
+   offer its fix if it has. The 2.0 migration's list is the exception: it says who should upgrade
+   and has nothing to check.
+6. If `overview.md` has a `## Watch for (staying on …)` section, delete each item that a release
    up to the one you upgraded to fixes, and the heading when none is left.
 
 ## 7. When To Make It A STEP

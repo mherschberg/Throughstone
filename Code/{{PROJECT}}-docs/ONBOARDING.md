@@ -103,8 +103,9 @@ they arrived, broken links included.
 
 Use `./doctor.sh status` as the source of the next action. It reads the project state from
 disk and applies the next-action resolver from `METHOD.md`. Confirm its result against
-`prompts/STEP-index.md`, and if a STEP is already in progress, read its PLAN in
-`Upcoming Prompts/`.
+`prompts/STEP-index.md`, and if a STEP of yours is already in progress, read its PLAN in
+`Upcoming Prompts/`. A teammate's PLAN is by default only on their machine
+(`Code/<project>-docs/runbooks/collaboration.md` §3).
 
 ## 5. Start your first contribution STEP
 
@@ -118,14 +119,15 @@ Before editing code or durable docs:
    call it out before proceeding.
 4. Create a branch named `step-NNNN-short-name`. Use the same branch name in every repo the
    STEP touches.
-5. Update only your STEP row in `prompts/STEP-index.md` to `In progress` when you start, and
-   push that small status change to the shared trunk.
+5. Update only your STEP row in `prompts/STEP-index.md` to `In progress` when you start, with your
+   name in its Owner column, and push that small status change to the shared trunk.
 6. After the STEP PLAN is approved, work from it by running the lowest open substep first.
 7. Edit shared tables narrowly: your own STEP row, your own ADR/registry row, or the row the
    STEP explicitly owns. Do not re-sort or reformat shared tables as drive-by cleanup.
-8. When complete, update the STEP review state, archive the PLAN and substep prompts from
+8. When complete, run the STEP's review, archive the PLAN and substep prompts from
    `Upcoming Prompts/` into the appropriate `prompts/<phase>/step-NNNN/` folder, and mark the
-   STEP `Done` in `prompts/STEP-index.md`.
+   STEP `Done` in `prompts/STEP-index.md`. Step 7 of the recipe in `prompts/README.md` gives
+   the whole close.
 
 For team and concurrency details, read
 [`Code/<project>-docs/runbooks/collaboration.md`](runbooks/collaboration.md). That runbook owns

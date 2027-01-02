@@ -111,6 +111,22 @@ any project built with it.
   `AGENTS.md`'s `retcon` bullet sends the agent to `RETCON-PROMPT.md` without summarising it,
   and `METHOD.md` §4 leaves the case of a conditional session found late in an adoption to that
   prompt, whose Stage 3 and Stage 4 cover it.
+- **The onboarding guide and the docs hub's README agree with the files they summarize.**
+  `ONBOARDING.md` says that only your own STEP's PLAN is in `Upcoming Prompts/`, a teammate's
+  being by default on their machine; that you put your name in the row's Owner column when you
+  set it to `In progress`; and that closing a STEP starts with its review, with step 7 of the
+  recipe in `prompts/README.md` giving the rest, where it said to "update the STEP review state".
+  The table in the docs hub's `README.md` says the next-action resolver is `METHOD.md` §10, not
+  `AGENTS.md`, and has rows for `BOOTSTRAP-PROMPT.md` and `RETCON-PROMPT.md`.
+- **After an upgrade, the agent checks each migration's list of fixed problems.** A migration
+  may open with the problems its release fixes, written for a project that stays on the older
+  release. Upgrading may not undo what a problem already left behind, such as an ADR accepted
+  without its owner. *After apply* in `UPDATING-THROUGHSTONE.md` §6 now has the agent go through
+  the list of every migration it applied, check each item by its "how to tell", and offer the
+  fix where it has happened.
+- **`KNOWN-ISSUES.md` links the list of problems in 1.x.** The 2.0 migration opens with that
+  list, and the file linked only the lists of problems in 2.1 and 2.0. A project on 1.x now
+  finds the one about its own release.
 
 ## [2.2.0] - 2026-12-24
 

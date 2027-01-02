@@ -11,7 +11,8 @@
 #   - **R** fixes problems in P: [the list](https://github.com/mherschberg/Throughstone/blob/vR.../
 #     Code/%7B%7BPROJECT%7D%7D-docs/<upgrades/R.md or UPDATING-THROUGHSTONE.md>#<anchor of
 #     "R migration">), under "Staying on P is fine".
-# and the release's text must contain `**Staying on P is fine.**`: the whole of upgrades/R.md when
+# P is a release, or a whole series such as 1.x. The release's text must contain a bold sentence
+# that opens `**Staying on P is fine.` and may run on, as 2.0's does: the whole of upgrades/R.md when
 # that file exists, else the guide's `### R migration` section. Both are read from the working tree
 # rather than from each tag: a release's file stays in upgrades/ once written, and a line is added
 # in the release that writes its file, before that release's tag exists.
@@ -40,7 +41,8 @@ bad() { printf 'FAIL: KNOWN-ISSUES.md line %s: %s\n' "$1" "$2" >&2; failures=$((
 
 ver='[0-9]+(\.[0-9]+)+'
 base='https://github\.com/mherschberg/Throughstone/blob/v([0-9.]+)/Code/%7B%7BPROJECT%7D%7D-docs/(upgrades/[0-9.]+\.md|UPDATING-THROUGHSTONE\.md)#([a-z0-9-]+)'
-line_re="^- \*\*($ver)\*\* fixes problems in ($ver): \[the list\]\($base\), under \"Staying on ($ver) is fine\"\.$"
+prev='[0-9]+(\.[0-9]+|\.x)+'
+line_re="^- \*\*($ver)\*\* fixes problems in ($prev): \[the list\]\($base\), under \"Staying on ($prev) is fine\"\.$"
 
 releases=0
 n=0
@@ -82,7 +84,7 @@ while IFS= read -r line || [ -n "$line" ]; do
   fi
   if [ -z "$section" ]; then
     bad "$n" "neither upgrades/$r.md nor a \"### $r migration\" section of the guide exists"
-  elif ! printf '%s\n' "$section" | grep -Fq "**Staying on $p is fine.**"; then
+  elif ! printf '%s\n' "$section" | grep -Fq "**Staying on $p is fine."; then
     bad "$n" "$where has no \"Staying on $p is fine.\" list"
   fi
 done < "$FILE"
